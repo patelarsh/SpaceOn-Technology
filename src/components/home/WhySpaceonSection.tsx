@@ -74,7 +74,7 @@ export function WhySpaceonSection() {
   const currentGroup = PILLAR_GROUPS[groupIndex] ?? PILLAR_GROUPS[0];
 
   return (
-    <section className="border-b border-[#1F2E27] bg-[#0B1410] py-20 sm:py-28">
+    <section className="border-b border-[#1F2E27] bg-[#0B1410] py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Unified 2-Column + 2x2 Dark Hairline Bento Container */}
         <RevealBlock>

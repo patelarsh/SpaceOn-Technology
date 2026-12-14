@@ -16,7 +16,7 @@ export function AboutAndTrustSection({
   const verifiedTestimonials = testimonials.filter((t) => t.verified);
 
   return (
-    <section className="border-b border-[#1F2E27] bg-[#0B1410] py-20 sm:py-28">
+    <section className="border-b border-[#1F2E27] bg-[#0B1410] py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealBlock>
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">

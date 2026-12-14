@@ -10,7 +10,7 @@ interface ContactConversionSectionProps {
 
 export function ContactConversionSection({ settings }: ContactConversionSectionProps) {
   return (
-    <section className="border-b border-[#D3DDD8] bg-[#F4F6F5] py-20 text-[#111715] sm:py-28">
+    <section className="border-b border-[#D3DDD8] bg-[#F4F6F5] py-14 text-[#111715] sm:py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <RevealBlock className="lg:col-span-5 flex flex-col justify-between gap-8">
           <div>
@@ -33,7 +33,7 @@ export function ContactConversionSection({ settings }: ContactConversionSectionP
               </p>
               <a
                 href={`mailto:${settings.email}`}
-                className="mt-1 inline-block text-sm font-medium text-[#111715] hover:text-[#046A49]"
+                className="mt-1 inline-flex min-h-[44px] items-center text-sm font-medium text-[#111715] hover:text-[#046A49]"
               >
                 {settings.email}
               </a>

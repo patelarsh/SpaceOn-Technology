@@ -29,7 +29,7 @@ export function InsightsPreviewSection({ articles }: InsightsPreviewSectionProps
   const nextPage = () => setPageIndex((p) => (p + 1) % totalPages);
 
   return (
-    <section className="border-b border-[#D3DDD8] bg-[#F4F6F5] py-20 text-[#111715] sm:py-28">
+    <section className="border-b border-[#D3DDD8] bg-[#F4F6F5] py-14 text-[#111715] sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealBlock>
           <div className="flex flex-col gap-5 border-b border-[#D3DDD8] pb-8 sm:flex-row sm:items-end sm:justify-between">
@@ -153,7 +153,7 @@ export function InsightsPreviewSection({ articles }: InsightsPreviewSectionProps
                 aria-selected={idx === pageIndex}
                 aria-label={`Show article set ${idx + 1}`}
                 onClick={() => setPageIndex(idx)}
-                className="inline-flex min-h-[44px] min-w-[32px] items-center justify-center"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center"
               >
                 <span
                   aria-hidden="true"

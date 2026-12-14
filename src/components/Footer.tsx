@@ -34,7 +34,7 @@ export function Footer({ settings, services, industries }: FooterProps) {
             <div className="flex flex-wrap items-center gap-4 text-sm text-[#F4F6F5]">
               <a
                 href={`mailto:${settings.email}`}
-                className="underline decoration-[#2B4036] underline-offset-4 hover:decoration-[#10E8A3]"
+                className="inline-flex min-h-[44px] items-center underline decoration-[#2B4036] underline-offset-4 hover:decoration-[#10E8A3]"
               >
                 {settings.email}
               </a>
@@ -101,34 +101,34 @@ export function Footer({ settings, services, industries }: FooterProps) {
               <h2 className="font-display text-sm font-semibold text-[#F4F6F5]">
                 Company &amp; Governance
               </h2>
-              <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5">
+              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-0">
                 <li>
-                  <Link href="/about" className="text-sm text-[#9BA8A2] hover:text-[#F4F6F5]">
+                  <Link href="/about" className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] hover:text-[#F4F6F5]">
                     About Us
                   </Link>
                 </li>
                 <li>
-                  <Link href="/work" className="text-sm text-[#9BA8A2] hover:text-[#F4F6F5]">
+                  <Link href="/work" className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] hover:text-[#F4F6F5]">
                     Our Work
                   </Link>
                 </li>
                 <li>
-                  <Link href="/insights" className="text-sm text-[#9BA8A2] hover:text-[#F4F6F5]">
+                  <Link href="/insights" className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] hover:text-[#F4F6F5]">
                     Insights
                   </Link>
                 </li>
                 <li>
-                  <Link href="/careers" className="text-sm text-[#9BA8A2] hover:text-[#F4F6F5]">
+                  <Link href="/careers" className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] hover:text-[#F4F6F5]">
                     Careers
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="text-sm text-[#9BA8A2] hover:text-[#F4F6F5]">
+                  <Link href="/contact" className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] hover:text-[#F4F6F5]">
                     Contact Us
                   </Link>
                 </li>
                 <li>
-                  <Link href="/admin" className="text-sm text-[#10E8A3] hover:text-[#F4F6F5]">
+                  <Link href="/admin" className="inline-flex min-h-[44px] items-center text-sm text-[#10E8A3] hover:text-[#F4F6F5]">
                     CMS Console
                   </Link>
                 </li>
@@ -139,12 +139,12 @@ export function Footer({ settings, services, industries }: FooterProps) {
               <p className="text-xs font-medium text-[#9BA8A2]">
                 Connect
               </p>
-              <div className="mt-2.5 flex flex-wrap gap-4 text-sm">
+              <div className="mt-1 flex flex-wrap gap-x-5 gap-y-1 text-sm">
                 <a
                   href={settings.socialLinks.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#F4F6F5] hover:text-[#10E8A3]"
+                  className="inline-flex min-h-[44px] items-center text-[#F4F6F5] hover:text-[#10E8A3]"
                 >
                   LinkedIn
                 </a>
@@ -152,7 +152,7 @@ export function Footer({ settings, services, industries }: FooterProps) {
                   href={settings.socialLinks.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#F4F6F5] hover:text-[#10E8A3]"
+                  className="inline-flex min-h-[44px] items-center text-[#F4F6F5] hover:text-[#10E8A3]"
                 >
                   GitHub
                 </a>
@@ -160,7 +160,7 @@ export function Footer({ settings, services, industries }: FooterProps) {
                   href={settings.socialLinks.x}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#F4F6F5] hover:text-[#10E8A3]"
+                  className="inline-flex min-h-[44px] items-center text-[#F4F6F5] hover:text-[#10E8A3]"
                 >
                   X (Twitter)
                 </a>
@@ -174,10 +174,10 @@ export function Footer({ settings, services, industries }: FooterProps) {
             &copy; {year} {settings.companyName}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-6">
-            <Link href="/privacy-policy" className="hover:text-[#F4F6F5]">
+            <Link href="/privacy-policy" className="inline-flex min-h-[44px] items-center hover:text-[#F4F6F5]">
               Privacy Policy
             </Link>
-            <Link href="/terms-and-conditions" className="hover:text-[#F4F6F5]">
+            <Link href="/terms-and-conditions" className="inline-flex min-h-[44px] items-center hover:text-[#F4F6F5]">
               Terms and Conditions
             </Link>
           </div>

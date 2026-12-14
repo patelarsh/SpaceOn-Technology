@@ -34,7 +34,7 @@ export function AISolutionsSection({ solutions }: AISolutionsSectionProps) {
   ];
 
   return (
-    <section className="border-b border-[#D3DDD8] bg-[#F4F6F5] py-20 text-[#111715] sm:py-28">
+    <section className="border-b border-[#D3DDD8] bg-[#F4F6F5] py-14 text-[#111715] sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Unified Hairline-Divided Frame */}
         <RevealBlock>
@@ -109,12 +109,12 @@ export function AISolutionsSection({ solutions }: AISolutionsSectionProps) {
                 <p className="text-xs font-medium text-[#4A5852]">
                   System Capability vs. Automation Maturity
                 </p>
-                <span className="text-xs text-[#046A49]">
+                <span className="hidden text-xs text-[#046A49] sm:inline">
                   Select a node to inspect pipeline
                 </span>
               </div>
 
-              <div className="relative mt-4">
+              <div className="relative mt-4 hidden sm:block">
                 <svg
                   viewBox="0 0 980 265"
                   className="h-auto w-full"
@@ -181,6 +181,7 @@ export function AISolutionsSection({ solutions }: AISolutionsSectionProps) {
                         }}
                         className="cursor-pointer focus-visible:outline-2 focus-visible:outline-[#046A49]"
                       >
+                        <circle cx={pt.x} cy={pt.y} r={34} fill="transparent" />
                         <circle
                           cx={pt.x}
                           cy={pt.y}

@@ -25,7 +25,7 @@ export function FeaturedWorkSection({ projects }: FeaturedWorkSectionProps) {
   if (!activeProject) return null;
 
   return (
-    <section className="border-b border-[#1F2E27] bg-[#050C09] py-20 sm:py-28">
+    <section className="border-b border-[#1F2E27] bg-[#050C09] py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Clean Editorial Header */}
         <RevealBlock>

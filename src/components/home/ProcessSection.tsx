@@ -109,7 +109,7 @@ export function ProcessSection() {
   const next = () => setActiveIndex((i) => (i + 1) % PROCESS_NODES.length);
 
   return (
-    <section className="border-b border-[#1F2E27] bg-[#050C09] py-20 sm:py-28">
+    <section className="border-b border-[#1F2E27] bg-[#050C09] py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         {/* Centered Header matching ZeBeyond Concept Phase V-Model Section */}
         <RevealBlock>
@@ -165,8 +165,8 @@ export function ProcessSection() {
           </p>
         </div>
 
-        {/* Symmetrical V-Model SVG Diagram Below Floating Card */}
-        <div className="mt-2">
+        {/* Symmetrical V-Model SVG Diagram Below Floating Card (tablet/desktop only for crisp text legibility) */}
+        <div className="mt-2 hidden sm:block">
           <svg
             viewBox="0 0 860 270"
             className="mx-auto h-auto w-full max-w-4xl"
@@ -297,7 +297,7 @@ export function ProcessSection() {
         </div>
 
         {/* Accessible Stage Pill Strip for Mobile & Quick Jumping */}
-        <div className="mt-4 flex flex-wrap justify-center gap-2" role="tablist" aria-label="Process stages">
+        <div className="mt-6 grid grid-cols-2 gap-2 sm:mt-4 sm:flex sm:flex-wrap sm:justify-center" role="tablist" aria-label="Process stages">
           {PROCESS_NODES.map((node, idx) => (
             <button
               key={node.id}

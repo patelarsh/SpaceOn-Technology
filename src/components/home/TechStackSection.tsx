@@ -119,7 +119,7 @@ export function TechStackSection() {
   const visibleLayers = STACK_LAYERS.filter((layer) => layer.id === selectedLayer);
 
   return (
-    <section className="border-b border-[#D3DDD8] bg-[#F4F6F5] py-20 text-[#111715] sm:py-28">
+    <section className="border-b border-[#D3DDD8] bg-[#F4F6F5] py-14 text-[#111715] sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <RevealBlock>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -139,7 +139,7 @@ export function TechStackSection() {
             <div
               role="tablist"
               aria-label="Filter technology stack by layer"
-              className="flex w-fit shrink-0 flex-wrap overflow-hidden rounded-lg border border-[#D3DDD8] bg-[#E6ECE9]"
+              className="flex flex-wrap gap-1.5 sm:w-fit sm:shrink-0 sm:gap-0 sm:overflow-hidden sm:rounded-lg sm:border sm:border-[#D3DDD8] sm:bg-[#E6ECE9]"
             >
               {STACK_LAYERS.map((layer) => (
                 <button
@@ -148,10 +148,10 @@ export function TechStackSection() {
                   role="tab"
                   aria-selected={selectedLayer === layer.id}
                   onClick={() => setSelectedLayer(layer.id)}
-                  className={`min-h-[44px] whitespace-nowrap border-r last:border-r-0 border-[#D3DDD8] px-3.5 py-2 text-xs font-medium transition-colors ${
+                  className={`min-h-[44px] min-w-[44px] whitespace-nowrap rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors sm:rounded-none sm:border-y-0 sm:border-l-0 sm:border-r sm:last:border-r-0 sm:border-[#D3DDD8] ${
                     selectedLayer === layer.id
-                      ? "bg-white text-[#111715] shadow-[inset_0_-2px_0_#046A49]"
-                      : "text-[#4A5852] hover:bg-white/60 hover:text-[#111715]"
+                      ? "border-[#046A49] bg-white text-[#111715] shadow-[inset_0_-2px_0_#046A49]"
+                      : "border-[#D3DDD8] bg-[#E6ECE9] text-[#4A5852] hover:bg-white/60 hover:text-[#111715] sm:bg-transparent"
                   }`}
                 >
                   {layer.label}

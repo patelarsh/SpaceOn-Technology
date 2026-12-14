@@ -78,11 +78,21 @@ export function Navbar({ services }: NavbarProps) {
         setOpenMenu(null);
       }
     };
+    const lgMedia = window.matchMedia("(min-width: 1024px)");
+    const onViewportChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        setMobileOpenPath(null);
+      } else {
+        setOpenMenu(null);
+      }
+    };
     window.addEventListener("keydown", onKeyDown);
     document.addEventListener("mousedown", onClickOutside);
+    lgMedia.addEventListener("change", onViewportChange);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("mousedown", onClickOutside);
+      lgMedia.removeEventListener("change", onViewportChange);
     };
   }, []);
 

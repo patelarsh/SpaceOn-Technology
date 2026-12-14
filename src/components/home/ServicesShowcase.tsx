@@ -21,9 +21,9 @@ function getCardSpanClass(index: number): string {
     case 4:
       return "lg:col-span-4";
     case 5:
-      return "lg:col-span-5";
+      return "md:col-span-2 lg:col-span-5";
     case 6:
-      return "lg:col-span-7";
+      return "md:col-span-2 lg:col-span-7";
     default:
       return "lg:col-span-4";
   }
@@ -52,7 +52,7 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
   return (
     <section
       id="services"
-      className="border-b border-[#D3DDD8] bg-[#F4F6F5] py-20 text-[#111715] sm:py-28"
+      className="border-b border-[#D3DDD8] bg-[#F4F6F5] py-14 text-[#111715] sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Clean Editorial Section Header */}
@@ -172,12 +172,12 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
                       </div>
 
                       <div
-                        className={`mt-6 flex items-center justify-between border-t pt-4 ${
+                        className={`mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t pt-4 ${
                           isDark ? "border-white/[0.08]" : "border-[#D3DDD8]"
                         }`}
                       >
                         <span
-                          className={`truncate pr-4 text-xs ${
+                          className={`text-xs ${
                             isDark ? "text-[#9BA8A2]" : "text-[#4A5852]"
                           }`}
                         >

@@ -64,62 +64,73 @@ export function ServiceIcon({ slug, className = "h-6 w-6" }: { slug: string; cla
   }
 }
 
-export function IndustryIcon({ slug, className = "h-5 w-5" }: { slug: string; className?: string }) {
+export function IndustryIcon({
+  slug,
+  className = "h-5 w-5",
+  variant = "dark",
+}: {
+  slug: string;
+  className?: string;
+  variant?: "dark" | "light";
+}) {
+  const strokePrimary = variant === "light" ? "#111715" : "#F4F6F5";
+  const strokeAccent = variant === "light" ? "#046A49" : "#10E8A3";
+
   switch (slug) {
     case "healthcare":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path d="M12 4V20M4 12H20" stroke="#10E8A3" strokeWidth="1.8" strokeLinecap="square" />
-          <rect x="3" y="3" width="18" height="18" rx="3" stroke="#F4F6F5" strokeWidth="1.4" />
+          <path d="M12 4V20M4 12H20" stroke={strokeAccent} strokeWidth="1.8" strokeLinecap="square" />
+          <rect x="3" y="3" width="18" height="18" rx="3" stroke={strokePrimary} strokeWidth="1.4" />
         </svg>
       );
     case "fintech":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path d="M4 18V11M9 18V7M14 18V13M19 18V5" stroke="#10E8A3" strokeWidth="1.8" strokeLinecap="square" />
-          <line x1="3" y1="20" x2="21" y2="20" stroke="#F4F6F5" strokeWidth="1.4" />
+          <path d="M4 18V11M9 18V7M14 18V13M19 18V5" stroke={strokeAccent} strokeWidth="1.8" strokeLinecap="square" />
+          <line x1="3" y1="20" x2="21" y2="20" stroke={strokePrimary} strokeWidth="1.4" />
         </svg>
       );
     case "ecommerce-and-retail":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path d="M4 7H20L18.5 19H5.5L4 7Z" stroke="#F4F6F5" strokeWidth="1.4" />
-          <path d="M9 7V5.5C9 4.1 10.3 3 12 3C13.7 3 15 4.1 15 5.5V7" stroke="#10E8A3" strokeWidth="1.5" />
+          <path d="M4 7H20L18.5 19H5.5L4 7Z" stroke={strokePrimary} strokeWidth="1.4" />
+          <path d="M9 7V5.5C9 4.1 10.3 3 12 3C13.7 3 15 4.1 15 5.5V7" stroke={strokeAccent} strokeWidth="1.5" />
         </svg>
       );
     case "education":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path d="M3 9L12 4.5L21 9L12 13.5L3 9Z" stroke="#F4F6F5" strokeWidth="1.4" />
-          <path d="M6.5 11V16.5C6.5 18 9 19.5 12 19.5C15 19.5 17.5 18 17.5 16.5V11" stroke="#10E8A3" strokeWidth="1.4" />
+          <path d="M3 9L12 4.5L21 9L12 13.5L3 9Z" stroke={strokePrimary} strokeWidth="1.4" />
+          <path d="M6.5 11V16.5C6.5 18 9 19.5 12 19.5C15 19.5 17.5 18 17.5 16.5V11" stroke={strokeAccent} strokeWidth="1.4" />
         </svg>
       );
     case "logistics-and-supply-chain":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke="#F4F6F5" strokeWidth="1.4" />
-          <path d="M4 7.5L12 12L20 7.5M12 12V21" stroke="#10E8A3" strokeWidth="1.4" />
+          <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" stroke={strokePrimary} strokeWidth="1.4" />
+          <path d="M4 7.5L12 12L20 7.5M12 12V21" stroke={strokeAccent} strokeWidth="1.4" />
         </svg>
       );
     case "manufacturing":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path d="M3 20V10L9 13V10L15 13V4H21V20H3Z" stroke="#F4F6F5" strokeWidth="1.4" />
-          <line x1="17" y1="8" x2="19" y2="8" stroke="#10E8A3" strokeWidth="1.6" />
+          <path d="M3 20V10L9 13V10L15 13V4H21V20H3Z" stroke={strokePrimary} strokeWidth="1.4" />
+          <line x1="17" y1="8" x2="19" y2="8" stroke={strokeAccent} strokeWidth="1.6" />
         </svg>
       );
     case "real-estate":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path d="M4 20V7L12 3L20 7V20H4Z" stroke="#F4F6F5" strokeWidth="1.4" />
-          <path d="M10 20V14H14V20" stroke="#10E8A3" strokeWidth="1.5" />
+          <path d="M4 20V7L12 3L20 7V20H4Z" stroke={strokePrimary} strokeWidth="1.4" />
+          <path d="M10 20V14H14V20" stroke={strokeAccent} strokeWidth="1.5" />
         </svg>
       );
     default:
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <circle cx="12" cy="12" r="8" stroke="#F4F6F5" strokeWidth="1.4" />
-          <path d="M12 4V12L17.5 15.5" stroke="#10E8A3" strokeWidth="1.5" />
+          <circle cx="12" cy="12" r="8" stroke={strokePrimary} strokeWidth="1.4" />
+          <path d="M12 4V12L17.5 15.5" stroke={strokeAccent} strokeWidth="1.5" />
         </svg>
       );
   }
@@ -217,6 +228,44 @@ export function IsometricSectorArt({ slug, className = "h-16 w-24" }: { slug: st
           {/* Drive wheels */}
           <circle cx="38" cy="56" r="4" fill="#050C09" stroke="#10E8A3" strokeWidth="1.5" />
           <circle cx="76" cy="51" r="4" fill="#050C09" stroke="#10E8A3" strokeWidth="1.5" />
+        </svg>
+      );
+    case "manufacturing":
+      return (
+        <svg viewBox="0 0 120 76" fill="none" className={className} aria-hidden="true">
+          <ellipse cx="60" cy="64" rx="35" ry="7" fill="#020604" fillOpacity="0.65" />
+          {/* Shop-floor gantry floor plate */}
+          <path d="M24 47L60 63L96 47L60 31L24 47Z" fill="#1F2E27" stroke="#2B4036" strokeWidth="0.8" />
+          {/* CNC / MES dual bays */}
+          <path d="M33 34L49 41.5V22L33 14.5V34Z" fill="#9BA8A2" />
+          <path d="M49 41.5L61 36V16.5L49 22V41.5Z" fill="#D3DDD8" />
+          <path d="M33 14.5L45 9L61 16.5L49 22L33 14.5Z" fill="#F4F6F5" />
+          {/* Inspection conveyor belt + optical sensor */}
+          <path d="M56 39L78 49L90 43.5L68 33.5L56 39Z" fill="#C5D0CB" />
+          <path d="M56 39L78 49V55L56 45V39Z" fill="#4A5852" />
+          <path d="M78 49L90 43.5V49.5L78 55V49Z" fill="#2B4036" />
+          {/* Active sensor head */}
+          <path d="M68 18L76 21.8V31L68 27.2V18Z" fill="#046A49" />
+          <path d="M76 21.8L83 18.5V27.7L76 31V21.8Z" fill="#10E8A3" />
+          <path d="M68 18L75 14.8L83 18.5L76 21.8L68 18Z" fill="#D1FAE5" />
+        </svg>
+      );
+    case "real-estate":
+      return (
+        <svg viewBox="0 0 120 76" fill="none" className={className} aria-hidden="true">
+          <ellipse cx="60" cy="64" rx="33" ry="7" fill="#020604" fillOpacity="0.65" />
+          {/* Spatial land parcel */}
+          <path d="M25 48L60 64L95 48L60 32L25 48Z" fill="#1F2E27" stroke="#2B4036" strokeWidth="0.8" />
+          {/* Architectural tower A */}
+          <path d="M38 38L52 44.5V15L38 8.5V38Z" fill="#C5D0CB" />
+          <path d="M52 44.5L66 38V8.5L52 15V44.5Z" fill="#F4F6F5" />
+          <path d="M38 8.5L52 2L66 8.5L52 15L38 8.5Z" fill="#D3DDD8" />
+          {/* Glass structural wing */}
+          <path d="M60 44L72 49.5V28L60 22.5V44Z" fill="#046A49" />
+          <path d="M72 49.5L84 44V22.5L72 28V49.5Z" fill="#10E8A3" />
+          <path d="M60 22.5L72 17L84 22.5L72 28L60 22.5Z" fill="#D1FAE5" />
+          {/* Floor grid slits */}
+          <path d="M41 18L49 21.6M41 24L49 27.6M41 30L49 33.6" stroke="#1F2E27" strokeWidth="1.1" />
         </svg>
       );
     default:
