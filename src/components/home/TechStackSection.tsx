@@ -28,6 +28,8 @@ const STACK_LAYERS: StackCategory[] = [
       { name: "Next.js", logo: "nextjs", role: "App Router SSR, ISR & edge delivery" },
       { name: "TypeScript", logo: "typescript", role: "End-to-end static type safety" },
       { name: "Tailwind CSS", logo: "tailwindcss", role: "Tokenized utility design systems" },
+      { name: "Vue.js", logo: "vuejs", role: "Progressive reactive web interfaces" },
+      { name: "Angular", logo: "angular", role: "Structured enterprise web applications" },
     ],
   },
   {
@@ -40,15 +42,20 @@ const STACK_LAYERS: StackCategory[] = [
       { name: "Node.js", logo: "nodejs", role: "Event-driven APIs & real-time services" },
       { name: "Python", logo: "python", role: "Data pipelines & AI orchestration" },
       { name: "FastAPI", logo: "fastapi", role: "Typed async ML & inference microservices" },
+      { name: "Go", logo: "go", role: "Concurrent cloud APIs & microservices" },
     ],
   },
   {
     id: "mobile",
     label: "Mobile",
-    summary: "Single-codebase iOS and Android software with native hardware integration.",
+    summary: "Cross-platform frameworks and native iOS/Android stacks with hardware integration.",
     technologies: [
       { name: "Flutter", logo: "flutter", role: "Cross-platform compiled mobile apps" },
       { name: "React Native", logo: "react-native", role: "Shared JS/TS mobile experiences" },
+      { name: "Swift", logo: "swift", role: "Native iOS apps & Apple platform SDKs" },
+      { name: "Kotlin", logo: "kotlin", role: "Native Android & Jetpack Compose apps" },
+      { name: "Android", logo: "android", role: "Device sensors, BLE & offline sync" },
+      { name: "Expo", logo: "expo", role: "Managed React Native builds & OTA updates" },
     ],
   },
   {
@@ -188,7 +195,7 @@ export function TechStackSection() {
                   initial={prefersReduced ? false : { opacity: 0.65 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.2 }}
-                  className="lg:col-span-8 grid grid-cols-1 gap-px bg-[#D3DDD8] sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[122px_122px]"
+                  className="lg:col-span-8 grid grid-cols-1 gap-px bg-[#D3DDD8] sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[7.75rem_7.75rem]"
                 >
                   {layer.technologies.map((tech) => (
                     <div

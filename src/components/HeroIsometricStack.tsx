@@ -75,7 +75,7 @@ export function HeroIsometricStack() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="relative mx-auto w-full max-w-[565px] lg:ml-auto lg:mr-0">
+      <div className="relative mx-auto w-full max-w-[37.5rem] lg:ml-auto lg:mr-0">
         <svg
           viewBox="0 0 565 445"
           className="h-auto w-full overflow-visible"

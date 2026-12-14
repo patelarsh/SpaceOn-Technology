@@ -40,7 +40,7 @@ export function HeroSection({
   };
 
   return (
-    <section className="relative flex flex-col justify-between overflow-hidden border-b border-[#1F2E27] bg-[#050C09] pt-24 pb-8 sm:pt-28 sm:pb-8 lg:min-h-[100dvh]">
+    <section className="relative flex flex-col justify-between overflow-hidden border-b border-[#1F2E27] bg-[#050C09] pt-24 pb-6 sm:pt-24 sm:pb-8 lg:min-h-[100dvh]">
       {/* Aceternity Spotlight New background tuned to SpaceOn emerald */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <Spotlight

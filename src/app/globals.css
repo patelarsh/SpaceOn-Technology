@@ -29,6 +29,7 @@
   --font-sans: var(--font-brand-sans), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-brand-display), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-brand-mono), ui-monospace, monospace;
+  --container-7xl: 84rem;
 }
 
 @layer base {
@@ -37,6 +38,12 @@
     color: var(--text-primary);
     scroll-behavior: smooth;
     overflow-x: clip;
+  }
+
+  @media (min-width: 1280px) {
+    html {
+      font-size: 17.5px;
+    }
   }
 
   body {
