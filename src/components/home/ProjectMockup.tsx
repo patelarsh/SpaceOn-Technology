@@ -4,6 +4,7 @@ import type { ProjectItem } from "@/lib/types";
 
 interface ProjectMockupProps {
   project: ProjectItem;
+  variant?: "default" | "featured";
 }
 
 const MOCKUP_MEDIA: Record<
@@ -32,8 +33,29 @@ const MOCKUP_MEDIA: Record<
   },
 };
 
-export function ProjectMockup({ project }: ProjectMockupProps) {
+export function ProjectMockup({ project, variant = "default" }: ProjectMockupProps) {
   const media = MOCKUP_MEDIA[project.mockupType] ?? MOCKUP_MEDIA.pipeline;
+
+  if (variant === "featured") {
+    return (
+      <figure className="group relative h-full min-h-[240px] overflow-hidden bg-[#050C09] lg:min-h-[360px]">
+        <Image
+          src={media.src}
+          alt={media.alt}
+          width={1344}
+          height={756}
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050C09]/90 via-[#050C09]/40 to-transparent"
+        />
+        <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 px-6 py-4">
+          <span className="text-xs font-medium text-[#E6ECE9]">{media.caption}</span>
+        </figcaption>
+      </figure>
+    );
+  }
 
   return (
     <figure className="group overflow-hidden border-b border-[#1F2E27] bg-[#050C09]">

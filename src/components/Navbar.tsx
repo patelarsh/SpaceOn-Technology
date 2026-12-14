@@ -228,58 +228,85 @@ export function Navbar({ services }: NavbarProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
                   transition={{ duration: 0.16 }}
-                  className="absolute right-0 top-[52px] w-64 rounded-xl border border-[#1F2E27] bg-[#0B1410]/95 p-2 shadow-2xl backdrop-blur-md"
+                  className="absolute right-0 top-[52px] w-72 overflow-hidden rounded-2xl border border-[#1F2E27] bg-[#07100C]/98 shadow-[0_20px_44px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl"
                 >
-                  {[
-                    {
-                      label: "About Us",
-                      note: "Philosophy & mission",
-                      href: "/about",
-                      Icon: Compass,
-                    },
-                    {
-                      label: "Insights & Blog",
-                      note: "Technical articles",
-                      href: "/insights",
-                      Icon: BookOpen,
-                    },
-                    {
-                      label: "Careers",
-                      note: "Open roles in Ahmedabad",
-                      href: "/careers",
-                      Icon: Briefcase,
-                    },
-                    {
-                      label: "Contact",
-                      note: "Scope a new project",
-                      href: "/contact",
-                      Icon: Mail,
-                    },
-                  ].map(({ label, note, href, Icon }) => {
-                    const isItemActive = pathname === href || (href === "/insights" && pathname.startsWith("/insights"));
-                    return (
-                      <Link
-                        key={href}
-                        href={href}
-                        onClick={() => setOpenMenu(null)}
-                        className={`group flex min-h-[44px] items-center gap-3 rounded-lg px-2.5 py-2 text-sm transition-colors ${
-                          isItemActive
-                            ? "bg-[#111D18] text-[#10E8A3]"
-                            : "text-[#F4F6F5] hover:bg-[#111916]"
-                        }`}
-                      >
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#1F2E27] bg-[#050C09] text-[#10E8A3] transition-colors group-hover:border-[#10E8A3]/50">
-                          <Icon className="h-4 w-4" aria-hidden="true" />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block font-medium text-[#F4F6F5] group-hover:text-[#10E8A3]">
-                            {label}
+                  <div className="p-1.5">
+                    <p className="px-3 pt-1.5 pb-1 text-[11px] font-medium text-[#9BA8A2]">
+                      SpaceOn Studio
+                    </p>
+                    {[
+                      {
+                        label: "About Us",
+                        note: "Philosophy & mission",
+                        href: "/about",
+                        Icon: Compass,
+                      },
+                      {
+                        label: "Insights & Blog",
+                        note: "Technical articles",
+                        href: "/insights",
+                        Icon: BookOpen,
+                      },
+                      {
+                        label: "Careers",
+                        note: "Open roles in Ahmedabad",
+                        href: "/careers",
+                        Icon: Briefcase,
+                      },
+                      {
+                        label: "Contact",
+                        note: "Scope a new project",
+                        href: "/contact",
+                        Icon: Mail,
+                      },
+                    ].map(({ label, note, href, Icon }) => {
+                      const isItemActive =
+                        pathname === href || (href === "/insights" && pathname.startsWith("/insights"));
+                      return (
+                        <Link
+                          key={href}
+                          href={href}
+                          onClick={() => setOpenMenu(null)}
+                          className={`group flex min-h-[44px] items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition-colors ${
+                            isItemActive
+                              ? "bg-[#111D18] text-[#F4F6F5]"
+                              : "text-[#F4F6F5] hover:bg-white/[0.04]"
+                          }`}
+                        >
+                          <span
+                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                              isItemActive
+                                ? "border-[#10E8A3]/45 bg-[#050C09] text-[#10E8A3]"
+                                : "border-[#1F2E27] bg-[#0B1410] text-[#C5D0CB] group-hover:border-[#10E8A3]/45 group-hover:text-[#10E8A3]"
+                            }`}
+                          >
+                            <Icon className="h-4 w-4" aria-hidden="true" />
                           </span>
-                          <span className="block text-[11px] text-[#9BA8A2]">{note}</span>
-                        </span>
-                      </Link>
-                    );
-                  })}
+                          <span className="min-w-0">
+                            <span
+                              className={`block font-medium transition-colors ${
+                                isItemActive ? "text-[#10E8A3]" : "text-[#F4F6F5] group-hover:text-[#10E8A3]"
+                              }`}
+                            >
+                              {label}
+                            </span>
+                            <span className="block text-[11px] text-[#9BA8A2]">{note}</span>
+                          </span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-[#1F2E27] bg-[#0B1410] px-4 py-2.5">
+                    <span className="text-[11px] text-[#9BA8A2]">Need a technical scope?</span>
+                    <Link
+                      href="/contact#inquiry-form"
+                      onClick={() => setOpenMenu(null)}
+                      className="text-xs font-medium text-[#10E8A3] hover:underline"
+                    >
+                      Start inquiry
+                    </Link>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -356,7 +383,7 @@ export function Navbar({ services }: NavbarProps) {
           </button>
         </div>
 
-        {/* Desktop Solutions Mega Menu */}
+        {/* Desktop Solutions Mega Menu (Obsidian Directory + Soft Alabaster Flagship Panel) */}
         <AnimatePresence>
           {servicesOpen && (
             <motion.div
@@ -369,75 +396,94 @@ export function Navbar({ services }: NavbarProps) {
               transition={{ duration: 0.2 }}
               className="absolute left-0 right-0 top-[74px] mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
             >
-              <div className="rounded-xl border border-[#1F2E27] bg-[#0B1410] p-6 shadow-2xl">
-                <div className="mb-4 flex items-center justify-between border-b border-[#1F2E27] pb-3">
-                  <div>
-                    <p className="text-xs font-semibold text-[#10E8A3]">
+              <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[#1F2E27] bg-[#07100C]/98 shadow-[0_24px_48px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-xl lg:grid-cols-12">
+                {/* Left 8 Cols: Clean 2-Column Practice Directory */}
+                <div className="p-6 lg:col-span-8">
+                  <div className="mb-4 flex items-center justify-between border-b border-[#1F2E27] pb-3">
+                    <p className="text-xs font-medium text-[#10E8A3]">
                       Engineering Practices
                     </p>
-                    <p className="text-sm text-[#9BA8A2]">
-                      Dedicated AI and full-stack software practices built for production workloads.
-                    </p>
+                    <Link
+                      href="/services"
+                      onClick={() => setOpenMenu(null)}
+                      className="text-xs font-medium text-[#C5D0CB] underline decoration-[#2B4036] underline-offset-4 transition-colors hover:text-[#10E8A3] hover:decoration-[#10E8A3]"
+                    >
+                      All 7 practices
+                    </Link>
                   </div>
-                  <Link
-                    href="/services"
-                    onClick={() => setOpenMenu(null)}
-                    className="inline-flex min-h-[44px] items-center rounded-lg border border-[#1F2E27] px-3.5 py-2 text-xs font-medium text-[#F4F6F5] hover:border-[#10E8A3]"
-                  >
-                    <span>All Services</span>
-                  </Link>
+
+                  <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                    {services.map((service) => {
+                      const isServiceActive = pathname === `/services/${service.slug}`;
+                      return (
+                        <Link
+                          key={service.id}
+                          href={`/services/${service.slug}`}
+                          onClick={() => setOpenMenu(null)}
+                          className={`group flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors ${
+                            isServiceActive
+                              ? "bg-[#111D18]"
+                              : "hover:bg-white/[0.04]"
+                          }`}
+                        >
+                          <span
+                            className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                              isServiceActive
+                                ? "border-[#10E8A3]/50 bg-[#050C09]"
+                                : "border-[#1F2E27] bg-[#0B1410] group-hover:border-[#10E8A3]/45"
+                            }`}
+                          >
+                            <ServiceIcon slug={service.slug} className="h-4 w-4" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-baseline justify-between gap-2">
+                              <span
+                                className={`truncate font-display text-sm font-medium transition-colors ${
+                                  isServiceActive
+                                    ? "text-[#10E8A3]"
+                                    : "text-[#F4F6F5] group-hover:text-[#10E8A3]"
+                                }`}
+                              >
+                                {service.shortTitle}
+                              </span>
+                              <span className="tabular-nums font-mono text-[11px] text-[#9BA8A2]">
+                                {service.order}
+                              </span>
+                            </div>
+                            <p className="mt-0.5 line-clamp-1 text-xs text-[#9BA8A2]">
+                              {service.summary}
+                            </p>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-4">
-                  {services.map((service) => (
-                    <Link
-                      key={service.id}
-                      href={`/services/${service.slug}`}
-                      onClick={() => setOpenMenu(null)}
-                      className="group rounded-lg border border-[#1F2E27] bg-[#111916] p-3.5 transition-colors hover:border-[#10E8A3]/60 hover:bg-[#15221D]"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#1F2E27] bg-[#050C09] transition-colors group-hover:border-[#10E8A3]/50">
-                          <ServiceIcon slug={service.slug} className="h-5 w-5" />
-                        </span>
-                        <span className="tabular-nums font-mono text-xs text-[#10E8A3]">
-                          {service.order}
-                        </span>
-                      </div>
-                      <p className="mt-3 font-display text-sm font-semibold text-[#F4F6F5] group-hover:text-[#10E8A3]">
-                        {service.shortTitle}
-                      </p>
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#9BA8A2]">
-                        {service.summary}
-                      </p>
-                    </Link>
-                  ))}
-
-                  <Link
-                    href="/ai-solutions"
-                    onClick={() => setOpenMenu(null)}
-                    className="group flex flex-col justify-between rounded-lg border border-[#10E8A3]/40 bg-[#050C09] p-3.5 transition-colors hover:border-[#10E8A3]"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#10E8A3]/40 bg-[#0B2219] text-[#10E8A3]">
-                          <Cpu className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                        <span className="text-xs font-medium text-[#10E8A3]">
-                          AI Architecture
-                        </span>
-                      </div>
-                      <p className="mt-3 font-display text-sm font-semibold text-[#F4F6F5]">
-                        AI Solutions Platform
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[#9BA8A2]">
-                        Autonomous agents, RAG knowledge workspaces, and document pipelines.
-                      </p>
+                {/* Right 4 Cols: Soft Alabaster Highlight Panel */}
+                <div className="flex flex-col justify-between border-t border-[#1F2E27] bg-[#F4F6F5] p-6 text-[#111715] lg:col-span-4 lg:border-t-0 lg:border-l">
+                  <div>
+                    <div className="flex items-center gap-2 text-xs font-medium text-[#046A49]">
+                      <Cpu className="h-4 w-4" aria-hidden="true" />
+                      <span>Applied AI Architecture</span>
                     </div>
-                    <span className="mt-3 text-xs font-medium text-[#10E8A3] group-hover:underline">
-                      Inspect AI Architecture
-                    </span>
-                  </Link>
+                    <h3 className="mt-3 font-display text-lg font-medium leading-snug text-[#111715]">
+                      AI Solutions Platform
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#4A5852]">
+                      Autonomous tool-using agents, permission-aware RAG retrieval, and structured document intelligence pipelines built for production workloads.
+                    </p>
+                  </div>
+
+                  <div className="mt-6 border-t border-[#D3DDD8] pt-4">
+                    <Link
+                      href="/ai-solutions"
+                      onClick={() => setOpenMenu(null)}
+                      className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#050C09] px-4 py-2.5 text-xs font-semibold text-[#F4F6F5] transition-colors hover:bg-[#046A49]"
+                    >
+                      Explore AI Architecture
+                    </Link>
+                  </div>
                 </div>
               </div>
             </motion.div>
