@@ -66,7 +66,7 @@ export function AISolutionsSection({ solutions }: AISolutionsSectionProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2">
+            <div className="lg:col-span-6 grid grid-cols-2 gap-px bg-[#D3DDD8]">
               {[
                 {
                   heading: "ISO 9001:2015",
@@ -84,19 +84,17 @@ export function AISolutionsSection({ solutions }: AISolutionsSectionProps) {
                   heading: "Ahmedabad HQ",
                   caption: "Dedicated engineering team for global clients",
                 },
-              ].map((cell, index) => (
+              ].map((cell) => (
                 <div
                   key={cell.heading}
-                  className={`flex flex-col justify-between bg-[#E6ECE9] p-7 transition-colors duration-200 hover:bg-[#DFE7E3] sm:p-8 ${
-                    index % 2 === 0 ? "sm:border-r border-[#D3DDD8]" : ""
-                  } ${index < 2 ? "border-b border-[#D3DDD8]" : ""} ${
-                    index === 2 ? "border-b sm:border-b-0 border-[#D3DDD8]" : ""
-                  }`}
+                  className="flex flex-col justify-between bg-[#E6ECE9] p-4 transition-colors duration-200 hover:bg-[#DFE7E3] sm:p-8"
                 >
-                  <p className="font-display text-2xl font-medium tracking-tight text-[#111715] sm:text-3xl">
+                  <p className="font-display text-lg font-medium tracking-tight text-[#111715] sm:text-3xl">
                     {cell.heading}
                   </p>
-                  <p className="mt-6 text-xs font-medium text-[#4A5852]">{cell.caption}</p>
+                  <p className="mt-3 text-[11px] font-medium leading-snug text-[#4A5852] sm:mt-6 sm:text-xs">
+                    {cell.caption}
+                  </p>
                 </div>
               ))}
             </div>
@@ -206,7 +204,7 @@ export function AISolutionsSection({ solutions }: AISolutionsSectionProps) {
                 </svg>
               </div>
 
-              <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="AI capability pipelines">
+              <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" role="tablist" aria-label="AI capability pipelines">
                 {solutions.map((item) => {
                   const isSelected = item.id === active.id;
                   return (
@@ -216,7 +214,7 @@ export function AISolutionsSection({ solutions }: AISolutionsSectionProps) {
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => setSelectedId(item.id)}
-                      className={`min-h-[44px] rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors ${
+                      className={`min-h-[52px] rounded-lg border px-3 py-2 text-left text-xs font-medium leading-snug transition-colors sm:min-h-[44px] sm:px-3.5 sm:text-center ${
                         isSelected
                           ? "border-[#046A49] bg-[#111715] text-[#F4F6F5]"
                           : "border-[#D3DDD8] bg-[#F4F6F5] text-[#4A5852] hover:border-[#046A49]/45 hover:text-[#111715]"
@@ -263,13 +261,11 @@ export function AISolutionsSection({ solutions }: AISolutionsSectionProps) {
           </div>
 
           {/* Bottom Pipeline Strip */}
-          <div className="grid grid-cols-1 border-t border-[#D3DDD8] bg-[#F4F6F5] md:grid-cols-2 lg:grid-cols-4">
-            {pipelineNodes.map((node, idx) => (
+          <div className="grid grid-cols-1 gap-px border-t border-[#D3DDD8] bg-[#D3DDD8] md:grid-cols-2 lg:grid-cols-4">
+            {pipelineNodes.map((node) => (
               <div
                 key={node.step}
-                className={`p-5 transition-colors duration-200 hover:bg-[#E6ECE9]/55 ${
-                  idx < 3 ? "border-b lg:border-b-0 lg:border-r border-[#D3DDD8]" : ""
-                }`}
+                className="bg-[#F4F6F5] p-5 transition-colors duration-200 hover:bg-[#E6ECE9]/55"
               >
                 <span className="font-mono text-xs font-semibold text-[#046A49]">
                   {node.step} / {node.label}

@@ -31,9 +31,23 @@ const TIMELINE_OPTIONS = [
 
 interface InquiryFormProps {
   defaultService?: string;
+  variant?: "dark" | "light";
 }
 
-export function InquiryForm({ defaultService }: InquiryFormProps) {
+export function InquiryForm({ defaultService, variant = "dark" }: InquiryFormProps) {
+  const isLight = variant === "light";
+  const surfaceClass = isLight
+    ? "border-[#D3DDD8] bg-white shadow-[0_1px_2px_rgba(17,23,21,0.04)]"
+    : "border-[#1F2E27] bg-[#0B1410]";
+  const labelClass = isLight ? "text-[#111715]" : "text-[#F4F6F5]";
+  const starClass = isLight ? "text-[#046A49]" : "text-[#10E8A3]";
+  const inputClass = isLight
+    ? "border-[#D3DDD8] bg-[#F4F6F5] text-[#111715] placeholder:text-[#4A5852] focus:border-[#046A49]"
+    : "border-[#1F2E27] bg-[#050C09] text-[#F4F6F5] placeholder:text-[#9BA8A2] focus:border-[#10E8A3]";
+  const mutedTextClass = isLight ? "text-[#4A5852]" : "text-[#9BA8A2]";
+  const attachClass = isLight
+    ? "border-[#D3DDD8] bg-[#F4F6F5] text-[#111715] hover:border-[#046A49]"
+    : "border-[#1F2E27] bg-[#050C09] text-[#F4F6F5] hover:border-[#10E8A3]";
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [companyName, setCompanyName] = useState("");
@@ -148,7 +162,7 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
       id="inquiry-form"
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-xl border border-[#1F2E27] bg-[#0B1410] p-6 sm:p-8"
+      className={`rounded-2xl border p-6 sm:p-8 ${surfaceClass}`}
     >
       {/* Honeypot field for automated bot filtering */}
       <div className="sr-only" aria-hidden="true">
@@ -166,8 +180,8 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="fullName" className="block text-sm font-medium text-[#F4F6F5]">
-            Full Name <span className="text-[#10E8A3]">*</span>
+          <label htmlFor="fullName" className={`block text-sm font-medium ${labelClass}`}>
+            Full Name <span className={starClass}>*</span>
           </label>
           <input
             id="fullName"
@@ -177,13 +191,13 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Your full name"
-            className="mt-2 min-h-[44px] w-full rounded-lg border border-[#1F2E27] bg-[#050C09] px-3.5 py-2.5 text-sm text-[#F4F6F5] placeholder:text-[#9BA8A2]/60 focus:border-[#10E8A3]"
+            className={`mt-2 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-sm transition-colors ${inputClass}`}
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-[#F4F6F5]">
-            Business Email <span className="text-[#10E8A3]">*</span>
+          <label htmlFor="email" className={`block text-sm font-medium ${labelClass}`}>
+            Business Email <span className={starClass}>*</span>
           </label>
           <input
             id="email"
@@ -193,12 +207,12 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="mt-2 min-h-[44px] w-full rounded-lg border border-[#1F2E27] bg-[#050C09] px-3.5 py-2.5 text-sm text-[#F4F6F5] placeholder:text-[#9BA8A2]/60 focus:border-[#10E8A3]"
+            className={`mt-2 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-sm transition-colors ${inputClass}`}
           />
         </div>
 
         <div>
-          <label htmlFor="companyName" className="block text-sm font-medium text-[#F4F6F5]">
+          <label htmlFor="companyName" className={`block text-sm font-medium ${labelClass}`}>
             Company Name
           </label>
           <input
@@ -208,12 +222,12 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
             placeholder="Your organization"
-            className="mt-2 min-h-[44px] w-full rounded-lg border border-[#1F2E27] bg-[#050C09] px-3.5 py-2.5 text-sm text-[#F4F6F5] placeholder:text-[#9BA8A2]/60 focus:border-[#10E8A3]"
+            className={`mt-2 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-sm transition-colors ${inputClass}`}
           />
         </div>
 
         <div>
-          <label htmlFor="phone" className="block text-sm font-medium text-[#F4F6F5]">
+          <label htmlFor="phone" className={`block text-sm font-medium ${labelClass}`}>
             Phone Number
           </label>
           <input
@@ -223,24 +237,28 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="Your phone number"
-            className="mt-2 min-h-[44px] w-full rounded-lg border border-[#1F2E27] bg-[#050C09] px-3.5 py-2.5 text-sm text-[#F4F6F5] placeholder:text-[#9BA8A2]/60 focus:border-[#10E8A3]"
+            className={`mt-2 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-sm transition-colors ${inputClass}`}
           />
         </div>
       </div>
 
       {/* Required Services */}
       <fieldset className="mt-6">
-        <legend className="text-sm font-medium text-[#F4F6F5]">Required Services</legend>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <legend className={`text-sm font-medium ${labelClass}`}>Required Services</legend>
+        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {SERVICE_OPTIONS.map((service) => {
             const checked = selectedServices.includes(service);
             return (
               <label
                 key={service}
-                className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg border px-3.5 py-2 text-xs sm:text-sm transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-2.5 rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors sm:text-[13px] ${
                   checked
-                    ? "border-[#10E8A3] bg-[#111916] text-[#F4F6F5]"
-                    : "border-[#1F2E27] bg-[#050C09] text-[#9BA8A2] hover:border-[#2B4036] hover:text-[#F4F6F5]"
+                    ? isLight
+                      ? "border-[#046A49] bg-[#E6ECE9] text-[#111715]"
+                      : "border-[#10E8A3] bg-[#111916] text-[#F4F6F5]"
+                    : isLight
+                      ? "border-[#D3DDD8] bg-[#F4F6F5] text-[#4A5852] hover:border-[#046A49]/60 hover:text-[#111715]"
+                      : "border-[#1F2E27] bg-[#050C09] text-[#9BA8A2] hover:border-[#2B4036] hover:text-[#F4F6F5]"
                 }`}
               >
                 <input
@@ -251,8 +269,14 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
                 />
                 <span
                   aria-hidden="true"
-                  className={`h-2.5 w-2.5 rounded-sm border ${
-                    checked ? "border-[#10E8A3] bg-[#10E8A3]" : "border-[#2B4036]"
+                  className={`h-2.5 w-2.5 shrink-0 rounded-sm border ${
+                    checked
+                      ? isLight
+                        ? "border-[#046A49] bg-[#046A49]"
+                        : "border-[#10E8A3] bg-[#10E8A3]"
+                      : isLight
+                        ? "border-[#9BA8A2] bg-white"
+                        : "border-[#2B4036]"
                   }`}
                 />
                 <span>{service}</span>
@@ -264,14 +288,14 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
 
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="budgetRange" className="block text-sm font-medium text-[#F4F6F5]">
+          <label htmlFor="budgetRange" className={`block text-sm font-medium ${labelClass}`}>
             Estimated Budget
           </label>
           <select
             id="budgetRange"
             value={budgetRange}
             onChange={(e) => setBudgetRange(e.target.value)}
-            className="mt-2 min-h-[44px] w-full rounded-lg border border-[#1F2E27] bg-[#050C09] px-3.5 py-2.5 text-sm text-[#F4F6F5] focus:border-[#10E8A3]"
+            className={`mt-2 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-sm transition-colors ${inputClass}`}
           >
             {BUDGET_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
@@ -282,14 +306,14 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
         </div>
 
         <div>
-          <label htmlFor="timeline" className="block text-sm font-medium text-[#F4F6F5]">
+          <label htmlFor="timeline" className={`block text-sm font-medium ${labelClass}`}>
             Project Timeline
           </label>
           <select
             id="timeline"
             value={timeline}
             onChange={(e) => setTimeline(e.target.value)}
-            className="mt-2 min-h-[44px] w-full rounded-lg border border-[#1F2E27] bg-[#050C09] px-3.5 py-2.5 text-sm text-[#F4F6F5] focus:border-[#10E8A3]"
+            className={`mt-2 min-h-[44px] w-full rounded-lg border px-3.5 py-2.5 text-sm transition-colors ${inputClass}`}
           >
             {TIMELINE_OPTIONS.map((opt) => (
               <option key={opt} value={opt}>
@@ -301,8 +325,8 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
       </div>
 
       <div className="mt-6">
-        <label htmlFor="description" className="block text-sm font-medium text-[#F4F6F5]">
-          Project Description <span className="text-[#10E8A3]">*</span>
+        <label htmlFor="description" className={`block text-sm font-medium ${labelClass}`}>
+          Project Description <span className={starClass}>*</span>
         </label>
         <textarea
           id="description"
@@ -312,22 +336,22 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Outline your goals, users, key workflows, or integration requirements..."
-          className="mt-2 w-full rounded-lg border border-[#1F2E27] bg-[#050C09] px-3.5 py-3 text-sm text-[#F4F6F5] placeholder:text-[#9BA8A2]/60 focus:border-[#10E8A3]"
+          className={`mt-2 w-full rounded-lg border px-3.5 py-3 text-sm transition-colors ${inputClass}`}
         />
       </div>
 
       {/* Optional File Attachment */}
       <div className="mt-5">
-        <label htmlFor="attachment" className="block text-sm font-medium text-[#F4F6F5]">
+        <label htmlFor="attachment" className={`block text-sm font-medium ${labelClass}`}>
           Optional Specification or RFP Attachment
         </label>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <label
             htmlFor="attachment"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#1F2E27] bg-[#050C09] px-4 py-2 text-xs font-medium text-[#F4F6F5] hover:border-[#10E8A3]"
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg border px-4 py-2 text-xs font-medium transition-colors ${attachClass}`}
           >
-            <Paperclip className="h-4 w-4 text-[#10E8A3]" aria-hidden="true" />
-            <span>{file ? "Replace File" : "Attach PDF, DOC, or Image (Max 5 MB)"}</span>
+            <Paperclip className={`h-4 w-4 shrink-0 ${starClass}`} aria-hidden="true" />
+            <span>{file ? "Replace File" : "Attach Brief (Max 5 MB)"}</span>
           </label>
           <input
             id="attachment"
@@ -338,13 +362,19 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
             className="sr-only"
           />
           {file && (
-            <span className="inline-flex items-center gap-2 rounded-md border border-[#1F2E27] bg-[#050C09] px-3 py-1.5 text-xs text-[#F4F6F5]">
+            <span
+              className={`inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs ${
+                isLight
+                  ? "border-[#D3DDD8] bg-[#F4F6F5] text-[#111715]"
+                  : "border-[#1F2E27] bg-[#050C09] text-[#F4F6F5]"
+              }`}
+            >
               <span>{file.name}</span>
               <button
                 type="button"
                 aria-label="Remove attached file"
                 onClick={() => setFile(null)}
-                className="text-[#9BA8A2] hover:text-[#F4F6F5]"
+                className={isLight ? "text-[#4A5852] hover:text-[#111715]" : "text-[#9BA8A2] hover:text-[#F4F6F5]"}
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -357,12 +387,21 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
       {status === "error" && (
         <div
           role="alert"
-          className="mt-6 flex items-start gap-3 rounded-lg border border-red-400/50 bg-red-950/40 p-4 text-sm text-[#F4F6F5]"
+          className={`mt-6 flex items-start gap-3 rounded-lg border p-4 text-sm ${
+            isLight
+              ? "border-red-300 bg-red-50 text-red-950"
+              : "border-red-400/50 bg-red-950/40 text-[#F4F6F5]"
+          }`}
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-300" aria-hidden="true" />
+          <AlertCircle
+            className={`mt-0.5 h-4 w-4 shrink-0 ${isLight ? "text-red-700" : "text-red-300"}`}
+            aria-hidden="true"
+          />
           <div>
             <p className="font-medium">Submission needs attention</p>
-            <p className="mt-0.5 text-xs text-red-100">{feedback}</p>
+            <p className={`mt-0.5 text-xs ${isLight ? "text-red-800" : "text-red-100"}`}>
+              {feedback}
+            </p>
           </div>
         </div>
       )}
@@ -370,14 +409,21 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
       {status === "success" && (
         <div
           role="status"
-          className="mt-6 flex items-start gap-3 rounded-lg border border-[#10E8A3]/60 bg-[#050C09] p-4 text-sm text-[#F4F6F5]"
+          className={`mt-6 flex items-start gap-3 rounded-lg border p-4 text-sm ${
+            isLight
+              ? "border-[#046A49]/40 bg-[#E6ECE9] text-[#111715]"
+              : "border-[#10E8A3]/60 bg-[#050C09] text-[#F4F6F5]"
+          }`}
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#10E8A3]" aria-hidden="true" />
+          <CheckCircle2
+            className={`mt-0.5 h-4 w-4 shrink-0 ${starClass}`}
+            aria-hidden="true"
+          />
           <div>
             <p className="font-medium">Project Brief Recorded</p>
-            <p className="mt-0.5 text-xs text-[#9BA8A2]">{feedback}</p>
+            <p className={`mt-0.5 text-xs ${mutedTextClass}`}>{feedback}</p>
             {referenceId && (
-              <p className="mt-1 font-mono text-[11px] text-[#10E8A3]">
+              <p className={`mt-1 font-mono text-[11px] ${starClass}`}>
                 Reference ID: {referenceId}
               </p>
             )}
@@ -386,13 +432,13 @@ export function InquiryForm({ defaultService }: InquiryFormProps) {
       )}
 
       <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-xs text-[#9BA8A2]">
-          Submissions are saved directly to Spaceon&apos;s inquiry workspace.
+        <p className={`text-xs ${mutedTextClass}`}>
+          Reviewed directly by a SpaceOn engineering lead.
         </p>
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#10E8A3] px-7 py-3 text-sm font-semibold text-[#050C09] border border-[#10E8A3] transition-colors hover:bg-[#34F5B6] active:bg-[#0DD193] disabled:opacity-60"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-[#10E8A3] bg-[#10E8A3] px-7 py-3 text-sm font-semibold text-[#050C09] transition-colors hover:bg-[#34F5B6] active:bg-[#0DD193] disabled:opacity-60"
         >
           {status === "submitting" ? "Sending Project Brief..." : "Discuss Your Project"}
         </button>

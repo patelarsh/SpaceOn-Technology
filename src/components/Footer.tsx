@@ -43,12 +43,12 @@ export function Footer({ settings, services, industries }: FooterProps) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 py-10 sm:grid-cols-2 sm:gap-10 sm:py-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 className="font-display text-sm font-semibold text-[#F4F6F5]">
               Engineering Services
             </h2>
-            <ul className="mt-4 grid grid-cols-1 gap-2.5">
+            <ul className="mt-3 grid grid-cols-1 gap-y-0">
               {services.map((service) => (
                 <li key={service.id}>
                   <Link
@@ -66,13 +66,13 @@ export function Footer({ settings, services, industries }: FooterProps) {
             <h2 className="font-display text-sm font-semibold text-[#F4F6F5]">
               AI &amp; Industries
             </h2>
-            <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-0 lg:grid-cols-1">
               <li>
                 <Link
                   href="/ai-solutions"
                   className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#10E8A3] hover:underline"
                 >
-                  AI Solutions Architecture
+                  AI Solutions
                 </Link>
               </li>
               {industries.slice(0, 6).map((industry) => (

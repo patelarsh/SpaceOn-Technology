@@ -121,7 +121,7 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
                     className={`group h-full w-full overflow-hidden rounded-2xl border transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10E8A3] ${surfaceClass}`}
                   >
                   <div className="grid h-full grid-cols-1 sm:grid-cols-12">
-                    <div className="flex flex-col justify-between p-7 sm:col-span-7 sm:p-8">
+                    <div className="flex flex-col justify-between p-5 sm:col-span-7 sm:p-8">
                       <div>
                         <div className="flex items-center justify-between gap-2">
                           <span
@@ -140,18 +140,18 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
                           </span>
                         </div>
 
-                        <h3 className="mt-4 font-display text-xl font-medium leading-snug tracking-[-0.02em] sm:text-2xl">
+                        <h3 className="mt-3 font-display text-xl font-medium leading-snug tracking-[-0.02em] sm:mt-4 sm:text-2xl">
                           {service.title}
                         </h3>
                         <p
-                          className={`mt-2.5 text-sm leading-relaxed ${
+                          className={`mt-2 text-sm leading-relaxed sm:mt-2.5 ${
                             isDark ? "text-[#C5D0CB]" : "text-[#4A5852]"
                           }`}
                         >
                           {service.summary}
                         </p>
 
-                        <ul className="mt-5 grid grid-cols-1 gap-x-4 gap-y-1.5 sm:grid-cols-2">
+                        <ul className="mt-4 grid grid-cols-1 gap-x-4 gap-y-1.5 sm:mt-5 sm:grid-cols-2">
                           {service.deliverables.map((item) => (
                             <li
                               key={item}
@@ -172,7 +172,7 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
                       </div>
 
                       <div
-                        className={`mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t pt-4 ${
+                        className={`mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t pt-4 sm:mt-6 ${
                           isDark ? "border-white/[0.08]" : "border-[#D3DDD8]"
                         }`}
                       >
@@ -196,10 +196,10 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
                     </div>
 
                     <div
-                      className={`flex min-h-[220px] items-center justify-center overflow-hidden sm:col-span-5 ${
+                      className={`order-first flex min-h-[192px] items-center justify-center overflow-hidden sm:order-last sm:col-span-5 sm:min-h-[232px] ${
                         isDark
-                          ? ""
-                          : "m-5 rounded-xl border border-[#1F2E27] bg-[#060B09]"
+                          ? "p-2 sm:p-4"
+                          : "mx-5 mt-5 rounded-xl border border-[#1F2E27] bg-[#060B09] sm:m-5"
                       }`}
                     >
                       <ServiceCardVisual slug={service.slug} />

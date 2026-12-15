@@ -24,17 +24,17 @@ function AIArtwork() {
   return (
     <div
       aria-hidden="true"
-      className="relative flex h-full w-full items-center justify-center overflow-hidden"
+      className="relative flex h-full w-full items-center justify-center overflow-hidden p-5 sm:p-7"
     >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(16,232,163,0.24),transparent_65%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(16,232,163,0.22),transparent_62%)]" />
 
       <div className="relative flex items-center justify-center">
-        <div className="flex h-44 w-44 items-center justify-center rounded-[30px] border border-[#10E8A3]/[0.14] bg-white/[0.015] backdrop-blur-[2px]">
-          <div className="flex h-36 w-36 items-center justify-center rounded-[24px] border border-[#10E8A3]/[0.20] bg-white/[0.02] backdrop-blur-[2px]">
-            <div className="flex h-28 w-28 items-center justify-center rounded-[19px] border border-white/[0.14] bg-white/[0.03] backdrop-blur-sm">
-              <div className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-[14px] border border-white/[0.18] bg-gradient-to-b from-white/[0.16] via-[#10E8A3]/[0.14] to-white/[0.03] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_0_32px_rgba(16,232,163,0.24)] transition-transform duration-500 ease-out group-hover:scale-105">
+        <div className="flex h-36 w-36 items-center justify-center rounded-[26px] border border-[#10E8A3]/[0.14] bg-white/[0.015] backdrop-blur-[2px] sm:h-40 sm:w-40 sm:rounded-[28px]">
+          <div className="flex h-28 w-28 items-center justify-center rounded-[20px] border border-[#10E8A3]/[0.20] bg-white/[0.02] backdrop-blur-[2px] sm:h-32 sm:w-32 sm:rounded-[22px]">
+            <div className="flex h-[88px] w-[88px] items-center justify-center rounded-[16px] border border-white/[0.14] bg-white/[0.03] backdrop-blur-sm sm:h-24 sm:w-24">
+              <div className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-[12px] border border-white/[0.18] bg-gradient-to-b from-white/[0.16] via-[#10E8A3]/[0.14] to-white/[0.03] shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_0_28px_rgba(16,232,163,0.22)] backdrop-blur-md transition-transform duration-500 ease-out group-hover:scale-105 sm:h-[72px] sm:w-[72px]">
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.18] via-transparent to-transparent" />
-                <span className="relative z-10 font-display text-2xl font-semibold tracking-tight text-[#10E8A3]">
+                <span className="relative z-10 font-display text-xl font-semibold tracking-tight text-[#10E8A3] sm:text-2xl">
                   AI
                 </span>
               </div>

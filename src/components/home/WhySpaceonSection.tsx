@@ -94,7 +94,7 @@ export function WhySpaceonSection() {
               </p>
 
               {/* Toggle between Architecture & Delivery pillars */}
-              <div className="mt-6 inline-flex rounded-lg border border-[#1F2E27] bg-[#050C09] p-1" role="tablist" aria-label="SpaceOn differentiator groups">
+              <div className="mt-6 grid w-full grid-cols-2 gap-1 rounded-lg border border-[#1F2E27] bg-[#050C09] p-1 sm:inline-flex sm:w-auto sm:gap-0" role="tablist" aria-label="SpaceOn differentiator groups">
                 {PILLAR_GROUPS.map((grp, idx) => (
                   <button
                     key={grp.id}
@@ -102,7 +102,7 @@ export function WhySpaceonSection() {
                     role="tab"
                     aria-selected={idx === groupIndex}
                     onClick={() => setGroupIndex(idx)}
-                    className={`min-h-[44px] rounded-md px-3.5 py-2 text-xs font-medium transition-colors ${
+                    className={`min-h-[44px] rounded-md px-3 py-2 text-center text-xs font-medium leading-snug transition-colors sm:px-3.5 ${
                       idx === groupIndex
                         ? "bg-[#111916] text-[#10E8A3]"
                         : "text-[#9BA8A2] hover:text-[#F4F6F5]"

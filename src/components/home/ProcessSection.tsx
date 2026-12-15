@@ -127,20 +127,20 @@ export function ProcessSection() {
         {/* Centered Floating Detail Card Connected to Active V-Model Stage */}
         <RevealBlock delay={0.08}>
           <div className="mx-auto mt-10 max-w-md rounded-xl border border-[#2B4036] bg-[#0B1410]/95 p-5 shadow-[inset_0_1px_0_rgba(244,246,245,0.06)] sm:p-6">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#1F2E27] bg-[#050C09]">
+          <div className="flex items-start justify-between gap-3 sm:items-center">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1F2E27] bg-[#050C09]">
                 <PillarIcon code={active.number} className="h-5 w-5" />
               </span>
-              <div>
+              <div className="min-w-0">
                 <p className="font-mono text-[11px] text-[#10E8A3]">
                   {active.number} / {active.label}
                 </p>
-                <p className="text-xs text-[#9BA8A2]">{active.deliverable}</p>
+                <p className="text-xs leading-snug text-[#9BA8A2]">{active.deliverable}</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
                 aria-label="Previous delivery stage"
@@ -305,13 +305,17 @@ export function ProcessSection() {
               role="tab"
               aria-selected={idx === activeIndex}
               onClick={() => setActiveIndex(idx)}
-              className={`min-h-[44px] rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors ${
+              className={`flex min-h-[58px] flex-col items-start justify-between rounded-lg border px-3 py-2.5 text-left text-xs font-medium leading-snug transition-colors sm:min-h-[44px] sm:flex-row sm:items-center sm:gap-1 sm:px-3.5 sm:py-2 ${
                 idx === activeIndex
                   ? "border-[#10E8A3] bg-[#0B2219] text-[#F4F6F5]"
                   : "border-[#1F2E27] bg-[#0B1410] text-[#9BA8A2] hover:border-[#10E8A3]/45 hover:text-[#F4F6F5]"
               }`}
             >
-              {node.number} / {node.label}
+              <span className="font-mono text-[10px] text-[#10E8A3] sm:text-xs sm:text-inherit">
+                {node.number}
+                <span className="hidden sm:inline"> /</span>
+              </span>
+              <span>{node.label}</span>
             </button>
           ))}
         </div>

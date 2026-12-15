@@ -117,11 +117,11 @@ export function FeaturedWorkSection({ projects }: FeaturedWorkSectionProps) {
             </div>
           </motion.div>
 
-          {/* Bottom 4-Column Compact Architectural Selector */}
+          {/* Bottom 2x2 (Mobile/Tablet) -> 4-Column (Desktop) Architectural Selector */}
           <div
             role="tablist"
             aria-label="Reference architectural case studies"
-            className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-3.5 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4"
           >
             {displayProjects.map((project, idx) => {
               const isSelected = project.id === activeProject.id;
@@ -132,22 +132,22 @@ export function FeaturedWorkSection({ projects }: FeaturedWorkSectionProps) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveId(project.id)}
-                  className={`group flex flex-col justify-between rounded-xl border p-4 text-left transition-[transform,border-color] duration-200 ${
+                  className={`group flex min-h-[76px] flex-col justify-between rounded-xl border p-3.5 text-left transition-[transform,border-color] duration-200 sm:p-4 ${
                     isSelected
                       ? "border-[#F4F6F5] bg-[#F4F6F5] text-[#111715]"
                       : "border-[#1F2E27] bg-[#0B1410] text-[#F4F6F5] hover:-translate-y-0.5 hover:border-[#2B4036] hover:bg-[#101A15]"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex w-full items-center justify-between gap-2">
                     <span
-                      className={`tabular-nums font-mono text-xs font-semibold ${
+                      className={`tabular-nums font-mono text-[11px] font-semibold sm:text-xs ${
                         isSelected ? "text-[#046A49]" : "text-[#10E8A3]"
                       }`}
                     >
                       0{idx + 1} · {project.category.split(" ")[0]}
                     </span>
                     <span
-                      className={`text-[11px] font-medium ${
+                      className={`hidden text-[11px] font-medium sm:inline ${
                         isSelected ? "text-[#4A5852]" : "text-[#9BA8A2]"
                       }`}
                     >
@@ -155,16 +155,16 @@ export function FeaturedWorkSection({ projects }: FeaturedWorkSectionProps) {
                     </span>
                   </div>
 
-                  <div className="mt-3">
+                  <div className="mt-2 sm:mt-3">
                     <h4
-                      className={`font-display text-base font-medium leading-snug ${
+                      className={`font-display text-xs font-medium leading-snug sm:text-base ${
                         isSelected ? "text-[#111715]" : "text-[#F4F6F5]"
                       }`}
                     >
                       {project.title}
                     </h4>
                     <p
-                      className={`mt-1.5 line-clamp-2 text-xs leading-relaxed ${
+                      className={`mt-1.5 hidden line-clamp-2 text-xs leading-relaxed sm:block ${
                         isSelected ? "text-[#4A5852]" : "text-[#9BA8A2]"
                       }`}
                     >
