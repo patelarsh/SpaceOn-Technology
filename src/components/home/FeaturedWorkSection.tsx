@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ProjectItem } from "@/lib/types";
 import { RevealBlock } from "../MotionPrimitives";
 
@@ -58,8 +59,43 @@ export function FeaturedWorkSection({ projects }: FeaturedWorkSectionProps) {
   const clientProjects = projects.filter((p) => !p.isDemonstration).slice(0, 3);
   const displayProjects =
     clientProjects.length === 3 ? clientProjects : projects.slice(0, 3);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
 
   if (displayProjects.length === 0) return null;
+
+  const scrollToSlide = (index: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const bounded =
+      ((index % displayProjects.length) + displayProjects.length) %
+      displayProjects.length;
+    const targetCard = track.children.item(bounded) as HTMLElement | null;
+    if (targetCard) {
+      track.scrollTo({
+        left: targetCard.offsetLeft - track.offsetLeft,
+        behavior: "smooth",
+      });
+    }
+    setActiveSlide(bounded);
+  };
+
+  const handleTrackScroll = () => {
+    const track = trackRef.current;
+    if (!track || track.children.length === 0) return;
+    const scrollLeft = track.scrollLeft;
+    let closestIndex = 0;
+    let minDistance = Number.POSITIVE_INFINITY;
+    Array.from(track.children).forEach((child, idx) => {
+      const el = child as HTMLElement;
+      const dist = Math.abs((el.offsetLeft - track.offsetLeft) - scrollLeft);
+      if (dist < minDistance) {
+        minDistance = dist;
+        closestIndex = idx;
+      }
+    });
+    setActiveSlide(closestIndex);
+  };
 
   return (
     <section className="border-b border-[#1F2E27] bg-[#050C09] py-14 sm:py-20 lg:py-28">
@@ -88,9 +124,16 @@ export function FeaturedWorkSection({ projects }: FeaturedWorkSectionProps) {
           </div>
         </RevealBlock>
 
-        {/* 3-Column Visual Case Study Showcase */}
+        {/* Mobile Swipe Carousel (< md) + 3-Column Visual Case Study Grid (md+) */}
         <RevealBlock delay={0.08}>
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            ref={trackRef}
+            onScroll={handleTrackScroll}
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Featured client case studies"
+            className="relative mt-10 flex items-stretch gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-3"
+          >
             {displayProjects.map((project, idx) => {
               const meta = CARD_PRESENTATION[project.id];
               const isEmeraldAccent = idx === 1;
@@ -121,7 +164,7 @@ export function FeaturedWorkSection({ projects }: FeaturedWorkSectionProps) {
                 <Link
                   key={project.id}
                   href={`/work/${project.slug}`}
-                  className={`group flex h-full flex-col justify-between overflow-hidden rounded-[22px] border transition-all duration-300 hover:-translate-y-1 ${isThirdOnTablet} ${
+                  className={`group flex w-full shrink-0 snap-center snap-always flex-col justify-between overflow-hidden rounded-[22px] border transition-all duration-300 md:h-full md:w-auto md:shrink md:hover:-translate-y-1 ${isThirdOnTablet} ${
                     isEmeraldAccent
                       ? "border-[#10E8A3]/40 bg-gradient-to-b from-[#046B49] via-[#034C34] to-[#032A1E] text-[#F4F6F5] shadow-[0_14px_34px_rgba(4,106,73,0.22)] hover:border-[#10E8A3]/80"
                       : "border-[#1F2E27] bg-gradient-to-b from-[#0E1813] via-[#08100C] to-[#050C09] text-[#F4F6F5] hover:border-[#10E8A3]/55"
@@ -219,6 +262,56 @@ export function FeaturedWorkSection({ projects }: FeaturedWorkSectionProps) {
                 </Link>
               );
             })}
+          </div>
+
+          {/* Mobile Carousel Controls (dots + prev/next buttons) */}
+          <div className="mt-5 flex items-center justify-between gap-4 md:hidden">
+            <div className="flex items-center gap-1" role="tablist" aria-label="Select case study slide">
+              {displayProjects.map((project, idx) => {
+                const label = CARD_PRESENTATION[project.id]?.displayName ?? project.title;
+                const isActive = activeSlide === idx;
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Show ${label}`}
+                    onClick={() => scrollToSlide(idx)}
+                    className="inline-flex min-h-[44px] min-w-[28px] items-center justify-center px-1"
+                  >
+                    <span
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        isActive ? "w-7 bg-[#10E8A3]" : "w-2 bg-[#2B4036]"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <span className="mr-1 font-display text-xs font-medium tabular-nums text-[#9BA8A2]">
+                {String(activeSlide + 1).padStart(2, "0")} /{" "}
+                {String(displayProjects.length).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                aria-label="Previous case study"
+                onClick={() => scrollToSlide(activeSlide - 1)}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#1F2E27] bg-[#0B1410] text-[#F4F6F5] transition-colors hover:border-[#10E8A3] hover:text-[#10E8A3]"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next case study"
+                onClick={() => scrollToSlide(activeSlide + 1)}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#1F2E27] bg-[#0B1410] text-[#F4F6F5] transition-colors hover:border-[#10E8A3] hover:text-[#10E8A3]"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </RevealBlock>
       </div>
