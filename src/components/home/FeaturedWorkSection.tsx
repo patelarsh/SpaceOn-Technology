@@ -108,7 +108,14 @@ export function FeaturedWorkSection({ projects }: FeaturedWorkSectionProps) {
                   caption: project.technicalSolution,
                 },
               ];
-              const posterSrc = project.imageSrc || "/images/case-freight.jpg";
+              const fallbackByType: Record<ProjectItem["mockupType"], string> = {
+                pipeline: "/images/case-freight.jpg",
+                telemetry: "/images/case-knowledge.jpg",
+                commerce: "/images/case-saas.jpg",
+                logistics: "/images/case-field.jpg",
+              };
+              const posterSrc =
+                project.imageSrc || fallbackByType[project.mockupType] || "/images/case-freight.jpg";
 
               return (
                 <Link

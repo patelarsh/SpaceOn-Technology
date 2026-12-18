@@ -1,10 +1,47 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { INITIAL_CMS_DATA } from "./seed-data";
-import type { CMSDatabase } from "./types";
+import type { CMSDatabase, ProjectItem } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const CMS_FILE = path.join(DATA_DIR, "cms.json");
+
+const FALLBACK_POSTER_BY_MOCKUP: Record<ProjectItem["mockupType"], string> = {
+  pipeline: "/images/case-freight.jpg",
+  telemetry: "/images/case-knowledge.jpg",
+  commerce: "/images/case-saas.jpg",
+  logistics: "/images/case-field.jpg",
+};
+
+function reconcileProjects(existing?: ProjectItem[]): ProjectItem[] {
+  if (!existing || existing.length === 0) {
+    return INITIAL_CMS_DATA.projects;
+  }
+
+  const seedClientProjects = INITIAL_CMS_DATA.projects.filter((p) => !p.isDemonstration);
+  const seedById = new Map(INITIAL_CMS_DATA.projects.map((p) => [p.id, p]));
+  const hasAnyClientWork = existing.some((p) => !p.isDemonstration);
+
+  const enrichedExisting = existing.map((project) => {
+    const seeded = seedById.get(project.id);
+    const resolvedImage =
+      project.imageSrc || seeded?.imageSrc || FALLBACK_POSTER_BY_MOCKUP[project.mockupType];
+    const resolvedCaption = project.imageCaption || seeded?.imageCaption;
+    return {
+      ...project,
+      imageSrc: resolvedImage,
+      ...(resolvedCaption ? { imageCaption: resolvedCaption } : {}),
+    };
+  });
+
+  if (!hasAnyClientWork) {
+    const existingIds = new Set(enrichedExisting.map((p) => p.id));
+    const missingClientProjects = seedClientProjects.filter((p) => !existingIds.has(p.id));
+    return [...missingClientProjects, ...enrichedExisting];
+  }
+
+  return enrichedExisting;
+}
 
 async function ensureDataDir(): Promise<boolean> {
   try {
@@ -20,11 +57,12 @@ export async function readCMSData(): Promise<CMSDatabase> {
   try {
     const raw = await fs.readFile(CMS_FILE, "utf-8");
     const parsed = JSON.parse(raw) as Partial<CMSDatabase>;
+    const projects = reconcileProjects(parsed.projects);
     return {
       services: parsed.services ?? INITIAL_CMS_DATA.services,
       aiSolutions: parsed.aiSolutions ?? INITIAL_CMS_DATA.aiSolutions,
       industries: parsed.industries ?? INITIAL_CMS_DATA.industries,
-      projects: parsed.projects ?? INITIAL_CMS_DATA.projects,
+      projects,
       articles: parsed.articles ?? INITIAL_CMS_DATA.articles,
       testimonials: parsed.testimonials ?? INITIAL_CMS_DATA.testimonials,
       jobs: parsed.jobs ?? INITIAL_CMS_DATA.jobs,
