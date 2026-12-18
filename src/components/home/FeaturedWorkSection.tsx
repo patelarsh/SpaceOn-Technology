@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -61,24 +61,60 @@ export function FeaturedWorkSection({ projects }: FeaturedWorkSectionProps) {
     clientProjects.length === 3 ? clientProjects : projects.slice(0, 3);
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  if (displayProjects.length === 0) return null;
+  const slideCount = displayProjects.length;
 
-  const scrollToSlide = (index: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const bounded =
-      ((index % displayProjects.length) + displayProjects.length) %
-      displayProjects.length;
-    const targetCard = track.children.item(bounded) as HTMLElement | null;
-    if (targetCard) {
-      track.scrollTo({
-        left: targetCard.offsetLeft - track.offsetLeft,
-        behavior: "smooth",
-      });
-    }
-    setActiveSlide(bounded);
-  };
+  const scrollToSlide = useCallback(
+    (index: number) => {
+      const track = trackRef.current;
+      if (!track || slideCount === 0) return;
+      const bounded = ((index % slideCount) + slideCount) % slideCount;
+      const targetCard = track.children.item(bounded) as HTMLElement | null;
+      if (targetCard) {
+        track.scrollTo({
+          left: targetCard.offsetLeft - track.offsetLeft,
+          behavior: "smooth",
+        });
+      }
+      setActiveSlide(bounded);
+    },
+    [slideCount]
+  );
+
+  useEffect(() => {
+    if (slideCount <= 1 || isPaused) return;
+    if (typeof window === "undefined") return;
+
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let timerId: number | undefined;
+    const scheduleNext = () => {
+      if (timerId !== undefined) {
+        window.clearTimeout(timerId);
+        timerId = undefined;
+      }
+      if (!mobileQuery.matches || reducedMotionQuery.matches) return;
+      timerId = window.setTimeout(() => {
+        scrollToSlide(activeSlide + 1);
+      }, 3500);
+    };
+
+    scheduleNext();
+    mobileQuery.addEventListener("change", scheduleNext);
+    reducedMotionQuery.addEventListener("change", scheduleNext);
+
+    return () => {
+      if (timerId !== undefined) {
+        window.clearTimeout(timerId);
+      }
+      mobileQuery.removeEventListener("change", scheduleNext);
+      reducedMotionQuery.removeEventListener("change", scheduleNext);
+    };
+  }, [activeSlide, isPaused, scrollToSlide, slideCount]);
+
+  if (slideCount === 0) return null;
 
   const handleTrackScroll = () => {
     const track = trackRef.current;
@@ -127,13 +163,20 @@ export function FeaturedWorkSection({ projects }: FeaturedWorkSectionProps) {
         {/* Mobile Swipe Carousel (< md) + 3-Column Visual Case Study Grid (md+) */}
         <RevealBlock delay={0.08}>
           <div
-            ref={trackRef}
-            onScroll={handleTrackScroll}
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Featured client case studies"
-            className="relative mt-10 flex items-stretch gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-3"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onTouchStart={() => setIsPaused(true)}
+            onTouchEnd={() => setIsPaused(false)}
+            onTouchCancel={() => setIsPaused(false)}
           >
+            <div
+              ref={trackRef}
+              onScroll={handleTrackScroll}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Featured client case studies"
+              className="relative mt-10 flex items-stretch gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-3"
+            >
             {displayProjects.map((project, idx) => {
               const meta = CARD_PRESENTATION[project.id];
               const isEmeraldAccent = idx === 1;
@@ -312,6 +355,7 @@ export function FeaturedWorkSection({ projects }: FeaturedWorkSectionProps) {
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
+          </div>
           </div>
         </RevealBlock>
       </div>

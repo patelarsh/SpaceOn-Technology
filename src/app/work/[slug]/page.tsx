@@ -5,102 +5,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { readCMSData } from "@/lib/cms";
+import { resolveStackAsset } from "@/lib/tech-icons";
 import { PageHeader } from "@/components/PageHeader";
 import { ProjectMockup } from "@/components/home/ProjectMockup";
-import { CaseModuleIcon, type CaseModuleKind } from "@/components/EnterpriseIcons";
+import { CaseModuleIcon } from "@/components/EnterpriseIcons";
 
 export const dynamic = "force-dynamic";
-
-const TECH_LOGO_MAP: Record<string, string> = {
-  "next.js": "/tech-logos/nextjs.svg",
-  nextjs: "/tech-logos/nextjs.svg",
-  typescript: "/tech-logos/typescript.svg",
-  react: "/tech-logos/react.svg",
-  "react native": "/tech-logos/react-native.svg",
-  python: "/tech-logos/python.svg",
-  fastapi: "/tech-logos/fastapi.svg",
-  postgresql: "/tech-logos/postgresql.svg",
-  redis: "/tech-logos/redis.svg",
-  docker: "/tech-logos/docker.svg",
-  aws: "/tech-logos/aws.svg",
-  azure: "/tech-logos/azure.svg",
-  "google cloud": "/tech-logos/google-cloud.svg",
-  flutter: "/tech-logos/flutter.svg",
-  laravel: "/tech-logos/laravel.svg",
-  php: "/tech-logos/php.svg",
-  mysql: "/tech-logos/mysql.svg",
-  mongodb: "/tech-logos/mongodb.svg",
-  "node.js": "/tech-logos/nodejs.svg",
-  nodejs: "/tech-logos/nodejs.svg",
-  tailwind: "/tech-logos/tailwindcss.svg",
-  "tailwind css": "/tech-logos/tailwindcss.svg",
-  gemini: "/tech-logos/gemini.svg",
-  openai: "/tech-logos/openai.svg",
-  claude: "/tech-logos/claude.svg",
-  langchain: "/tech-logos/langchain.svg",
-  "vector databases": "/tech-logos/vector-databases.svg",
-  wordpress: "/tech-logos/wordpress.svg",
-  shopify: "/tech-logos/shopify.svg",
-  moodle: "/tech-logos/moodle.svg",
-  joomla: "/tech-logos/joomla.svg",
-  android: "/tech-logos/android.svg",
-  kotlin: "/tech-logos/kotlin.svg",
-  swift: "/tech-logos/swift.svg",
-  kubernetes: "/tech-logos/kubernetes.svg",
-  angular: "/tech-logos/angular.svg",
-  vue: "/tech-logos/vuejs.svg",
-  "vue.js": "/tech-logos/vuejs.svg",
-  go: "/tech-logos/go.svg",
-  pytorch: "/tech-logos/pytorch.svg",
-  tensorflow: "/tech-logos/tensorflow.svg",
-  expo: "/tech-logos/expo.svg",
-};
-
-function resolveStackAsset(label: string): {
-  logoSrc?: string;
-  moduleKind: CaseModuleKind;
-  kindLabel: string;
-} {
-  const normalized = label.trim().toLowerCase();
-  const logoSrc = TECH_LOGO_MAP[normalized];
-  if (logoSrc) {
-    return { logoSrc, moduleKind: "architecture", kindLabel: "Technology" };
-  }
-  if (normalized.includes("website")) {
-    return { moduleKind: "website", kindLabel: "Web Platform" };
-  }
-  if (normalized.includes("crm")) {
-    return { moduleKind: "crm", kindLabel: "Operations CRM" };
-  }
-  if (normalized.includes("erp") || normalized.includes("invoice") || normalized.includes("documentation")) {
-    return { moduleKind: "erp", kindLabel: "Trade & Billing ERP" };
-  }
-  if (normalized.includes("social")) {
-    return { moduleKind: "social", kindLabel: "Brand Collateral" };
-  }
-  if (normalized.includes("panel") || normalized.includes("admin") || normalized.includes("teacher")) {
-    return { moduleKind: "panels", kindLabel: "Role Workspace" };
-  }
-  if (normalized.includes("school") || normalized.includes("management") || normalized.includes("student")) {
-    return { moduleKind: "education", kindLabel: "Education ERP" };
-  }
-  if (normalized.includes("app")) {
-    return { moduleKind: "mobile", kindLabel: "Mobile Experience" };
-  }
-  if (normalized.includes("multilingual") || normalized.includes("language")) {
-    return { moduleKind: "language", kindLabel: "Localization" };
-  }
-  if (normalized.includes("map") || normalized.includes("state") || normalized.includes("district")) {
-    return { moduleKind: "geo", kindLabel: "Geo Directory" };
-  }
-  if (normalized.includes("ist") || normalized.includes("schedule") || normalized.includes("timing")) {
-    return { moduleKind: "schedule", kindLabel: "Live Schedule" };
-  }
-  if (normalized.includes("volunteer") || normalized.includes("khidmat")) {
-    return { moduleKind: "volunteer", kindLabel: "Community Network" };
-  }
-  return { moduleKind: "architecture", kindLabel: "Delivered Module" };
-}
 
 export async function generateMetadata({
   params,
