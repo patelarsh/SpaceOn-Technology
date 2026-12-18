@@ -1,10 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { readCMSData } from "@/lib/cms";
 import { PageHeader } from "@/components/PageHeader";
+import { ArticleDetailReader } from "@/components/ArticleDetailReader";
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +35,14 @@ export default async function ArticleDetailPage({
     notFound();
   }
 
+  const relatedArticles = cms.articles
+    .filter((a) => a.slug !== article.slug)
+    .slice(0, 3);
+
+  const chapterCount =
+    article.sections.length +
+    (article.implementationChecklist && article.implementationChecklist.length > 0 ? 1 : 0);
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -65,55 +72,33 @@ export default async function ArticleDetailPage({
         ]}
       />
 
-      <article className="scroll-mt-24 border-b border-[#D3DDD8] bg-[#F4F6F5] py-14 text-[#111715] sm:py-20 lg:py-24">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(17,23,21,0.04)] sm:p-10 lg:p-12">
-            <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#E6ECE9] pb-6 text-sm text-[#4A5852]">
-              <div>
-                <p className="font-medium text-[#111715]">{article.authorName}</p>
-                <p className="text-xs">{article.authorRole}</p>
-              </div>
-              <p className="tabular-nums text-xs font-medium text-[#046A49]">
-                Published {article.publishedAt}
-              </p>
-            </div>
-
-            <div className="space-y-10">
-              {article.sections.map((section) => (
-                <section key={section.heading}>
-                  <h2 className="font-display text-2xl font-medium tracking-[-0.02em] text-[#111715]">
-                    {section.heading}
-                  </h2>
-                  <div className="mt-4 space-y-4">
-                    {section.paragraphs.map((p, idx) => (
-                      <p key={idx} className="text-base leading-[1.72] text-[#35423D]">
-                        {p}
-                      </p>
-                    ))}
-                  </div>
-                </section>
-              ))}
-            </div>
-
-            <div className="mt-12 flex flex-col items-stretch gap-3 border-t border-[#E6ECE9] pt-8 sm:flex-row sm:items-center sm:justify-between">
-              <Link
-                href="/insights"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#D3DDD8] bg-[#F4F6F5] px-4 py-2.5 text-sm font-medium text-[#111715] transition-colors hover:border-[#046A49] hover:text-[#046A49] sm:justify-start"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                <span>Back to Insights</span>
-              </Link>
-
-              <Link
-                href="/contact#inquiry-form"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#10E8A3] px-5 py-2.5 text-sm font-semibold text-[#050C09] transition-colors hover:bg-[#34F5B6]"
-              >
-                Discuss This Architecture
-              </Link>
-            </div>
+      {/* Editorial Specification Strip continuing the Void Obsidian monograph header */}
+      <div className="border-b border-[#1F2E27] bg-[#050C09] py-4 text-[#C5D0CB]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-4 text-xs sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5">
+            <span>
+              <span className="text-[#9BA8A2]">Author: </span>
+              <span className="font-medium text-[#F4F6F5]">{article.authorName}</span>
+            </span>
+            <span>
+              <span className="text-[#9BA8A2]">Practice: </span>
+              <span className="font-medium text-[#F4F6F5]">{article.authorRole}</span>
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 font-mono tabular-nums">
+            <span>
+              <span className="text-[#9BA8A2]">Sections: </span>
+              <span className="text-[#10E8A3]">{String(chapterCount).padStart(2, "0")}</span>
+            </span>
+            <span>
+              <span className="text-[#9BA8A2]">Published: </span>
+              <span className="text-[#F4F6F5]">{article.publishedAt}</span>
+            </span>
           </div>
         </div>
-      </article>
+      </div>
+
+      <ArticleDetailReader article={article} relatedArticles={relatedArticles} />
 
       <script
         type="application/ld+json"

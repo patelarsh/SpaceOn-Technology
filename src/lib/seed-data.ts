@@ -697,25 +697,113 @@ export const INITIAL_CMS_DATA: CMSDatabase = {
       category: "Artificial Intelligence",
       excerpt:
         "Why naive vector similarity fails enterprise security reviews, and how pre-retrieval ACL filtering and hybrid search keep knowledge assistants grounded.",
-      readingTime: "6 min read",
+      readingTime: "8 min read",
       authorName: "Spaceon Engineering Team",
       authorRole: "AI Systems Architecture",
       publishedAt: "2026-11-18",
+      architectureSummary:
+        "Production enterprise search cannot rely on prompt-level instructions to enforce document secrecy. Access control must execute inside the retrieval index itself before any candidate chunk enters the language model context window, paired with hybrid ranking and verifiable chunk-level citations.",
+      keyTakeaways: [
+        "Filter vector and keyword candidates against live caller principals before semantic similarity scoring completes.",
+        "Pair dense vector embeddings with BM25 lexical scoring so SKUs, HS codes, and clause IDs never drop out of top-K recall.",
+        "Bind every generated sentence to returned document IDs and page offsets that the authorization layer already validated.",
+      ],
+      relatedPractice: {
+        label: "AI & Machine Learning Practice",
+        href: "/services/artificial-intelligence-machine-learning",
+      },
       sections: [
         {
           heading: "The hidden risk in naive vector indexing",
+          summary:
+            "Why post-retrieval prompt filtering leaks confidential fragments during semantic lookup.",
           paragraphs: [
-            "Many early retrieval-augmented generation prototypes index an entire shared drive into one vector collection and rely on prompt instructions to avoid leaking restricted data. Prompt instructions are not access controls.",
-            "In production software, authorization has to happen inside the retrieval query itself before chunks ever reach the model context window.",
+            "Many early retrieval-augmented generation prototypes index an entire shared drive into one vector collection and rely on system prompt instructions to avoid leaking restricted data. Prompt instructions are probabilistic text guidance, not access controls.",
+            "In production software, authorization has to happen inside the retrieval query itself before candidate chunks ever reach the model context window. If restricted HR memos, supplier pricing sheets, or board minutes sit inside top-K context, jailbreaks or indirect prompt injection inside external PDFs can extract them.",
+          ],
+          callout: {
+            title: "Core Security Invariant",
+            body: "Never perform top-K similarity across unpartitioned embeddings and filter afterward in application memory. Filtering after top-K shrinks result sets to near zero for restricted users or accidentally leaks confidential neighbors inside shared chunk summaries.",
+          },
+        },
+        {
+          heading: "Enforcing pre-retrieval ACL boundaries",
+          summary:
+            "Propagating identity provider groups, tenant IDs, and revocation events into every indexed chunk.",
+          paragraphs: [
+            "Every ingested chunk must carry immutable authorization metadata derived from its source repository: owning tenant identifier, explicit group or role principals allowed to read the document, and source classification level.",
+            "At query time, the API gateway resolves the signed user session into an exact set of security principals directly from the identity store rather than trusting client-supplied role flags. Both vector search and keyword queries receive this mandatory predicate filter.",
+          ],
+          codeBlock: {
+            title: "Pre-Retrieval Filtered Search Contract (TypeScript)",
+            code: `export async function searchAuthorizedChunks(
+  session: VerifiedSession,
+  queryEmbedding: number[],
+  lexicalQuery: string
+) {
+  return vectorStore.hybridQuery({
+    embedding: queryEmbedding,
+    text: lexicalQuery,
+    topK: 12,
+    mandatoryFilter: {
+      tenantId: session.tenantId,
+      allowedPrincipals: { anyOf: session.effectiveGroupIds },
+      archived: false,
+    },
+  });
+}`,
+          },
+          bullets: [
+            "Propagate permission changes through incremental CDC webhooks instead of waiting for nightly full re-indexing.",
+            "Store parent document IDs alongside every derived table summary or image caption so OCR sub-chunks inherit parent ACLs.",
+            "Fail closed when identity group resolution times out rather than falling back to default workspace permissions.",
           ],
         },
         {
           heading: "Hybrid retrieval and deterministic citations",
+          summary:
+            "Unifying conceptual recall with exact identifier precision and reviewer-verifiable sources.",
           paragraphs: [
-            "Pure semantic embeddings struggle with exact part numbers, HS codes, internal SKUs, and legal clause IDs. Combining dense vector search with keyword BM25 ranking recovers exact identifiers while preserving conceptual recall.",
-            "Every synthesized answer should carry clickable document IDs and page markers so a reviewer can inspect the primary source in one click.",
+            "Pure semantic embeddings struggle with exact part numbers, HS codes, internal SKUs, and legal clause IDs. Combining dense vector search with keyword BM25 ranking recovers exact identifiers while preserving conceptual recall across paraphrased questions.",
+            "Every synthesized answer should carry clickable document IDs and page markers drawn strictly from the post-permission retrieval set. When no passing chunk meets the similarity and lexical threshold, the assistant should decline to speculate and surface the closest authorized search links.",
+          ],
+          comparisonTable: {
+            caption: "Retrieval strategy trade-offs inside regulated enterprise knowledge assistants",
+            columns: ["Retrieval Approach", "Strength", "Failure Mode Without Guardrails"],
+            rows: [
+              [
+                "Dense Vector Only",
+                "Strong paraphrase and concept matching across prose",
+                "Misses exact HS codes, SKU numbers, and short acronyms",
+              ],
+              [
+                "BM25 Lexical Only",
+                "Deterministic matching on IDs, clauses, and error codes",
+                "Fails when buyers phrase symptoms without shared jargon",
+              ],
+              [
+                "Hybrid + Pre-ACL Filter",
+                "Preserves exact identifiers and enforces principal scope before LLM synthesis",
+                "Requires synchronized permission metadata on CDC updates",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Continuous evaluation and regression gates",
+          summary:
+            "Testing permission isolation alongside citation accuracy before shipping prompt or model updates.",
+          paragraphs: [
+            "Before promoting a chunking adjustment, reranker model, or system prompt change, run an automated golden set that includes negative permission test cases alongside positive domain questions.",
+            "Each negative test evaluates whether a lower-privileged user role receives zero chunks from restricted folders, confirming that authorization holds end to end across embedding upgrades and schema changes.",
           ],
         },
+      ],
+      implementationChecklist: [
+        "Verify every ingestion connector stamps tenantId and explicit reader principals onto every chunk.",
+        "Run positive and cross-tenant negative permission assertions in CI before deploying retriever changes.",
+        "Log retrieved chunk IDs, user principal hash, and model response ID in immutable audit logs.",
+        "Configure an explicit abstinence response when authorized evidence scores below threshold.",
       ],
     },
     {
@@ -725,24 +813,100 @@ export const INITIAL_CMS_DATA: CMSDatabase = {
       category: "Software Engineering",
       excerpt:
         "Evaluating shared-schema isolation, tenant-scoped connection contexts, and background queue fairness when building B2B SaaS platforms.",
-      readingTime: "7 min read",
+      readingTime: "8 min read",
       authorName: "Spaceon Engineering Team",
       authorRole: "Platform Architecture",
       publishedAt: "2026-11-04",
+      architectureSummary:
+        "Multi-tenant B2B software succeeds or fails on clean isolation boundaries. Combining PostgreSQL row-level security, scoped transaction helpers, and weighted background queues lets engineering teams ship quickly without risking cross-tenant leakage or noisy-neighbor outages.",
+      keyTakeaways: [
+        "Enforce tenant isolation inside the database via Row-Level Security rather than relying solely on ORM where-clauses.",
+        "Require a verified TenantContext object on every repository method and background job payload.",
+        "Partition heavy bulk imports onto dedicated fair queues so interactive auth and webhooks never queue behind batch jobs.",
+      ],
+      relatedPractice: {
+        label: "SaaS Product Development",
+        href: "/services/saas-product-development",
+      },
       sections: [
         {
           heading: "Choosing the right isolation boundary early",
+          summary:
+            "Balancing operational simplicity against strict enterprise data segregation.",
           paragraphs: [
-            "Over-provisioning a dedicated database cluster per tenant on day one creates operational drag. Conversely, forgetting tenant_id enforcement across background jobs creates severe data exposure risks.",
-            "A disciplined middle path pairs PostgreSQL row-level security policies with typed repository helpers that require an explicit tenant context on every read and write.",
+            "Over-provisioning a dedicated database cluster per tenant on day one creates heavy migration and connection-pooling drag. Conversely, relying only on developers remembering to add tenant_id filters across dozens of services and cron workers creates severe data exposure risks.",
+            "A disciplined middle path pairs PostgreSQL row-level security (RLS) policies in a shared schema with typed repository helpers that bind the authenticated tenant ID inside each transaction before running queries.",
           ],
+          comparisonTable: {
+            caption: "Comparing tenant isolation models for growing B2B SaaS platforms",
+            columns: ["Isolation Model", "Operational Overhead", "Best Suited Stage"],
+            rows: [
+              [
+                "Shared Schema + RLS",
+                "Single migration stream and shared connection pool",
+                "Seed to mid-market SaaS needing strict safety at low cost",
+              ],
+              [
+                "Schema per Tenant",
+                "Per-tenant DDL rollouts and larger metadata catalog",
+                "Regional deployments requiring independent restore points",
+              ],
+              [
+                "Dedicated Database",
+                "Separate pools, secrets, and billing units per enterprise",
+                "Regulated financial or healthcare accounts requiring physical separation",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Binding tenant scope inside database transactions",
+          summary:
+            "Making cross-tenant reads structurally impossible even during developer mistakes.",
+          paragraphs: [
+            "When connection poolers like PgBouncer reuse pooled connections in transaction mode, session-level settings must never leak between requests. Setting SET LOCAL inside an explicit transaction block ensures the tenant identifier resets automatically on commit or rollback.",
+          ],
+          codeBlock: {
+            title: "Scoped Transaction Wrapper (PostgreSQL RLS)",
+            code: `export async function withTenantTx<T>(
+  tenantId: string,
+  fn: (tx: DbClient) => Promise<T>
+): Promise<T> {
+  return db.transaction(async (tx) => {
+    await tx.execute(sql\`SELECT set_config('app.current_tenant_id', \${tenantId}, true)\`);
+    return fn(tx);
+  });
+}`,
+          },
         },
         {
           heading: "Preventing noisy-neighbor queues",
+          summary:
+            "Isolating heavy bulk imports from latency-sensitive interactive workflows.",
           paragraphs: [
-            "When one enterprise customer imports 50,000 records, other tenants should not see delayed password resets or webhook deliveries. Fair-queuing and per-tenant concurrency limits in Redis workers keep latency predictable.",
+            "When one customer uploads 50,000 inventory rows or generates end-of-month PDF invoices, other tenants must not experience delayed password resets, SSO logins, or outgoing webhooks.",
+            "Separate interactive workloads from heavy batch lanes in Redis or SQS, and apply per-tenant concurrency caps at the worker level so one organization cannot saturate shared CPU or third-party rate limits.",
+          ],
+          bullets: [
+            "Run dedicated worker pools for interactive jobs (auth emails, billing webhooks) vs bulk ingestion.",
+            "Attach tenantId metadata to every queued job and pass it explicitly into withTenantTx on execution.",
+            "Meter storage, API calls, and background compute by tenant key for transparent billing and quota enforcement.",
           ],
         },
+        {
+          heading: "Zero-downtime migrations and tenant-safe caching",
+          summary:
+            "Keeping shared schemas backwards compatible and cache keys collision-free.",
+          paragraphs: [
+            "Prefix every Redis cache key and object storage path with the immutable tenant ID rather than mutable organization slugs. Pair expand-and-contract database migrations with dual-read rollouts so blue-green deployments never break running tenants.",
+          ],
+        },
+      ],
+      implementationChecklist: [
+        "Verify RLS policies are enabled AND forced (FORCE ROW LEVEL SECURITY) on every multi-tenant table.",
+        "Audit every Redis cache key and S3 prefix for mandatory tenantId namespacing.",
+        "Split bulk import queues away from latency-critical auth and webhook workers.",
+        "Include automated cross-tenant isolation tests in the integration suite.",
       ],
     },
     {
@@ -752,18 +916,92 @@ export const INITIAL_CMS_DATA: CMSDatabase = {
       category: "Business Automation",
       excerpt:
         "How to structure confidence thresholds, idempotent tool calls, and approval queues so autonomous agents speed up operations safely.",
-      readingTime: "5 min read",
+      readingTime: "7 min read",
       authorName: "Spaceon Engineering Team",
       authorRole: "Automation Engineering",
       publishedAt: "2026-10-21",
+      architectureSummary:
+        "Reliable workflow automation does not hand full database write access to an LLM loop. Separating read, draft, and committed-write tools behind deterministic schema validation and lightweight human approval queues preserves speed without risking financial or customer harm.",
+      keyTakeaways: [
+        "Classify every agent tool explicitly as read-only, staged draft, or committed external write.",
+        "Enforce idempotency keys on every external side effect so retries never double-send invoices or emails.",
+        "Present the structured diff and source citation inside the approval queue so reviewers decide in seconds.",
+      ],
+      relatedPractice: {
+        label: "AI Solutions & Agents",
+        href: "/ai-solutions",
+      },
       sections: [
         {
           heading: "Separate read actions from state-changing writes",
+          summary:
+            "Applying least-privilege execution tiers to every tool callable by an agent.",
           paragraphs: [
-            "An agent looking up order status or summarizing customer history carries low operational risk. An agent issuing refunds, modifying ERP inventory, or emailing external vendors needs strict guardrails.",
-            "By classifying tools into read-only, draft-only, and committed-write tiers, engineering teams gain speed on low-risk steps while retaining explicit human sign-off where mistakes are costly.",
+            "An agent looking up order status, reading shipment manifests, or summarizing customer ticket history carries low operational risk. An agent issuing refunds, modifying ERP stock balances, or dispatching external vendor notices carries direct financial and reputational risk.",
+            "By classifying tools into explicit permission tiers, engineering teams capture speed on data gathering and synthesis while gating irreversible state mutations behind deterministic rules or human sign-off.",
+          ],
+          comparisonTable: {
+            caption: "Operational permission tiers for production workflow agents",
+            columns: ["Tool Tier", "Allowed Autonomous Action", "Required Verification Gate"],
+            rows: [
+              [
+                "Read-Only",
+                "Fetch ERP orders, CRM records, and knowledge docs",
+                "Scoped session RBAC + strict output length limits",
+              ],
+              [
+                "Staged Draft",
+                "Create pending PO drafts, email drafts, or ticket tags",
+                "JSON Schema validation + immutable audit trail",
+              ],
+              [
+                "Committed Write",
+                "Post accounting ledger entries or dispatch external emails",
+                "Human reviewer sign-off + idempotency token check",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Designing idempotent tool interfaces",
+          summary:
+            "Making retries safe across network timeouts and multi-step orchestration failures.",
+          paragraphs: [
+            "Language model orchestrators frequently retry tool calls after transient network drops or parser corrections. Every state-mutating endpoint invoked by an agent must require a deterministic idempotency key derived from the workflow run ID and step index.",
+          ],
+          codeBlock: {
+            title: "Typed Approval Queue Item Schema",
+            code: `export interface WorkflowCheckpoint {
+  runId: string;
+  stepKey: string;
+  idempotencyKey: string;
+  proposedAction: "issue_credit_note" | "update_erp_dispatch";
+  confidenceScore: number;
+  sourceEvidenceIds: string[];
+  payloadPreview: Record<string, unknown>;
+  status: "pending_review" | "approved" | "rejected";
+}`,
+          },
+        },
+        {
+          heading: "Fast review ergonomics without queue fatigue",
+          summary:
+            "Surfacing structured before/after diffs and raw source evidence for instant reviewer confidence.",
+          paragraphs: [
+            "Approval checkpoints fail operationally when reviewers have to open three legacy tabs just to verify one draft. Every queued item should display the original document snippet, extracted fields side by side, and one-click approve, edit, or reject actions.",
+          ],
+          bullets: [
+            "Route routine low-variance requests by explicit business thresholds (for example, dollar cap or validated SKU match) rather than blind confidence numbers alone.",
+            "Expire stale checkpoints automatically when underlying source records change before approval.",
+            "Track reviewer edit rates per field to pinpoint weak prompts or noisy OCR inputs.",
           ],
         },
+      ],
+      implementationChecklist: [
+        "Partition agent credentials so read workers lack write scopes on external APIs.",
+        "Attach deterministic idempotency keys to every state-changing webhook or ERP call.",
+        "Include source document references in every human approval payload.",
+        "Log reviewer overrides to build regression datasets for prompt and parser updates.",
       ],
     },
     {
@@ -773,17 +1011,89 @@ export const INITIAL_CMS_DATA: CMSDatabase = {
       category: "Product Development",
       excerpt:
         "Practical patterns for loading Three.js canvases lazily, honoring reduced-motion settings, and keeping main-thread input latency low.",
-      readingTime: "5 min read",
+      readingTime: "7 min read",
       authorName: "Spaceon Engineering Team",
       authorRole: "Frontend Architecture",
       publishedAt: "2026-10-08",
+      architectureSummary:
+        "Interactive motion and visual telemetry should never tax initial page paint or freeze mobile scrolling. Isolating heavy graphics behind dynamic boundaries, reserving explicit container aspect ratios, and adapting cleanly to hardware budgets keeps Core Web Vitals green.",
+      keyTakeaways: [
+        "Render server-first HTML, navigation, and hero typography synchronously before loading interactive 3D or canvas chunks.",
+        "Lock explicit container height and aspect ratios upfront to keep Cumulative Layout Shift at zero.",
+        "Clamp device pixel ratio and pause off-screen animation loops using IntersectionObserver and prefers-reduced-motion.",
+      ],
+      relatedPractice: {
+        label: "Web Development Practice",
+        href: "/services/web-development",
+      },
       sections: [
         {
           heading: "Keep the critical path lightweight",
+          summary:
+            "Separating initial document hydration from optional GPU scene initialization.",
           paragraphs: [
-            "Heavy WebGL bundles should never block initial typography or navigation hydration. Dynamically importing the 3D scene after initial mount, capping pixel ratio on high-DPI mobile screens, and rendering a lightweight fallback when reduced motion is enabled preserves responsiveness across devices.",
+            "Heavy WebGL and physics bundles should never block initial headline typography, navigation controls, or above-the-fold CTAs. Structure routes with React Server Components so layout HTML and semantic text arrive cleanly on the first byte.",
+            "Dynamically import canvas scenes with ssr: false inside dedicated client islands once the shell mounts, showing a lightweight static poster or clean geometric fallback inside the reserved box until scripts initialize.",
+          ],
+          codeBlock: {
+            title: "Deferred Client Boundary With Fixed Aspect Container",
+            code: `const InteractiveScene = dynamic(
+  () => import("@/components/InteractiveScene"),
+  {
+    ssr: false,
+    loading: () => <div className="aspect-[16/9] w-full rounded-2xl bg-[#0B1410]" />,
+  }
+);`,
+          },
+        },
+        {
+          heading: "Protecting main-thread responsiveness on mobile",
+          summary:
+            "Preventing shader compilation spikes and background loop battery drain.",
+          paragraphs: [
+            "Mobile GPUs handle high-DPI fill rates very differently from workstation desktops. Rendering at un-clamped devicePixelRatio multipliers multiplies fragment shader cost several times over with negligible visual gain.",
+          ],
+          bullets: [
+            "Clamp renderer pixelRatio to Math.min(window.devicePixelRatio, 1.5) or 2.",
+            "Pause requestAnimationFrame or GSAP tickers automatically whenever the canvas scrolls out of viewport bounds.",
+            "Honor window.matchMedia('(prefers-reduced-motion: reduce)') by rendering a calm initial frame instead of continuous motion.",
           ],
         },
+        {
+          heading: "Reserving layout geometry before media arrives",
+          summary:
+            "Eliminating content jumps across fonts, deferred embeds, and high-resolution assets.",
+          paragraphs: [
+            "Every visual container whether image, video, canvas, or accordion needs explicit dimensions or aspect-ratio styling in initial CSS. Never inject banners or dynamic height adjustments above existing readable paragraphs after hydration.",
+          ],
+          comparisonTable: {
+            caption: "Rendering budget controls across interactive Next.js sections",
+            columns: ["Metric Risk", "Common Cause", "Architectural Mitigation"],
+            rows: [
+              [
+                "Delayed LCP",
+                "Hero image hidden behind client JS bundle or lazy flag",
+                "Serve above-the-fold hero media in HTML with priority loading",
+              ],
+              [
+                "Elevated INP",
+                "Heavy WebGL setup blocking initial main thread",
+                "Split canvas behind dynamic import and hydrate on idle/visibility",
+              ],
+              [
+                "Layout Shift (CLS)",
+                "Unsized poster frames or unreserved dynamic widgets",
+                "Fix container aspect-ratio and reserve fallback skeleton height",
+              ],
+            ],
+          },
+        },
+      ],
+      implementationChecklist: [
+        "Verify initial JS bundle excludes heavy 3D libraries from static route chunks.",
+        "Confirm explicit width/height or aspect-ratio on every media and canvas wrapper.",
+        "Test interactive controls and scroll smoothness on mid-tier mobile throttling.",
+        "Validate instant readable fallback under prefers-reduced-motion: reduce.",
       ],
     },
     {
@@ -793,17 +1103,83 @@ export const INITIAL_CMS_DATA: CMSDatabase = {
       category: "Digital Transformation",
       excerpt:
         "Replacing brittle monolithic portals step by step using strangler-fig API gateways instead of risky all-at-once rewrites.",
-      readingTime: "6 min read",
+      readingTime: "7 min read",
       authorName: "Spaceon Engineering Team",
       authorRole: "Enterprise Systems",
       publishedAt: "2026-09-25",
+      architectureSummary:
+        "Multi-year big-bang ERP rewrites stall product delivery while accumulating edge-case parity debt. Wrapping legacy modules behind an API gateway and migrating high-friction workflows incrementally delivers measurable operational upgrades without interrupting daily billing or dispatch.",
+      keyTakeaways: [
+        "Audit active database writes and undocumented side effects before decomposing any legacy ERP screen.",
+        "Place a routing facade in front of legacy endpoints so traffic shifts module by module safely.",
+        "Run shadow-write or parity reconciliation checks whenever both old and new systems share customer data.",
+      ],
+      relatedPractice: {
+        label: "Custom Software Development",
+        href: "/services/custom-software-development",
+      },
       sections: [
         {
           heading: "Why big-bang rewrites stall",
+          summary:
+            "Hidden edge cases inside decades-old accounting and dispatch scripts derail multi-year rewrites.",
           paragraphs: [
-            "Attempting to rewrite ten years of undocumented business rules in a single release freezes feature delivery and introduces operational risk. Wrapping existing databases behind clean API facades lets teams ship modern web interfaces and automated workflows module by module.",
+            "Attempting to rewrite ten years of undocumented tax calculations, custom discount rules, and freight validations in a single release freezes new operational improvements and concentrates cutover risk into one stressful weekend.",
+            "Wrapping existing relational databases and SOAP or desktop back-offices behind clean REST or GraphQL facades lets engineering teams ship modern web interfaces, role-based CRM modules, and mobile capture flows incrementally.",
+          ],
+          callout: {
+            title: "De-Risking Discovery Rule",
+            body: "Before replacing any legacy ERP screen, trace every stored procedure and nightly batch job reading from its tables. Most rewrite regressions come from secondary reporting jobs expecting implicit legacy column updates.",
+          },
+        },
+        {
+          heading: "The strangler-fig migration sequence",
+          summary:
+            "Routing user requests incrementally between modern microservices and existing ERP core tables.",
+          paragraphs: [
+            "Start with high-visibility workflows where legacy interfaces hurt productivity most: quotation creation, invoice export generation, dealer portals, or dispatch tracking, while leaving deep general-ledger core logic intact until its supporting boundaries are clean.",
+          ],
+          comparisonTable: {
+            caption: "Phased module migration path using a strangler facade",
+            columns: ["Phase", "Owned by Modern Stack", "Retained in Legacy Core"],
+            rows: [
+              [
+                "Phase 1: Read & Portal Layer",
+                "Buyer portal UI, search API, auth, PDF document rendering",
+                "Pricing engine, inventory ledger, general accounting",
+              ],
+              [
+                "Phase 2: Workflow Extraction",
+                "CRM deals, order drafts, validation rules, webhook events",
+                "Final ERP invoice posting via idempotent sync adapter",
+              ],
+              [
+                "Phase 3: Core Cutover",
+                "Full module ownership + unified PostgreSQL/API domain",
+                "Read-only historical archive for statutory audits",
+              ],
+            ],
+          },
+        },
+        {
+          heading: "Keeping dual-run data synchronized",
+          summary:
+            "Avoiding split-brain inventory and customer balances during multi-month transitions.",
+          paragraphs: [
+            "Establish one clear system of record per entity at every milestone. Never let both legacy desktop clients and the new web portal overwrite the same inventory row concurrently without a single authoritative write API or outbox event stream.",
+          ],
+          bullets: [
+            "Use transactional outbox tables or CDC streams to push verified legacy state updates to modern search caches.",
+            "Automate nightly row-count and total-amount reconciliation reports between modern and legacy tables.",
+            "Maintain reversible feature flags at the gateway layer for instant rollback during early module rollouts.",
           ],
         },
+      ],
+      implementationChecklist: [
+        "Map every external report, tax script, and cron job linked to target legacy tables.",
+        "Establish a single authoritative write path per domain entity during co-existence.",
+        "Ship daily automated parity checks verifying financial totals across systems.",
+        "Keep gateway-level routing flags in place until legacy UI access drops to zero.",
       ],
     },
     {
@@ -813,17 +1189,90 @@ export const INITIAL_CMS_DATA: CMSDatabase = {
       category: "Emerging Technologies",
       excerpt:
         "Evaluating vision and audio inputs in warehouse intake, equipment diagnostics, and proof-of-delivery verification.",
-      readingTime: "5 min read",
+      readingTime: "6 min read",
       authorName: "Spaceon Engineering Team",
       authorRole: "Applied AI Research",
       publishedAt: "2026-09-10",
+      architectureSummary:
+        "Logistics and inspection teams already capture photos and voice notes on mobile devices. Well-scoped multimodal pipelines convert those raw captures into pre-filled structured records while keeping low-confidence captures routed to quick dispatcher review.",
+      keyTakeaways: [
+        "Replace long mobile typing forms with single-photo + optional voice note intake that outputs structured JSON drafts.",
+        "Validate extracted lot numbers, weights, and container IDs deterministically against live ERP purchase orders.",
+        "Store original compressed captures alongside extracted fields so compliance auditors can always verify raw evidence.",
+      ],
+      relatedPractice: {
+        label: "Custom Software & Mobile",
+        href: "/services/custom-software-development",
+      },
       sections: [
         {
           heading: "From raw photos to structured exception logs",
+          summary:
+            "Turning messy dockside captures into clean database rows without extra manual data entry.",
           paragraphs: [
-            "Field workers already take photos of damaged cartons, serial plates, and handwritten delivery receipts. Multimodal pipelines convert those unstructured captures into searchable tags and draft incident tickets without adding extra typing on mobile screens.",
+            "Field drivers and warehouse inspectors already take photos of damaged cartons, container seals, serial plates, and stamped delivery receipts on WhatsApp or mobile cameras. The bottleneck is rarely taking the photo; it is manually typing lot numbers and mismatch codes afterward.",
+            "Multimodal vision-language models paired with strict JSON schema extraction convert raw mobile captures into structured draft incident logs in one step, letting field staff confirm values with a single tap.",
+          ],
+          bullets: [
+            "Pre-compress captures cleanly on-device before upload so cellular dock networks do not drop submissions.",
+            "Queue captures locally in mobile offline storage when cold-storage warehouses lose signal.",
+            "Combine ambient voice memos with photos so inspectors speak condition notes hands-free.",
           ],
         },
+        {
+          heading: "Validating vision output against ERP ground truth",
+          summary:
+            "Catching OCR misreads on handwritten quantities and faded shipping stamps before posting.",
+          paragraphs: [
+            "Vision models occasionally transpose digits on smudged dot-matrix packing slips or shadowed container stamps. Never post vision extractions directly to financial ledgers without cross-checking checksums, expected PO quantities, and SKU dictionaries.",
+          ],
+          codeBlock: {
+            title: "Structured Dock Intake Extraction Output",
+            code: `{
+  "poReference": "PO-2026-4812",
+  "containerSealNumber": "IND-994201",
+  "observedDamage": true,
+  "damageCategory": "moisture_outer_carton",
+  "discrepancyFlag": "requires_supervisor_check",
+  "rawImageAssetId": "img_dock_88312"
+}`,
+          },
+        },
+        {
+          heading: "Practical limits and fallback routing",
+          summary:
+            "Knowing when barcode scanning or deterministic OCR outperforms generative vision models.",
+          paragraphs: [
+            "For crisp 1D/QR labels on assembly lines, native mobile barcode scanners remain faster, cheaper, and completely deterministic. Reserve multimodal models for messy unstructured scenes: damaged packaging classification, multi-layout foreign invoices, and handwritten weighbridge slips.",
+          ],
+          comparisonTable: {
+            caption: "Selecting the right capture engine per warehouse workflow",
+            columns: ["Capture Task", "Recommended Engine", "Why"],
+            rows: [
+              [
+                "Clean SKU / QR Pallet Labels",
+                "On-device native barcode scanner",
+                "Instant offline decode with zero API cost",
+              ],
+              [
+                "Multi-page supplier packing lists",
+                "Layout OCR + structured LLM parser",
+                "Preserves multi-row table structure across varied vendors",
+              ],
+              [
+                "Damaged cargo / equipment visual check",
+                "Multimodal vision + human confirm",
+                "Classifies physical defects alongside freeform field notes",
+              ],
+            ],
+          },
+        },
+      ],
+      implementationChecklist: [
+        "Cross-verify extracted PO and container numbers against active ERP lookup tables.",
+        "Preserve immutable raw photos alongside parsed JSON fields for dispute audits.",
+        "Support offline queue retry for low-signal warehouse and transit zones.",
+        "Measure field correction rate per input type to spot camera angle or lighting issues.",
       ],
     },
   ],

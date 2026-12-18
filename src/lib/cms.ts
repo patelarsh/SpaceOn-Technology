@@ -1,7 +1,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { INITIAL_CMS_DATA } from "./seed-data";
-import type { CMSDatabase, ProjectItem } from "./types";
+import type { ArticleItem, CMSDatabase, ProjectItem } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const CMS_FILE = path.join(DATA_DIR, "cms.json");
@@ -49,6 +49,33 @@ function reconcileProjects(existing?: ProjectItem[]): ProjectItem[] {
   return enrichedExisting;
 }
 
+function reconcileArticles(existing?: ArticleItem[]): ArticleItem[] {
+  if (!existing || existing.length === 0) {
+    return INITIAL_CMS_DATA.articles;
+  }
+
+  const seedById = new Map(INITIAL_CMS_DATA.articles.map((a) => [a.id, a]));
+
+  return existing.map((article) => {
+    const seeded = seedById.get(article.id);
+    if (!seeded) return article;
+
+    const shouldUpgradeSections =
+      article.sections.length < seeded.sections.length ||
+      article.sections.every((s) => !s.bullets && !s.callout && !s.codeBlock && !s.comparisonTable);
+
+    return {
+      ...article,
+      readingTime: shouldUpgradeSections ? seeded.readingTime : (article.readingTime || seeded.readingTime),
+      architectureSummary: article.architectureSummary ?? seeded.architectureSummary,
+      keyTakeaways: article.keyTakeaways ?? seeded.keyTakeaways,
+      implementationChecklist: article.implementationChecklist ?? seeded.implementationChecklist,
+      relatedPractice: article.relatedPractice ?? seeded.relatedPractice,
+      sections: shouldUpgradeSections ? seeded.sections : article.sections,
+    };
+  });
+}
+
 async function ensureDataDir(): Promise<boolean> {
   try {
     await fs.mkdir(DATA_DIR, { recursive: true });
@@ -64,12 +91,13 @@ export async function readCMSData(): Promise<CMSDatabase> {
     const raw = await fs.readFile(CMS_FILE, "utf-8");
     const parsed = JSON.parse(raw) as Partial<CMSDatabase>;
     const projects = reconcileProjects(parsed.projects);
+    const articles = reconcileArticles(parsed.articles);
     return {
       services: parsed.services ?? INITIAL_CMS_DATA.services,
       aiSolutions: parsed.aiSolutions ?? INITIAL_CMS_DATA.aiSolutions,
       industries: parsed.industries ?? INITIAL_CMS_DATA.industries,
       projects,
-      articles: parsed.articles ?? INITIAL_CMS_DATA.articles,
+      articles,
       testimonials: parsed.testimonials ?? INITIAL_CMS_DATA.testimonials,
       jobs: parsed.jobs ?? INITIAL_CMS_DATA.jobs,
       settings: {

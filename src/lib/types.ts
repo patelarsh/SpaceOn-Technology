@@ -62,6 +62,28 @@ export interface ProjectItem {
   modules?: ProjectModule[];
 }
 
+export interface ArticleComparisonTable {
+  caption: string;
+  columns: [string, string, string];
+  rows: [string, string, string][];
+}
+
+export interface ArticleSection {
+  heading: string;
+  summary?: string;
+  paragraphs: string[];
+  bullets?: string[];
+  callout?: {
+    title: string;
+    body: string;
+  };
+  codeBlock?: {
+    title: string;
+    code: string;
+  };
+  comparisonTable?: ArticleComparisonTable;
+}
+
 export interface ArticleItem {
   id: string;
   slug: string;
@@ -78,10 +100,14 @@ export interface ArticleItem {
   authorName: string;
   authorRole: string;
   publishedAt: string;
-  sections: {
-    heading: string;
-    paragraphs: string[];
-  }[];
+  keyTakeaways?: string[];
+  architectureSummary?: string;
+  implementationChecklist?: string[];
+  relatedPractice?: {
+    label: string;
+    href: string;
+  };
+  sections: ArticleSection[];
 }
 
 export interface TestimonialItem {
