@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Our Work & Case Studies",
   description:
-    "Reference software and AI engineering case studies showcasing Spaceon Technology's architectural approach.",
+    "Client software and AI engineering case studies showcasing SpaceOn Technology's architectural approach.",
 };
 
 export default async function WorkPage() {
@@ -24,7 +24,7 @@ export default async function WorkPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Our Work" }]}
       />
 
-      <section className="bg-[#050C09] py-16 sm:py-24">
+      <section className="scroll-mt-24 border-b border-[#D3DDD8] bg-[#F4F6F5] py-14 text-[#111715] sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <WorkPortfolioClient projects={cms.projects} />
         </div>

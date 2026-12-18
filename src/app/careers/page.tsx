@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Join Spaceon Technology in Ahmedabad or remotely across AI engineering, full-stack software, and product design.",
+    "Join SpaceOn Technology in Ahmedabad or remotely across AI engineering, full-stack software, and product design.",
 };
 
 export default async function CareersPage() {
@@ -18,13 +18,13 @@ export default async function CareersPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Join Spaceon Technology"
+        eyebrow="Join SpaceOn Technology"
         title="Build Software That Matters."
-        description={`Open engineering and product design positions in ${cms.settings.location} and hybrid/remote collaboration.`}
+        description={`Open engineering and product design positions in ${cms.settings.location} with hybrid and remote collaboration.`}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Careers" }]}
       />
 
-      <section className="bg-[#0B1410] py-16 sm:py-24">
+      <section className="scroll-mt-24 border-b border-[#D3DDD8] bg-[#F4F6F5] py-16 text-[#111715] sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <CareersClient jobs={cms.jobs} />
         </div>

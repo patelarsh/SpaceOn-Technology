@@ -5,6 +5,8 @@ import type { ProjectItem } from "@/lib/types";
 interface ProjectMockupProps {
   project: ProjectItem;
   variant?: "default" | "featured";
+  priority?: boolean;
+  hideCaption?: boolean;
 }
 
 const MOCKUP_MEDIA: Record<
@@ -33,7 +35,12 @@ const MOCKUP_MEDIA: Record<
   },
 };
 
-export function ProjectMockup({ project, variant = "default" }: ProjectMockupProps) {
+export function ProjectMockup({
+  project,
+  variant = "default",
+  priority = false,
+  hideCaption = false,
+}: ProjectMockupProps) {
   const fallback = MOCKUP_MEDIA[project.mockupType] ?? MOCKUP_MEDIA.pipeline;
   const src = project.imageSrc || fallback.src;
   const alt = project.imageSrc ? `${project.title} web and software showcase` : fallback.alt;
@@ -49,6 +56,7 @@ export function ProjectMockup({ project, variant = "default" }: ProjectMockupPro
             alt={alt}
             width={1920}
             height={1080}
+            priority={priority}
             sizes="(min-width: 1024px) 58vw, 100vw"
             className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
           />
@@ -58,23 +66,26 @@ export function ProjectMockup({ project, variant = "default" }: ProjectMockupPro
   }
 
   return (
-    <figure className="group overflow-hidden border-b border-[#1F2E27] bg-[#050C09]">
+    <figure className={`group overflow-hidden bg-[#050C09] ${hideCaption ? "" : "border-b border-[#1F2E27]"}`}>
       <div className="relative aspect-video w-full overflow-hidden">
         <Image
           src={src}
           alt={alt}
           width={1920}
           height={1080}
+          priority={priority}
           sizes="(min-width: 1024px) 45vw, (min-width: 768px) 50vw, 100vw"
           className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
         />
       </div>
-      <figcaption className="flex items-center justify-between gap-4 border-t border-[#1F2E27] bg-[#0B1410] px-5 py-2.5">
-        <span className="truncate text-xs font-medium text-[#C5D0CB]">{caption}</span>
-        <span className="shrink-0 text-[11px] text-[#9BA8A2]">
-          {badgeLabel}
-        </span>
-      </figcaption>
+      {!hideCaption && (
+        <figcaption className="flex items-center justify-between gap-4 border-t border-[#1F2E27] bg-[#0B1410] px-5 py-2.5">
+          <span className="truncate text-xs font-medium text-[#C5D0CB]">{caption}</span>
+          <span className="shrink-0 text-[11px] text-[#9BA8A2]">
+            {badgeLabel}
+          </span>
+        </figcaption>
+      )}
     </figure>
   );
 }

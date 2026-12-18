@@ -4,6 +4,7 @@ import "./globals.css";
 import { readCMSData } from "@/lib/cms";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 
 export const dynamic = "force-dynamic";
 
@@ -78,6 +79,7 @@ export default async function RootLayout({
       className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-[#050C09] text-[#F4F6F5]">
+        <ScrollProgressBar />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

@@ -288,8 +288,8 @@ export function PillarIcon({ code, className = "h-5 w-5" }: { code: string; clas
     case "01":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <circle cx="12" cy="12" r="8.5" stroke="#10E8A3" strokeWidth="1.5" />
-          <path d="M12 7V12L15.5 14" stroke="#F4F6F5" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="12" cy="12" r="8.5" stroke="#F4F6F5" strokeWidth="1.5" />
+          <path d="M12 7V12L15.5 14" stroke="#10E8A3" strokeWidth="1.6" strokeLinecap="round" />
         </svg>
       );
     case "02":
@@ -310,8 +310,9 @@ export function PillarIcon({ code, className = "h-5 w-5" }: { code: string; clas
     case "04":
       return (
         <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-          <path d="M4 17L9.5 11.5L13.5 15L20 7.5" stroke="#10E8A3" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M16 7.5H20V11.5" stroke="#10E8A3" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M4 20H20" stroke="#9BA8A2" strokeWidth="1.4" strokeLinecap="round" />
+          <path d="M4.5 16.5L9.5 11.5L13.5 14.5L19.5 7.5" stroke="#F4F6F5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M15.5 7.5H19.5V11.5" stroke="#10E8A3" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       );
     case "05":

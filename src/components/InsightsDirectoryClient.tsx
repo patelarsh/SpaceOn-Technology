@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import type { ArticleItem } from "@/lib/types";
 
 interface InsightsDirectoryClientProps {
@@ -29,8 +29,8 @@ export function InsightsDirectoryClient({ articles }: InsightsDirectoryClientPro
 
   return (
     <div>
-      <div className="mb-10 flex flex-col gap-4 border-b border-[#1F2E27] pb-6 lg:flex-row lg:items-center lg:justify-between">
-        <div role="tablist" aria-label="Filter articles by topic" className="flex flex-wrap gap-2">
+      <div className="mb-10 flex flex-col gap-4 border-b border-[#D3DDD8] pb-6 xl:flex-row xl:items-center xl:justify-between xl:gap-3">
+        <div role="tablist" aria-label="Filter articles by topic" className="flex flex-wrap items-center gap-1.5">
           {categories.map((cat) => (
             <button
               key={cat}
@@ -38,10 +38,10 @@ export function InsightsDirectoryClient({ articles }: InsightsDirectoryClientPro
               role="tab"
               aria-selected={selectedCategory === cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`min-h-[44px] rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors ${
+              className={`min-h-[44px] whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
                 selectedCategory === cat
-                  ? "border-[#10E8A3] bg-[#111916] text-[#F4F6F5]"
-                  : "border-[#1F2E27] bg-transparent text-[#9BA8A2] hover:text-[#F4F6F5]"
+                  ? "bg-[#050C09] text-[#F4F6F5]"
+                  : "border border-[#D3DDD8] bg-white text-[#4A5852] hover:border-[#046A49] hover:text-[#111715]"
               }`}
             >
               {cat}
@@ -49,12 +49,12 @@ export function InsightsDirectoryClient({ articles }: InsightsDirectoryClientPro
           ))}
         </div>
 
-        <div className="relative w-full lg:w-72">
+        <div className="relative w-full xl:w-52 xl:shrink-0">
           <label htmlFor="insights-search" className="sr-only">
             Search articles
           </label>
           <Search
-            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#9BA8A2]"
+            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#4A5852]"
             aria-hidden="true"
           />
           <input
@@ -63,17 +63,17 @@ export function InsightsDirectoryClient({ articles }: InsightsDirectoryClientPro
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles..."
-            className="min-h-[44px] w-full rounded-lg border border-[#1F2E27] bg-[#050C09] pl-10 pr-3.5 text-sm text-[#F4F6F5] placeholder:text-[#9BA8A2]/60 focus:border-[#10E8A3]"
+            className="min-h-[44px] w-full rounded-lg border border-[#D3DDD8] bg-white pl-10 pr-3.5 text-sm text-[#111715] placeholder:text-[#4A5852]/70 focus:border-[#046A49]"
           />
         </div>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-[#1F2E27] bg-[#050C09] p-8 text-center">
-          <p className="font-display text-lg font-semibold text-[#F4F6F5]">
+        <div className="rounded-2xl bg-white p-8 text-center shadow-[0_1px_2px_rgba(17,23,21,0.04)]">
+          <p className="font-display text-lg font-medium text-[#111715]">
             No articles match your filter.
           </p>
-          <p className="mt-2 text-sm text-[#9BA8A2]">
+          <p className="mt-2 text-sm text-[#4A5852]">
             Clear your search query or switch back to &ldquo;All&rdquo; categories.
           </p>
           <button
@@ -92,32 +92,34 @@ export function InsightsDirectoryClient({ articles }: InsightsDirectoryClientPro
           {filtered.map((article) => (
             <article
               key={article.id}
-              className="flex flex-col justify-between rounded-xl border border-[#1F2E27] bg-[#050C09] p-6 transition-colors hover:border-[#10E8A3]/55"
+              className="flex flex-col justify-between rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(17,23,21,0.04)] transition-shadow duration-200 hover:shadow-[0_10px_28px_rgba(17,23,21,0.07)]"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#9BA8A2]">
-                  <span className="font-mono text-[#10E8A3]">{article.category}</span>
-                  <span>{article.readingTime}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-medium text-[#046A49]">{article.category}</span>
+                  <span className="tabular-nums text-[#4A5852]">{article.readingTime}</span>
                 </div>
-                <h2 className="mt-3 font-display text-xl font-medium leading-snug text-[#F4F6F5]">
-                  <Link href={`/insights/${article.slug}`} className="hover:text-[#10E8A3]">
+                <h2 className="mt-3 font-display text-xl font-medium leading-snug tracking-[-0.02em] text-[#111715]">
+                  <Link
+                    href={`/insights/${article.slug}`}
+                    className="transition-colors hover:text-[#046A49]"
+                  >
                     {article.title}
                   </Link>
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#9BA8A2]">{article.excerpt}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[#4A5852]">{article.excerpt}</p>
               </div>
 
-              <div className="mt-6 border-t border-[#1F2E27] pt-4 flex items-center justify-between">
+              <div className="mt-6 flex items-center justify-between border-t border-[#E6ECE9] pt-4">
                 <div>
-                  <p className="text-xs font-medium text-[#F4F6F5]">{article.authorName}</p>
-                  <p className="text-[11px] text-[#9BA8A2]">{article.publishedAt}</p>
+                  <p className="text-xs font-medium text-[#111715]">{article.authorName}</p>
+                  <p className="tabular-nums text-[11px] text-[#4A5852]">{article.publishedAt}</p>
                 </div>
                 <Link
                   href={`/insights/${article.slug}`}
-                  className="inline-flex min-h-[44px] items-center gap-1 text-xs font-medium text-[#10E8A3] hover:underline"
+                  className="inline-flex min-h-[44px] items-center text-xs font-medium text-[#111715] underline decoration-[#C5D0CB] underline-offset-4 transition-colors hover:text-[#046A49] hover:decoration-[#046A49]"
                 >
-                  <span>Read article</span>
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  Read note
                 </Link>
               </div>
             </article>

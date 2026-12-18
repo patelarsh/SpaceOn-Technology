@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import type { ServiceItem } from "@/lib/types";
+import { gsap, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { RevealBlock } from "../MotionPrimitives";
 import { ServiceCardVisual } from "./ServiceCardVisual";
 
 interface ServicesShowcaseProps {
@@ -38,35 +39,48 @@ function isDarkThemeCard(index: number): boolean {
   return index === 0 || index === 3 || index === 5;
 }
 
-function getRowRevealDelay(index: number): number {
-  if (index <= 1) return index * 0.09;
-  if (index <= 4) return (index - 2) * 0.08;
-  return (index - 5) * 0.09;
-}
-
 export function ServicesShowcase({ services }: ServicesShowcaseProps) {
-  const prefersReduced = useReducedMotion() ?? false;
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+      const cards = gsap.utils.toArray<HTMLElement>("[data-service-card]", sectionRef.current);
+      const belowFold = cards.filter(
+        (card) => card.getBoundingClientRect().top > window.innerHeight * 0.92
+      );
+      if (belowFold.length === 0) return;
+
+      gsap.set(belowFold, { y: 24, opacity: 0 });
+      ScrollTrigger.batch(belowFold, {
+        start: "top 90%",
+        once: true,
+        onEnter: (batch) => {
+          gsap.to(batch, {
+            y: 0,
+            opacity: 1,
+            duration: 0.56,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          });
+        },
+      });
+    },
+    { scope: sectionRef, dependencies: [services.length] }
+  );
 
   if (!services || services.length === 0) return null;
 
   return (
     <section
+      ref={sectionRef}
       id="services"
       className="border-b border-[#D3DDD8] bg-[#F4F6F5] py-14 text-[#111715] sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Clean Editorial Section Header */}
-        <motion.div
-          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={
-            prefersReduced
-              ? { duration: 0 }
-              : { duration: 0.5, ease: [0.22, 1, 0.36, 1] }
-          }
-          className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
-        >
+        <RevealBlock className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-[#046A49]">
               Engineering Practices
@@ -82,7 +96,7 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
           >
             All 7 practices
           </Link>
-        </motion.div>
+        </RevealBlock>
 
         {/* 7-Card Grid Alternating Strictly Across SpaceOn's 2 Theme Colors */}
         <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
@@ -90,30 +104,16 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
             const spanClass = getCardSpanClass(index);
             const isDark = isDarkThemeCard(index);
             const isWideSplit = index === 0 || index === 6;
-            const revealDelay = getRowRevealDelay(index);
 
             const surfaceClass = isDark
               ? "border-[#1F2E27] bg-gradient-to-b from-[#0E1713] to-[#080F0C] text-[#F4F6F5] transition-all duration-300 hover:-translate-y-1 hover:border-[#10E8A3]/55 hover:shadow-[0_14px_32px_rgba(0,0,0,0.28)]"
               : "border-[#D3DDD8] bg-white text-[#111715] shadow-[0_1px_2px_rgba(17,23,21,0.03)] transition-all duration-300 hover:-translate-y-1 hover:border-[#046A49]/60 hover:shadow-[0_12px_28px_rgba(17,23,21,0.08)]";
 
-            const motionProps = prefersReduced
-              ? {}
-              : {
-                  initial: { opacity: 0, y: 28, scale: 0.985 },
-                  whileInView: { opacity: 1, y: 0, scale: 1 },
-                  viewport: { once: true, amount: 0.14 as const },
-                  transition: {
-                    duration: 0.55,
-                    delay: revealDelay,
-                    ease: [0.22, 1, 0.36, 1] as const,
-                  },
-                };
-
             if (isWideSplit) {
               return (
-                <motion.div
+                <div
                   key={service.id}
-                  {...motionProps}
+                  data-service-card
                   className={`${spanClass} flex`}
                 >
                   <Link
@@ -206,14 +206,14 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
                     </div>
                   </div>
                   </Link>
-                </motion.div>
+                </div>
               );
             }
 
             return (
-              <motion.div
+              <div
                 key={service.id}
-                {...motionProps}
+                data-service-card
                 className={`${spanClass} flex`}
               >
                 <Link
@@ -304,7 +304,7 @@ export function ServicesShowcase({ services }: ServicesShowcaseProps) {
                   </span>
                 </div>
                 </Link>
-              </motion.div>
+              </div>
             );
           })}
         </div>

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { IndustryItem } from "@/lib/types";
-import { MagneticLink } from "./MotionPrimitives";
+import { HeroMotionRoot, MagneticLink } from "./MotionPrimitives";
 import { IsometricSectorArt } from "./EnterpriseIcons";
 import { HeroIsometricStack } from "./HeroIsometricStack";
 import { FlipWords } from "@/components/ui/flip-words";
@@ -40,7 +40,7 @@ export function HeroSection({
   };
 
   return (
-    <section className="relative flex flex-col justify-between overflow-hidden border-b border-[#1F2E27] bg-[#050C09] pt-[88px] pb-6 sm:pt-24 sm:pb-8 lg:min-h-[100dvh]">
+    <HeroMotionRoot className="relative flex flex-col justify-between overflow-hidden border-b border-[#1F2E27] bg-[#050C09] pt-[88px] pb-6 sm:pt-24 sm:pb-8 lg:min-h-[100dvh]">
       {/* Aceternity Spotlight New background tuned to SpaceOn emerald */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <Spotlight
@@ -54,15 +54,24 @@ export function HeroSection({
         <div className="my-auto grid grid-cols-1 items-center gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left: Clean Editorial Headline, Plain Copy & Restrained CTAs */}
           <div className="lg:col-span-6">
-            <h1 className="font-display text-[clamp(2.05rem,8.4vw,4.35rem)] font-normal leading-[1.06] tracking-[-0.03em] text-[#F4F6F5] sm:leading-[1.04]">
+            <h1
+              data-hero-reveal
+              className="font-display text-[clamp(2.05rem,8.4vw,4.35rem)] font-normal leading-[1.06] tracking-[-0.03em] text-[#F4F6F5] sm:leading-[1.04]"
+            >
               {renderHeadline()}
             </h1>
 
-            <p className="mt-3.5 max-w-[540px] text-sm leading-relaxed text-[#C5D0CB] sm:mt-5 sm:text-base">
+            <p
+              data-hero-reveal
+              className="mt-3.5 max-w-[540px] text-sm leading-relaxed text-[#C5D0CB] sm:mt-5 sm:text-base"
+            >
               {description}
             </p>
 
-            <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-row sm:items-center sm:gap-3">
+            <div
+              data-hero-reveal
+              className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:flex-row sm:items-center sm:gap-3"
+            >
               <MagneticLink
                 href="/contact#inquiry-form"
                 variant="primary"
@@ -81,7 +90,7 @@ export function HeroSection({
           </div>
 
           {/* Right: Interactive 4-Layer Architectural Isometric Stack (hidden on mobile < 640px) */}
-          <div className="hidden sm:block lg:col-span-6">
+          <div data-hero-visual className="hidden sm:block lg:col-span-6">
             <HeroIsometricStack />
           </div>
         </div>
@@ -93,6 +102,7 @@ export function HeroSection({
               <Link
                 key={industry.id}
                 href={`/industries/${industry.slug}`}
+                data-hero-sector
                 className="group flex min-h-[88px] flex-col items-center justify-between bg-[#08120E] px-3 py-3 text-center transition-all duration-200 hover:bg-[#111916] hover:shadow-[inset_0_2px_0_#10E8A3] sm:min-h-[118px] sm:px-4 sm:py-4 lg:min-h-[128px]"
               >
                 <div className="flex flex-1 items-center justify-center py-0.5 sm:py-1">
@@ -109,6 +119,6 @@ export function HeroSection({
           </div>
         </div>
       </div>
-    </section>
+    </HeroMotionRoot>
   );
 }

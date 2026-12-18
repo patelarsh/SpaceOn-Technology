@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { AlertCircle, CheckCircle2, Paperclip, X } from "lucide-react";
 import type { JobOpening } from "@/lib/types";
+import { RevealBlock } from "./MotionPrimitives";
 
 interface CareersClientProps {
   jobs: JobOpening[];
@@ -93,11 +94,11 @@ export function CareersClient({ jobs }: CareersClientProps) {
 
   if (openJobs.length === 0) {
     return (
-      <div className="rounded-xl border border-[#1F2E27] bg-[#050C09] p-8">
-        <h2 className="font-display text-xl font-bold text-[#F4F6F5]">
+      <div className="rounded-2xl bg-white p-8 shadow-[0_1px_2px_rgba(17,23,21,0.04)]">
+        <h2 className="font-display text-xl font-medium tracking-[-0.02em] text-[#111715]">
           No open roles are currently published.
         </h2>
-        <p className="mt-2 text-sm text-[#9BA8A2]">
+        <p className="mt-2 text-sm text-[#4A5852]">
           Send your portfolio or GitHub profile via our contact page for future openings.
         </p>
       </div>
@@ -108,49 +109,53 @@ export function CareersClient({ jobs }: CareersClientProps) {
     <div>
       <div className="space-y-6">
         {openJobs.map((job) => (
-          <article
+          <RevealBlock
             key={job.id}
-            className="rounded-xl border border-[#1F2E27] bg-[#050C09] p-6 sm:p-8"
+            className="divide-y divide-[#E6ECE9] overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(17,23,21,0.04)]"
           >
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-start sm:justify-between sm:p-8">
               <div>
-                <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#10E8A3]">
-                  <span>{job.department}</span>
-                  <span className="text-[#9BA8A2]">{job.location}</span>
-                  <span className="text-[#9BA8A2]">{job.employmentType}</span>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium">
+                  <span className="text-[#046A49]">{job.department}</span>
+                  <span aria-hidden="true" className="text-[#C5D0CB]">
+                    ·
+                  </span>
+                  <span className="text-[#4A5852]">{job.location}</span>
+                  <span aria-hidden="true" className="text-[#C5D0CB]">
+                    ·
+                  </span>
+                  <span className="text-[#4A5852]">{job.employmentType}</span>
                 </div>
-                <h2 className="mt-2 font-display text-2xl font-medium text-[#F4F6F5]">
+                <h2 className="mt-2.5 font-display text-2xl font-medium tracking-[-0.02em] text-[#111715]">
                   {job.title}
                 </h2>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#9BA8A2]">
+                <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#4A5852] sm:text-base">
                   {job.summary}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => openModal(job)}
-                className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#10E8A3] px-5 py-2.5 text-sm font-semibold text-[#050C09] hover:bg-[#34F5B6]"
+                className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center rounded-lg bg-[#10E8A3] px-5 py-2.5 text-sm font-semibold text-[#050C09] transition-colors hover:bg-[#34F5B6] sm:w-auto"
               >
                 Apply for Role
               </button>
             </div>
 
-            <div className="mt-6 border-t border-[#1F2E27] pt-5">
-              <p className="text-xs font-medium text-[#9BA8A2]">
-                Core Requirements
-              </p>
-              <ul className="mt-3 space-y-2 text-sm text-[#F4F6F5]">
+            <div className="p-6 sm:px-8 sm:py-6">
+              <p className="text-xs font-medium text-[#4A5852]">Core Requirements</p>
+              <ul className="mt-4 divide-y divide-[#E6ECE9] text-sm text-[#111715]">
                 {job.requirements.map((req, idx) => (
-                  <li key={req} className="flex items-baseline gap-2.5">
-                    <span className="tabular-nums font-mono text-xs text-[#10E8A3]">
-                      0{idx + 1}
+                  <li key={req} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+                    <span className="mt-0.5 shrink-0 font-display text-xs font-semibold tabular-nums text-[#046A49]">
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <span>{req}</span>
+                    <span className="leading-relaxed">{req}</span>
                   </li>
                 ))}
               </ul>
             </div>
-          </article>
+          </RevealBlock>
         ))}
       </div>
 

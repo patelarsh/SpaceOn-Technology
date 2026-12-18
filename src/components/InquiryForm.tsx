@@ -245,7 +245,7 @@ export function InquiryForm({ defaultService, variant = "dark" }: InquiryFormPro
       {/* Required Services */}
       <fieldset className="mt-6">
         <legend className={`text-sm font-medium ${labelClass}`}>Required Services</legend>
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <div className="mt-3 flex flex-wrap gap-2">
           {SERVICE_OPTIONS.map((service) => {
             const checked = selectedServices.includes(service);
             return (
@@ -257,8 +257,8 @@ export function InquiryForm({ defaultService, variant = "dark" }: InquiryFormPro
                       ? "border-[#046A49] bg-[#E6ECE9] text-[#111715]"
                       : "border-[#10E8A3] bg-[#111916] text-[#F4F6F5]"
                     : isLight
-                      ? "border-[#D3DDD8] bg-[#F4F6F5] text-[#4A5852] hover:border-[#046A49]/60 hover:text-[#111715]"
-                      : "border-[#1F2E27] bg-[#050C09] text-[#9BA8A2] hover:border-[#2B4036] hover:text-[#F4F6F5]"
+                      ? "border-[#8FA099] bg-[#F4F6F5] text-[#4A5852] hover:border-[#046A49] hover:text-[#111715]"
+                      : "border-[#344A41] bg-[#050C09] text-[#C5D0CB] hover:border-[#6E8279] hover:text-[#F4F6F5]"
                 }`}
               >
                 <input
@@ -269,14 +269,14 @@ export function InquiryForm({ defaultService, variant = "dark" }: InquiryFormPro
                 />
                 <span
                   aria-hidden="true"
-                  className={`h-2.5 w-2.5 shrink-0 rounded-sm border ${
+                  className={`h-3.5 w-3.5 shrink-0 rounded-sm border ${
                     checked
                       ? isLight
                         ? "border-[#046A49] bg-[#046A49]"
                         : "border-[#10E8A3] bg-[#10E8A3]"
                       : isLight
-                        ? "border-[#9BA8A2] bg-white"
-                        : "border-[#2B4036]"
+                        ? "border-[#6E8279] bg-white"
+                        : "border-[#6E8279] bg-transparent"
                   }`}
                 />
                 <span>{service}</span>

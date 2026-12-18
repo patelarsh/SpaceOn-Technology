@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { gsap, prefersReducedMotion, useGSAP } from "@/lib/gsap";
 
 interface RevealBlockProps {
   children: React.ReactNode;
@@ -11,22 +11,87 @@ interface RevealBlockProps {
 }
 
 export function RevealBlock({ children, delay = 0, className = "" }: RevealBlockProps) {
-  const prefersReduced = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
+  useGSAP(
+    () => {
+      const el = containerRef.current;
+      if (!el || prefersReducedMotion()) return;
+      if (el.getBoundingClientRect().top <= window.innerHeight * 0.96) return;
+
+      gsap.from(el, {
+        y: 14,
+        opacity: 0.25,
+        duration: 0.45,
+        delay,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 96%",
+          once: true,
+        },
+      });
+    },
+    { scope: containerRef, dependencies: [delay] }
+  );
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
+    <div ref={containerRef} className={className}>
       {children}
-    </motion.div>
+    </div>
+  );
+}
+
+interface HeroMotionRootProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+export function HeroMotionRoot({ children, className = "" }: HeroMotionRootProps) {
+  const rootRef = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (prefersReducedMotion()) return;
+
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+      tl.from("[data-hero-reveal]", {
+        y: 18,
+        duration: 0.65,
+        stagger: 0.08,
+        clearProps: "transform",
+      })
+        .from(
+          "[data-hero-visual]",
+          {
+            y: 22,
+            scale: 0.985,
+            duration: 0.72,
+            clearProps: "transform",
+          },
+          "-=0.45"
+        )
+        .from(
+          "[data-hero-sector]",
+          {
+            y: 14,
+            duration: 0.48,
+            stagger: 0.045,
+            ease: "power2.out",
+            clearProps: "transform",
+          },
+          "-=0.42"
+        );
+    },
+    { scope: rootRef }
+  );
+
+  return (
+    <section ref={rootRef} className={className}>
+      {children}
+    </section>
   );
 }
 
@@ -46,19 +111,39 @@ export function MagneticLink({
   onClick,
 }: MagneticLinkProps) {
   const ref = useRef<HTMLAnchorElement>(null);
-  const prefersReduced = useReducedMotion();
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const xToRef = useRef<gsap.QuickToFunc | null>(null);
+  const yToRef = useRef<gsap.QuickToFunc | null>(null);
+
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el || prefersReducedMotion()) return;
+      if (window.matchMedia("(pointer: coarse)").matches) return;
+
+      xToRef.current = gsap.quickTo(el, "x", { duration: 0.35, ease: "power3.out" });
+      yToRef.current = gsap.quickTo(el, "y", { duration: 0.35, ease: "power3.out" });
+
+      return () => {
+        xToRef.current = null;
+        yToRef.current = null;
+      };
+    },
+    { scope: ref }
+  );
 
   const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (prefersReduced || !ref.current) return;
-    if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) return;
+    if (!ref.current || !xToRef.current || !yToRef.current) return;
     const rect = ref.current.getBoundingClientRect();
     const x = (e.clientX - rect.left - rect.width / 2) * 0.16;
     const y = (e.clientY - rect.top - rect.height / 2) * 0.16;
-    setOffset({ x, y });
+    xToRef.current(x);
+    yToRef.current(y);
   };
 
-  const reset = () => setOffset({ x: 0, y: 0 });
+  const reset = () => {
+    xToRef.current?.(0);
+    yToRef.current?.(0);
+  };
 
   const baseStyles =
     variant === "primary"
@@ -74,14 +159,6 @@ export function MagneticLink({
       onClick={onClick}
       onMouseMove={handleMouseMove}
       onMouseLeave={reset}
-      style={
-        prefersReduced
-          ? undefined
-          : {
-              transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
-              transition: offset.x === 0 && offset.y === 0 ? "transform 280ms cubic-bezier(0.22,1,0.36,1)" : "transform 60ms linear",
-            }
-      }
       className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium transition-colors duration-200 ${baseStyles} ${className}`}
     >
       {children}
