@@ -27,10 +27,16 @@ function reconcileProjects(existing?: ProjectItem[]): ProjectItem[] {
     const resolvedImage =
       project.imageSrc || seeded?.imageSrc || FALLBACK_POSTER_BY_MOCKUP[project.mockupType];
     const resolvedCaption = project.imageCaption || seeded?.imageCaption;
+    const resolvedLogo = project.clientLogoSrc || seeded?.clientLogoSrc;
+    const resolvedLiveUrl = project.liveUrl || seeded?.liveUrl;
+    const resolvedModules = project.modules ?? seeded?.modules;
     return {
       ...project,
       imageSrc: resolvedImage,
       ...(resolvedCaption ? { imageCaption: resolvedCaption } : {}),
+      ...(resolvedLogo ? { clientLogoSrc: resolvedLogo } : {}),
+      ...(resolvedLiveUrl ? { liveUrl: resolvedLiveUrl } : {}),
+      ...(resolvedModules ? { modules: resolvedModules } : {}),
     };
   });
 

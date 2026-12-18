@@ -344,3 +344,137 @@ export function PillarIcon({ code, className = "h-5 w-5" }: { code: string; clas
       );
   }
 }
+
+export type CaseModuleKind =
+  | "website"
+  | "crm"
+  | "erp"
+  | "social"
+  | "education"
+  | "panels"
+  | "mobile"
+  | "geo"
+  | "schedule"
+  | "language"
+  | "volunteer"
+  | "architecture";
+
+export function CaseModuleIcon({
+  kind,
+  className = "h-5 w-5",
+  variant = "dark",
+}: {
+  kind: CaseModuleKind;
+  className?: string;
+  variant?: "dark" | "light";
+}) {
+  const strokePrimary = variant === "light" ? "#111715" : "#F4F6F5";
+  const strokeAccent = variant === "light" ? "#046A49" : "#10E8A3";
+  const strokeMuted = variant === "light" ? "#4A5852" : "#9BA8A2";
+
+  switch (kind) {
+    case "website":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2.5" stroke={strokePrimary} strokeWidth="1.5" />
+          <line x1="3" y1="8.5" x2="21" y2="8.5" stroke={strokePrimary} strokeWidth="1.4" />
+          <circle cx="12" cy="14" r="3.5" stroke={strokeAccent} strokeWidth="1.4" />
+          <path d="M8.8 14H15.2M12 10.5C13.2 11.7 13.2 16.3 12 17.5" stroke={strokeAccent} strokeWidth="1.2" />
+        </svg>
+      );
+    case "crm":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="3.5" y="4.5" width="7" height="6" rx="1.5" stroke={strokePrimary} strokeWidth="1.5" />
+          <rect x="13.5" y="4.5" width="7" height="6" rx="1.5" stroke={strokeAccent} strokeWidth="1.5" />
+          <rect x="8.5" y="14" width="7" height="5.5" rx="1.5" stroke={strokePrimary} strokeWidth="1.5" />
+          <path d="M10.5 7.5H13.5M7 10.5V16.75H8.5M17 10.5V16.75H15.5" stroke={strokeMuted} strokeWidth="1.4" />
+        </svg>
+      );
+    case "erp":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M6 3.5H14.5L18.5 7.5V20.5H6V3.5Z" stroke={strokePrimary} strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M14.5 3.5V7.5H18.5" stroke={strokePrimary} strokeWidth="1.4" strokeLinejoin="round" />
+          <path d="M9 11.5H15.5M9 14.75H15.5M9 18H12.5" stroke={strokeAccent} strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case "social":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <circle cx="17.5" cy="6.5" r="2.5" stroke={strokeAccent} strokeWidth="1.5" />
+          <circle cx="6.5" cy="12" r="2.5" stroke={strokePrimary} strokeWidth="1.5" />
+          <circle cx="17.5" cy="17.5" r="2.5" stroke={strokeAccent} strokeWidth="1.5" />
+          <path d="M8.8 10.9L15.2 7.6M8.8 13.1L15.2 16.4" stroke={strokeMuted} strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case "education":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M3 9L12 4.5L21 9L12 13.5L3 9Z" stroke={strokePrimary} strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M6.5 11V16.5C6.5 18 9 19.5 12 19.5C15 19.5 17.5 18 17.5 16.5V11" stroke={strokeAccent} strokeWidth="1.5" />
+          <line x1="20" y1="9.5" x2="20" y2="15" stroke={strokeMuted} strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      );
+    case "panels":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="3.5" y="4" width="17" height="16" rx="2" stroke={strokePrimary} strokeWidth="1.5" />
+          <line x1="9" y1="4" x2="9" y2="20" stroke={strokePrimary} strokeWidth="1.4" />
+          <line x1="9" y1="10.5" x2="20.5" y2="10.5" stroke={strokeAccent} strokeWidth="1.5" />
+          <circle cx="6.25" cy="8" r="1" fill={strokeAccent} />
+          <circle cx="6.25" cy="12" r="1" fill={strokeMuted} />
+          <circle cx="6.25" cy="16" r="1" fill={strokeMuted} />
+        </svg>
+      );
+    case "mobile":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="6.5" y="3" width="11" height="18" rx="2.2" stroke={strokePrimary} strokeWidth="1.5" />
+          <rect x="9" y="6.5" width="6" height="7" rx="1" stroke={strokeAccent} strokeWidth="1.4" />
+          <line x1="10.2" y1="17.5" x2="13.8" y2="17.5" stroke={strokeMuted} strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
+      );
+    case "geo":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M12 20.5C12 20.5 18 15.1 18 10.2C18 6.9 15.3 4.2 12 4.2C8.7 4.2 6 6.9 6 10.2C6 15.1 12 20.5 12 20.5Z" stroke={strokePrimary} strokeWidth="1.5" />
+          <circle cx="12" cy="10.2" r="2.3" stroke={strokeAccent} strokeWidth="1.5" />
+        </svg>
+      );
+    case "schedule":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <circle cx="12" cy="12.5" r="7.5" stroke={strokePrimary} strokeWidth="1.5" />
+          <path d="M12 8.2V12.5L15 14.3" stroke={strokeAccent} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <line x1="9" y1="3" x2="15" y2="3" stroke={strokeMuted} strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    case "language":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <rect x="3.5" y="4.5" width="9.5" height="9" rx="1.5" stroke={strokePrimary} strokeWidth="1.5" />
+          <path d="M6.2 10.8L8.2 6.8L10.2 10.8M6.9 9.5H9.5" stroke={strokeAccent} strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="11" y="10.5" width="9.5" height="9" rx="1.5" stroke={strokeAccent} strokeWidth="1.5" />
+          <path d="M14 15H17.5M15.75 13V17" stroke={strokePrimary} strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+      );
+    case "volunteer":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <circle cx="9" cy="8.5" r="2.75" stroke={strokePrimary} strokeWidth="1.5" />
+          <path d="M4.2 18.5C4.2 15.8 6.3 13.8 9 13.8C11.7 13.8 13.8 15.8 13.8 18.5" stroke={strokePrimary} strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="16.5" cy="9.5" r="2.2" stroke={strokeAccent} strokeWidth="1.4" />
+          <path d="M15.5 14.3C17.8 14.6 19.8 16.3 19.8 18.5" stroke={strokeAccent} strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+          <path d="M4 8.5L12 4.5L20 8.5L12 12.5L4 8.5Z" stroke={strokeAccent} strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M4 12.8L12 16.8L20 12.8" stroke={strokePrimary} strokeWidth="1.5" strokeLinejoin="round" />
+          <path d="M4 16.8L12 20.8L20 16.8" stroke={strokeMuted} strokeWidth="1.5" strokeLinejoin="round" />
+        </svg>
+      );
+  }
+}

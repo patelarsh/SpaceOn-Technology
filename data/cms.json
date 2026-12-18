@@ -518,7 +518,27 @@
       ],
       "mockupType": "commerce",
       "imageSrc": "/images/case-origintra.png",
-      "imageCaption": "Origintra Exim Website, CRM & Export ERP"
+      "imageCaption": "Origintra Exim Website, CRM & Export ERP",
+      "clientLogoSrc": "/images/clients/origintra-exim-white.png",
+      "liveUrl": "https://www.origintra.com",
+      "modules": [
+        {
+          "title": "Global Export Website",
+          "detail": "Brand-aligned export storefront presenting Indian spices, global buyer trust markers, quote triggers, and scheduling links."
+        },
+        {
+          "title": "Custom Client & Deal CRM",
+          "detail": "Dedicated CRM workspace enabling Origintra Exim teams to manage buyer clients, inquiries, and active export deals."
+        },
+        {
+          "title": "Invoice & Export ERP",
+          "detail": "Integrated ERP tools built to manage records and generate commercial invoices and exporter shipping documentation."
+        },
+        {
+          "title": "Social Media & Brand Collateral",
+          "detail": "Supporting social media creative work reinforcing consistent export positioning across digital buyer channels."
+        }
+      ]
     },
     {
       "id": "proj-ashish-vidhyalay",
@@ -544,7 +564,27 @@
       ],
       "mockupType": "telemetry",
       "imageSrc": "/images/case-ashish-vidhyalay.png",
-      "imageCaption": "Ashish Vidhyalay Website & 3-Panel Management System"
+      "imageCaption": "Ashish Vidhyalay Website & 3-Panel Management System",
+      "clientLogoSrc": "/images/clients/ashish-vidhyalay.png",
+      "liveUrl": "https://www.ashishvidhyalay.com",
+      "modules": [
+        {
+          "title": "School Website & Information App",
+          "detail": "Accessible institutional portal and app covering transport facilities, faculty highlights, classrooms, admissions, and parent information."
+        },
+        {
+          "title": "Admin Management Panel",
+          "detail": "Central administrative panel controlling academic operations, records, and day-to-day school management tasks."
+        },
+        {
+          "title": "Teacher Panel",
+          "detail": "Role-scoped faculty dashboard built for organizing coursework, class materials, and instructional workflows."
+        },
+        {
+          "title": "Student Panel",
+          "detail": "Dedicated student portal providing straightforward access to assigned coursework and institutional updates."
+        }
+      ]
     },
     {
       "id": "proj-ijtema-india",
@@ -570,7 +610,27 @@
       ],
       "mockupType": "logistics",
       "imageSrc": "/images/case-ijtema-india.png",
-      "imageCaption": "Ijtema India (ijtema.in) Multilingual Gathering Portal"
+      "imageCaption": "Ijtema India (ijtema.in) Multilingual Gathering Portal",
+      "clientLogoSrc": "/images/clients/ijtema-india.png",
+      "liveUrl": "https://www.ijtema.in",
+      "modules": [
+        {
+          "title": "All-India State & District Index",
+          "detail": "Filterable directory tracking upcoming, ongoing, and completed Tablighi Jamaat Ijtema gatherings by state, district, or city."
+        },
+        {
+          "title": "IST Timings, Bayaan Schedules & Maps",
+          "detail": "Verified start and Final Dua timings in Indian Standard Time (IST), day-wise bayaan schedules, speaker details, campus layout maps, and route guides."
+        },
+        {
+          "title": "Multilingual Public Updates",
+          "detail": "Accessible announcements and travel guidance supporting English, Hindi, Gujarati, and Urdu for families, elderly visitors, and travelling jamaats."
+        },
+        {
+          "title": "Khidmat Volunteer Network",
+          "detail": "State-wise and district-wise unpaid community volunteer workflow keeping local schedules and venue details accurate."
+        }
+      ]
     },
     {
       "id": "proj-docflow",

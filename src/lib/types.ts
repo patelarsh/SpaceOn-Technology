@@ -37,6 +37,11 @@ export interface IndustryItem {
   aiUseCases: string[];
 }
 
+export interface ProjectModule {
+  title: string;
+  detail: string;
+}
+
 export interface ProjectItem {
   id: string;
   slug: string;
@@ -52,6 +57,9 @@ export interface ProjectItem {
   mockupType: "telemetry" | "pipeline" | "commerce" | "logistics";
   imageSrc?: string;
   imageCaption?: string;
+  clientLogoSrc?: string;
+  liveUrl?: string;
+  modules?: ProjectModule[];
 }
 
 export interface ArticleItem {

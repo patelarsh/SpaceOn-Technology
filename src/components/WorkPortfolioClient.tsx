@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ProjectItem } from "@/lib/types";
 import { ProjectMockup } from "./home/ProjectMockup";
 
@@ -118,7 +118,7 @@ export function WorkPortfolioClient({ projects }: WorkPortfolioClientProps) {
                   </div>
                 </div>
 
-                <div className="border-t border-[#1F2E27] px-5 py-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1F2E27] px-5 py-3.5">
                   <Link
                     href={`/work/${project.slug}`}
                     className="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-medium text-[#10E8A3] hover:underline"
@@ -126,6 +126,18 @@ export function WorkPortfolioClient({ projects }: WorkPortfolioClientProps) {
                     <span>Read case study</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
+
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#2B4036] bg-[#050C09] px-3 py-1.5 text-xs font-medium text-[#F4F6F5] transition-colors hover:border-[#10E8A3] hover:text-[#10E8A3]"
+                    >
+                      <span>Visit site</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
