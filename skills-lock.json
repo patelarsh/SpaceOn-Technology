@@ -7,6 +7,12 @@
       "skillPath": "skills/taste-skill/SKILL.md",
       "computedHash": "974e1bb8cf7c78d3a63f1456d54a97119c03e7ab8bf374e04ade800892326ec7"
     },
+    "oil-motion": {
+      "source": "oil-oil/oil-motion",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "8aaf41c648b96a003ddf09efc0f1940974acd476da0f03b54b7b48ffe5b30565"
+    },
     "oil-ui": {
       "source": "oil-oil/oil-ui",
       "sourceType": "github",

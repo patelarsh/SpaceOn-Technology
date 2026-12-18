@@ -29,42 +29,55 @@ export function InsightsDirectoryClient({ articles }: InsightsDirectoryClientPro
 
   return (
     <div>
-      <div className="mb-10 flex flex-col gap-4 border-b border-[#D3DDD8] pb-6 xl:flex-row xl:items-center xl:justify-between xl:gap-3">
-        <div role="tablist" aria-label="Filter articles by topic" className="flex flex-wrap items-center gap-1.5">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              role="tab"
-              aria-selected={selectedCategory === cat}
-              onClick={() => setSelectedCategory(cat)}
-              className={`min-h-[44px] whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
-                selectedCategory === cat
-                  ? "bg-[#050C09] text-[#F4F6F5]"
-                  : "border border-[#D3DDD8] bg-white text-[#4A5852] hover:border-[#046A49] hover:text-[#111715]"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+      <div className="mb-10 space-y-4 border-b border-[#D3DDD8] pb-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs font-medium tabular-nums text-[#4A5852]">
+            Showing {filtered.length} of {articles.length} technical notes
+          </p>
+
+          <div className="relative w-full sm:w-72">
+            <label htmlFor="insights-search" className="sr-only">
+              Search articles
+            </label>
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#4A5852]"
+              aria-hidden="true"
+            />
+            <input
+              id="insights-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search articles..."
+              className="min-h-[44px] w-full rounded-lg border border-[#D3DDD8] bg-white pl-10 pr-3.5 text-sm text-[#111715] placeholder:text-[#4A5852]/70 focus:border-[#046A49]"
+            />
+          </div>
         </div>
 
-        <div className="relative w-full xl:w-52 xl:shrink-0">
-          <label htmlFor="insights-search" className="sr-only">
-            Search articles
-          </label>
-          <Search
-            className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#4A5852]"
-            aria-hidden="true"
-          />
-          <input
-            id="insights-search"
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search articles..."
-            className="min-h-[44px] w-full rounded-lg border border-[#D3DDD8] bg-white pl-10 pr-3.5 text-sm text-[#111715] placeholder:text-[#4A5852]/70 focus:border-[#046A49]"
-          />
+        <div
+          role="tablist"
+          aria-label="Filter articles by topic"
+          className="flex flex-wrap items-center gap-2"
+        >
+          {categories.map((cat) => {
+            const isSelected = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                onClick={() => setSelectedCategory(cat)}
+                className={`min-h-[44px] whitespace-nowrap rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors ${
+                  isSelected
+                    ? "border-[#046A49] bg-[#046A49] text-white shadow-xs"
+                    : "border-[#D3DDD8] bg-white text-[#4A5852] hover:border-[#046A49] hover:text-[#111715]"
+                }`}
+              >
+                <span className={isSelected ? "font-semibold text-white" : undefined}>{cat}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
