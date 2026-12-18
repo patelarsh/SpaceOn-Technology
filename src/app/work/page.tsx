@@ -18,9 +18,9 @@ export default async function WorkPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Portfolio & Reference Architectures"
+        eyebrow="Portfolio & Client Deliveries"
         title="Ideas Engineered Into Impact."
-        description="Interactive demonstration case studies illustrating our AI pipelines, multi-tenant SaaS backends, and cross-platform mobile systems. Clearly identified as reference projects until verified client work is added."
+        description="Production client platforms built by SpaceOn Technology alongside reference architectures across AI pipelines, SaaS operations, and mobile systems."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Our Work" }]}
       />
 

@@ -34,44 +34,45 @@ const MOCKUP_MEDIA: Record<
 };
 
 export function ProjectMockup({ project, variant = "default" }: ProjectMockupProps) {
-  const media = MOCKUP_MEDIA[project.mockupType] ?? MOCKUP_MEDIA.pipeline;
+  const fallback = MOCKUP_MEDIA[project.mockupType] ?? MOCKUP_MEDIA.pipeline;
+  const src = project.imageSrc || fallback.src;
+  const alt = project.imageSrc ? `${project.title} web and software showcase` : fallback.alt;
+  const caption = project.imageCaption || (project.imageSrc ? project.title : fallback.caption);
+  const badgeLabel = project.isDemonstration ? "Reference Build" : "Client Delivery";
 
   if (variant === "featured") {
     return (
-      <figure className="group relative h-full min-h-[240px] overflow-hidden bg-[#050C09] lg:min-h-[360px]">
-        <Image
-          src={media.src}
-          alt={media.alt}
-          width={1344}
-          height={756}
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050C09]/90 via-[#050C09]/40 to-transparent"
-        />
-        <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 px-6 py-4">
-          <span className="text-xs font-medium text-[#E6ECE9]">{media.caption}</span>
-        </figcaption>
+      <figure className="group flex h-full w-full items-center justify-center overflow-hidden bg-[#050C09]">
+        <div className="relative aspect-video w-full overflow-hidden">
+          <Image
+            src={src}
+            alt={alt}
+            width={1920}
+            height={1080}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          />
+        </div>
       </figure>
     );
   }
 
   return (
     <figure className="group overflow-hidden border-b border-[#1F2E27] bg-[#050C09]">
-      <div className="relative aspect-[16/10] w-full overflow-hidden">
+      <div className="relative aspect-video w-full overflow-hidden">
         <Image
-          src={media.src}
-          alt={media.alt}
-          width={1344}
-          height={756}
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          src={src}
+          alt={alt}
+          width={1920}
+          height={1080}
+          sizes="(min-width: 1024px) 45vw, (min-width: 768px) 50vw, 100vw"
+          className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
         />
       </div>
       <figcaption className="flex items-center justify-between gap-4 border-t border-[#1F2E27] bg-[#0B1410] px-5 py-2.5">
-        <span className="text-xs font-medium text-[#C5D0CB]">{media.caption}</span>
-        <span className="text-[11px] text-[#9BA8A2]">
-          Reference Build
+        <span className="truncate text-xs font-medium text-[#C5D0CB]">{caption}</span>
+        <span className="shrink-0 text-[11px] text-[#9BA8A2]">
+          {badgeLabel}
         </span>
       </figcaption>
     </figure>

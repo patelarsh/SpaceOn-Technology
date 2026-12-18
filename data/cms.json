@@ -495,6 +495,84 @@
   ],
   "projects": [
     {
+      "id": "proj-origintra-exim",
+      "slug": "origintra-exim-export-website-crm-erp",
+      "title": "Origintra Exim Export Website, CRM & ERP",
+      "category": "Export Web, CRM & ERP",
+      "isDemonstration": false,
+      "clientLabel": "Origintra Exim · Indian Spices Exporter",
+      "summary": "Complete export website, custom CRM, invoice and export-documentation ERP, and social media work built for an Indian spices exporter.",
+      "challenge": "Origintra Exim needed a global-facing website for international spice buyers alongside internal tools to manage client deals and prepare commercial invoices and export shipping documentation.",
+      "technicalSolution": "SpaceOn Technology delivered the full corporate export website, a custom CRM to manage buyers, clients, and active deals, an ERP system for invoice creation and exporter documentation, and supporting social media creative work.",
+      "techStack": [
+        "Export Website",
+        "Custom CRM",
+        "Invoice ERP",
+        "Export Documentation",
+        "Social Media"
+      ],
+      "targetOutcomes": [
+        "Centralized CRM workflow tracking international spice buyers, contacts, and active deals",
+        "Structured ERP module generating export invoices and shipment documentation",
+        "Complete digital brand website and social media assets tailored for global buyers"
+      ],
+      "mockupType": "commerce",
+      "imageSrc": "/images/case-origintra.png",
+      "imageCaption": "Origintra Exim Website, CRM & Export ERP"
+    },
+    {
+      "id": "proj-ashish-vidhyalay",
+      "slug": "ashish-vidhyalay-school-portal-management-system",
+      "title": "Ashish Vidhyalay Portal & 3-Panel School System",
+      "category": "EdTech & School ERP",
+      "isDemonstration": false,
+      "clientLabel": "Ashish Vidhyalay · Education Institution",
+      "summary": "School information website and app paired with a three-panel School Management System for Admin, Teacher, and Student coursework and operations.",
+      "challenge": "School administrators, teachers, and students needed an accessible institutional website and web app together with structured digital panels to coordinate daily coursework and school administration.",
+      "technicalSolution": "SpaceOn Technology built the school website and information app alongside a three-panel School Management System featuring separate Admin, Teacher, and Student workspaces to manage coursework and institutional operations.",
+      "techStack": [
+        "School Website & App",
+        "Admin Panel",
+        "Teacher Panel",
+        "Student Panel",
+        "Coursework Management"
+      ],
+      "targetOutcomes": [
+        "Public school website and app providing instant institutional, transport, and admissions details",
+        "Dedicated Admin, Teacher, and Student panels with clear role-based workflows",
+        "Streamlined digital management of academic coursework and school records"
+      ],
+      "mockupType": "telemetry",
+      "imageSrc": "/images/case-ashish-vidhyalay.png",
+      "imageCaption": "Ashish Vidhyalay Website & 3-Panel Management System"
+    },
+    {
+      "id": "proj-ijtema-india",
+      "slug": "ijtema-india-all-india-gathering-portal",
+      "title": "Ijtema India (ijtema.in) Gathering Portal",
+      "category": "Public Information Portal",
+      "isDemonstration": false,
+      "clientLabel": "Ijtema India · ijtema.in",
+      "summary": "All India Tablighi Jamaat Ijtema information portal providing IST timings, day-wise bayaan schedules, campus maps, multilingual updates, and khidmat volunteer coordination.",
+      "challenge": "Attendees, families, elderly visitors, and travelling jamaats across Indian states and districts needed one clear, dependable portal for upcoming, ongoing, and completed gathering details across multiple regional languages.",
+      "technicalSolution": "Built ijtema.in with state and district gathering search, IST start and Final Dua timings, day-wise bayaan schedules and speakers, campus layout maps and route directions, attendee travel guides, verified announcements in English, Hindi, Gujarati, and Urdu, and state/district-wise unpaid khidmat volunteer coordination.",
+      "techStack": [
+        "State & District Directory",
+        "IST Schedules",
+        "Campus Maps",
+        "Multilingual (EN/HI/GU/UR)",
+        "Khidmat Volunteers"
+      ],
+      "targetOutcomes": [
+        "Verified gathering announcements available in English, Hindi, Gujarati, and Urdu",
+        "Start and concluding Final Dua timings in IST alongside day-wise bayaan schedules and speakers",
+        "Campus layout maps, route directions, attendee travel guides, and state/district-wise unpaid khidmat volunteer coordination"
+      ],
+      "mockupType": "logistics",
+      "imageSrc": "/images/case-ijtema-india.png",
+      "imageCaption": "Ijtema India (ijtema.in) Multilingual Gathering Portal"
+    },
+    {
       "id": "proj-docflow",
       "slug": "freight-document-intelligence-platform",
       "title": "Freight Document Intelligence Platform",

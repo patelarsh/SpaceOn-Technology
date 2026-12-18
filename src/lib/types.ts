@@ -50,6 +50,8 @@ export interface ProjectItem {
   techStack: string[];
   targetOutcomes: string[];
   mockupType: "telemetry" | "pipeline" | "commerce" | "logistics";
+  imageSrc?: string;
+  imageCaption?: string;
 }
 
 export interface ArticleItem {

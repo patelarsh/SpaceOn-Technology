@@ -1,177 +1,215 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import type { ProjectItem } from "@/lib/types";
 import { RevealBlock } from "../MotionPrimitives";
-import { ProjectMockup } from "./ProjectMockup";
 
 interface FeaturedWorkSectionProps {
   projects: ProjectItem[];
 }
 
+interface CardPresentation {
+  displayName: string;
+  tagline: string;
+  logoSrc: string;
+  logoAlt: string;
+  highlights: [
+    { value: string; caption: string },
+    { value: string; caption: string },
+  ];
+}
+
+const CARD_PRESENTATION: Record<string, CardPresentation> = {
+  "proj-origintra-exim": {
+    displayName: "Origintra Exim",
+    tagline: "Spices exporter website, CRM, ERP & social media",
+    logoSrc: "/images/clients/origintra-exim-white.png",
+    logoAlt: "Origintra Exim logo",
+    highlights: [
+      { value: "Web + CRM", caption: "Client pipeline, contacts & export deals" },
+      { value: "Export ERP", caption: "Invoice creation & export documentation" },
+    ],
+  },
+  "proj-ashish-vidhyalay": {
+    displayName: "Ashish Vidhyalay",
+    tagline: "School web app & three-panel management system",
+    logoSrc: "/images/clients/ashish-vidhyalay.png",
+    logoAlt: "Ashish Vidhyalay logo",
+    highlights: [
+      { value: "3 Panels", caption: "Admin, Teacher & Student coursework tools" },
+      { value: "Web + App", caption: "Unified school portal for all information" },
+    ],
+  },
+  "proj-ijtema-india": {
+    displayName: "Ijtema India",
+    tagline: "All India gathering information portal (ijtema.in)",
+    logoSrc: "/images/clients/ijtema-india.png",
+    logoAlt: "Ijtema India logo",
+    highlights: [
+      { value: "4 Languages", caption: "Verified updates in EN, HI, GU & UR" },
+      { value: "All India", caption: "IST Final Dua timings, maps & khidmat" },
+    ],
+  },
+};
+
 export function FeaturedWorkSection({ projects }: FeaturedWorkSectionProps) {
-  const displayProjects = projects.slice(0, 4);
-  const [activeId, setActiveId] = useState(displayProjects[0]?.id ?? "");
-  const prefersReduced = useReducedMotion() ?? false;
+  const clientProjects = projects.filter((p) => !p.isDemonstration).slice(0, 3);
+  const displayProjects =
+    clientProjects.length === 3 ? clientProjects : projects.slice(0, 3);
 
-  const activeIndex = Math.max(
-    0,
-    displayProjects.findIndex((p) => p.id === activeId)
-  );
-  const activeProject = displayProjects[activeIndex] ?? displayProjects[0];
-
-  if (!activeProject) return null;
+  if (displayProjects.length === 0) return null;
 
   return (
     <section className="border-b border-[#1F2E27] bg-[#050C09] py-14 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Clean Editorial Header */}
         <RevealBlock>
-          <div className="flex flex-col gap-5 border-b border-[#1F2E27] pb-8 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <p className="text-xs font-medium text-[#10E8A3]">
-                Selected Architectures
+                Selected Case Studies
               </p>
               <h2 className="mt-2 font-display text-[clamp(2rem,4vw,3.15rem)] font-medium leading-[1.08] text-[#F4F6F5]">
                 Ideas engineered into impact.
               </h2>
               <p className="mt-2.5 text-sm text-[#9BA8A2]">
-                Reference production architectures across AI pipelines, multi-tenant SaaS, and field software.
+                Production platforms, custom CRM/ERP workflows, and public portals delivered by SpaceOn Technology.
               </p>
             </div>
 
             <Link
               href="/work"
-              className="inline-flex min-h-[44px] items-center self-start rounded-lg border border-[#1F2E27] bg-[#0B1410] px-5 py-2.5 text-sm font-medium text-[#F4F6F5] transition-colors hover:border-[#10E8A3]/60"
+              className="inline-flex min-h-[44px] items-center self-start text-sm font-medium text-[#F4F6F5] underline decoration-[#2B4036] underline-offset-4 transition-colors hover:text-[#10E8A3] hover:decoration-[#10E8A3]"
             >
               All case studies
             </Link>
           </div>
         </RevealBlock>
 
-        {/* Featured Asymmetric Case Study Stage */}
+        {/* 3-Column Visual Case Study Showcase */}
         <RevealBlock delay={0.08}>
-          <motion.div
-            key={activeProject.id}
-            role="tabpanel"
-            initial={prefersReduced ? false : { opacity: 0.72 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.22 }}
-            className="mt-8 grid grid-cols-1 overflow-hidden rounded-2xl border border-[#1F2E27] bg-[#0B1410] lg:grid-cols-12"
-          >
-            {/* Left 7 Cols: Edge-to-Edge Plate */}
-            <div className="border-b border-[#1F2E27] lg:col-span-7 lg:border-r lg:border-b-0">
-              <ProjectMockup project={activeProject} variant="featured" />
-            </div>
-
-            {/* Right 5 Cols: Focused Architecture Brief */}
-            <div className="flex flex-col justify-between p-6 sm:p-7 lg:col-span-5">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="tabular-nums font-mono text-xs font-medium text-[#10E8A3]">
-                    0{activeIndex + 1} · {activeProject.category}
-                  </span>
-                  <span className="text-xs text-[#9BA8A2]">
-                    {activeProject.isDemonstration ? "Reference Architecture" : activeProject.clientLabel}
-                  </span>
-                </div>
-
-                <h3 className="mt-2.5 font-display text-xl font-medium leading-[1.18] text-[#F4F6F5] sm:text-2xl">
-                  {activeProject.title}
-                </h3>
-
-                <div className="mt-4 space-y-3 border-t border-[#1F2E27] pt-4">
-                  <div>
-                    <p className="text-xs font-medium text-[#9BA8A2]">
-                      Operational Challenge
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#C5D0CB] sm:text-sm">
-                      {activeProject.challenge}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-xs font-medium text-[#10E8A3]">
-                      Engineered Architecture
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#C5D0CB] sm:text-sm">
-                      {activeProject.technicalSolution}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#1F2E27] pt-4">
-                <span className="text-xs text-[#9BA8A2]">
-                  {activeProject.techStack.slice(0, 4).join(" · ")}
-                </span>
-
-                <Link
-                  href={`/work/${activeProject.slug}`}
-                  className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#10E8A3] px-5 py-2.5 text-sm font-semibold text-[#050C09] transition-colors hover:bg-[#34F5B6]"
-                >
-                  Inspect case study
-                </Link>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Bottom 2x2 (Mobile/Tablet) -> 4-Column (Desktop) Architectural Selector */}
-          <div
-            role="tablist"
-            aria-label="Reference architectural case studies"
-            className="mt-3.5 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4"
-          >
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {displayProjects.map((project, idx) => {
-              const isSelected = project.id === activeProject.id;
+              const meta = CARD_PRESENTATION[project.id];
+              const isEmeraldAccent = idx === 1;
+              const isThirdOnTablet = idx === 2 ? "md:col-span-2 lg:col-span-1" : "";
+
+              const displayName = meta?.displayName ?? project.title;
+              const tagline = meta?.tagline ?? project.summary;
+              const highlights = meta?.highlights ?? [
+                {
+                  value: project.techStack[0] ?? "Custom Build",
+                  caption: project.challenge,
+                },
+                {
+                  value: project.techStack[1] ?? "Production",
+                  caption: project.technicalSolution,
+                },
+              ];
+              const posterSrc = project.imageSrc || "/images/case-freight.jpg";
+
               return (
-                <button
+                <Link
                   key={project.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  onClick={() => setActiveId(project.id)}
-                  className={`group flex min-h-[76px] flex-col justify-between rounded-xl border p-3.5 text-left transition-[transform,border-color] duration-200 sm:p-4 ${
-                    isSelected
-                      ? "border-[#F4F6F5] bg-[#F4F6F5] text-[#111715]"
-                      : "border-[#1F2E27] bg-[#0B1410] text-[#F4F6F5] hover:-translate-y-0.5 hover:border-[#2B4036] hover:bg-[#101A15]"
+                  href={`/work/${project.slug}`}
+                  className={`group flex h-full flex-col justify-between overflow-hidden rounded-[22px] border transition-all duration-300 hover:-translate-y-1 ${isThirdOnTablet} ${
+                    isEmeraldAccent
+                      ? "border-[#10E8A3]/40 bg-gradient-to-b from-[#046B49] via-[#034C34] to-[#032A1E] text-[#F4F6F5] shadow-[0_14px_34px_rgba(4,106,73,0.22)] hover:border-[#10E8A3]/80"
+                      : "border-[#1F2E27] bg-gradient-to-b from-[#0E1813] via-[#08100C] to-[#050C09] text-[#F4F6F5] hover:border-[#10E8A3]/55"
                   }`}
                 >
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <span
-                      className={`tabular-nums font-mono text-[11px] font-semibold sm:text-xs ${
-                        isSelected ? "text-[#046A49]" : "text-[#10E8A3]"
+                  {/* Top Text + Real Client Logo + 2-Column Vertical-Divider Highlights */}
+                  <div className="flex flex-1 flex-col justify-between px-6 pt-6 pb-5 sm:px-7 sm:pt-7">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="min-w-0">
+                        <h3 className="font-display text-2xl font-medium leading-tight tracking-[-0.02em] text-[#F4F6F5]">
+                          {displayName}
+                        </h3>
+                        <p
+                          className={`mt-1.5 text-sm leading-snug ${
+                            isEmeraldAccent ? "text-[#D7EFE4]" : "text-[#C5D0CB]"
+                          }`}
+                        >
+                          {tagline}
+                        </p>
+                      </div>
+
+                      {meta?.logoSrc && (
+                        <span className="flex h-11 w-20 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-[#F4F6F5] px-2 py-1.5 shadow-sm">
+                          <Image
+                            src={meta.logoSrc}
+                            alt={meta.logoAlt}
+                            width={140}
+                            height={52}
+                            unoptimized
+                            className="h-full w-full object-contain"
+                          />
+                        </span>
+                      )}
+                    </div>
+
+                    {/* 2-Column Split Highlight Row with Vertical Hairline Divider */}
+                    <div
+                      className={`mt-8 grid grid-cols-2 divide-x ${
+                        isEmeraldAccent ? "divide-white/25" : "divide-white/15"
                       }`}
                     >
-                      0{idx + 1} · {project.category.split(" ")[0]}
-                    </span>
-                    <span
-                      className={`hidden text-[11px] font-medium sm:inline ${
-                        isSelected ? "text-[#4A5852]" : "text-[#9BA8A2]"
-                      }`}
-                    >
-                      {project.isDemonstration ? "Reference" : "Verified"}
-                    </span>
+                      <div className="pr-3 sm:pr-4">
+                        <p className="whitespace-nowrap font-display text-lg font-semibold tracking-tight text-[#F4F6F5] sm:text-xl xl:text-[1.45rem]">
+                          {highlights[0].value}
+                        </p>
+                        <p
+                          className={`mt-1.5 text-xs leading-relaxed sm:text-[13px] ${
+                            isEmeraldAccent ? "text-[#E1F3EB]" : "text-[#C5D0CB]"
+                          }`}
+                        >
+                          {highlights[0].caption}
+                        </p>
+                      </div>
+
+                      <div className="pl-3 sm:pl-5">
+                        <p className="whitespace-nowrap font-display text-lg font-semibold tracking-tight text-[#F4F6F5] sm:text-xl xl:text-[1.45rem]">
+                          {highlights[1].value}
+                        </p>
+                        <p
+                          className={`mt-1.5 text-xs leading-relaxed sm:text-[13px] ${
+                            isEmeraldAccent ? "text-[#E1F3EB]" : "text-[#C5D0CB]"
+                          }`}
+                        >
+                          {highlights[1].caption}
+                        </p>
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="mt-2 sm:mt-3">
-                    <h4
-                      className={`font-display text-xs font-medium leading-snug sm:text-base ${
-                        isSelected ? "text-[#111715]" : "text-[#F4F6F5]"
+                  {/* Stacked Translucent Card Deck Peeking Behind Bottom HD Poster */}
+                  <div className="mt-2 px-3 sm:px-3.5">
+                    <div
+                      aria-hidden="true"
+                      className={`mx-auto h-2.5 w-[82%] rounded-t-xl ${
+                        isEmeraldAccent ? "bg-white/15" : "bg-white/[0.08]"
                       }`}
-                    >
-                      {project.title}
-                    </h4>
-                    <p
-                      className={`mt-1.5 hidden line-clamp-2 text-xs leading-relaxed sm:block ${
-                        isSelected ? "text-[#4A5852]" : "text-[#9BA8A2]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className={`mx-auto h-2.5 w-[91%] rounded-t-xl ${
+                        isEmeraldAccent ? "bg-white/25" : "bg-white/[0.13]"
                       }`}
-                    >
-                      {project.summary}
-                    </p>
+                    />
+                    <div className="relative aspect-video w-full overflow-hidden rounded-t-[16px] border border-b-0 border-white/15 bg-[#050C09] shadow-[0_-8px_24px_rgba(0,0,0,0.35)]">
+                      <Image
+                        src={posterSrc}
+                        alt={`${displayName} website and system preview`}
+                        width={1920}
+                        height={1080}
+                        sizes="(min-width: 1024px) 30vw, (min-width: 768px) 46vw, 100vw"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      />
+                    </div>
                   </div>
-                </button>
+                </Link>
               );
             })}
           </div>
