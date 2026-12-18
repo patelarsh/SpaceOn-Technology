@@ -6,19 +6,30 @@ const DATA_DIR = path.join(process.cwd(), "data");
 const INQUIRIES_FILE = path.join(DATA_DIR, "inquiries.json");
 export const UPLOADS_DIR = path.join(DATA_DIR, "uploads");
 
-async function ensureDirs() {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  await fs.mkdir(UPLOADS_DIR, { recursive: true });
+async function ensureDirs(): Promise<boolean> {
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    await fs.mkdir(UPLOADS_DIR, { recursive: true });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export async function readInquiries(): Promise<InquiryRecord[]> {
-  await ensureDirs();
+  const canWrite = await ensureDirs();
   try {
     const raw = await fs.readFile(INQUIRIES_FILE, "utf-8");
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? (parsed as InquiryRecord[]) : [];
   } catch {
-    await fs.writeFile(INQUIRIES_FILE, "[]", "utf-8");
+    if (canWrite) {
+      try {
+        await fs.writeFile(INQUIRIES_FILE, "[]", "utf-8");
+      } catch {
+        // Ignore read-only filesystem fallback when reading empty inquiries.
+      }
+    }
     return [];
   }
 }

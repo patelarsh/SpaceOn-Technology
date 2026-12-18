@@ -5,7 +5,7 @@ export const INITIAL_CMS_DATA: CMSDatabase = {
     companyName: "SpaceOn Technology",
     location: "Ahmedabad, India",
     officeAddress: "[OFFICE ADDRESS PLACEHOLDER, Ahmedabad, Gujarat, India]",
-    email: "hello@spaceontechnology.com",
+    email: "hello@spaceon.in",
     phone: "[PHONE NUMBER PLACEHOLDER]",
     heroEyebrow: "AI-First Software Development Company",
     heroHeadline: "Engineering Intelligence. Building the Future.",
@@ -13,7 +13,7 @@ export const INITIAL_CMS_DATA: CMSDatabase = {
       "We turn complex business goals into dependable software systems, production AI applications, and clear digital products engineered for scale.",
     seoTitleSuffix: "SpaceOn Technology | AI & Software Engineering",
     seoDefaultDescription:
-      "SpaceOn Technology (ISO 9001:2015 Certified) builds custom AI agents, LLM workflows, web platforms, mobile applications, and cloud architectures for startups and enterprises from Ahmedabad, India.",
+      "SpaceOn Technology builds custom AI agents, LLM workflows, web platforms, mobile applications, and cloud architectures for startups and enterprises from Ahmedabad, India.",
     socialLinks: {
       linkedin: "https://www.linkedin.com",
       github: "https://github.com",

@@ -6,12 +6,17 @@ import type { CMSDatabase } from "./types";
 const DATA_DIR = path.join(process.cwd(), "data");
 const CMS_FILE = path.join(DATA_DIR, "cms.json");
 
-async function ensureDataDir() {
-  await fs.mkdir(DATA_DIR, { recursive: true });
+async function ensureDataDir(): Promise<boolean> {
+  try {
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export async function readCMSData(): Promise<CMSDatabase> {
-  await ensureDataDir();
+  const canWrite = await ensureDataDir();
   try {
     const raw = await fs.readFile(CMS_FILE, "utf-8");
     const parsed = JSON.parse(raw) as Partial<CMSDatabase>;
@@ -33,7 +38,13 @@ export async function readCMSData(): Promise<CMSDatabase> {
       },
     };
   } catch {
-    await fs.writeFile(CMS_FILE, JSON.stringify(INITIAL_CMS_DATA, null, 2), "utf-8");
+    if (canWrite) {
+      try {
+        await fs.writeFile(CMS_FILE, JSON.stringify(INITIAL_CMS_DATA, null, 2), "utf-8");
+      } catch {
+        // Read-only serverless filesystems cannot seed data/cms.json at runtime; fall back in memory.
+      }
+    }
     return INITIAL_CMS_DATA;
   }
 }
