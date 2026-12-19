@@ -15,14 +15,17 @@ import {
   Compass,
   Briefcase,
   Layers,
+  ExternalLink,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BrandLogo } from "./BrandLogo";
 import { ServiceIcon } from "./EnterpriseIcons";
+import { MAIN_SITE_ORIGIN } from "@/lib/verifyHost";
 import type { ServiceItem } from "@/lib/types";
 
 interface NavbarProps {
   services: ServiceItem[];
+  isVerifySubdomain?: boolean;
 }
 
 const MOBILE_NAV_LINKS = [
@@ -38,7 +41,7 @@ const MOBILE_NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ];
 
-export function Navbar({ services }: NavbarProps) {
+export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
@@ -126,12 +129,49 @@ export function Navbar({ services }: NavbarProps) {
     "text-[#C5D0CB] hover:bg-white/[0.05] hover:text-[#F4F6F5]";
   const navLabelClass = "text-sm font-medium leading-none tracking-normal text-inherit";
 
+  if (isVerifySubdomain) {
+    return (
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+          scrolled
+            ? "border-b border-[#1F2E27] bg-[#050C09]/98 backdrop-blur-md"
+            : "border-b border-transparent bg-gradient-to-b from-[#050C09]/85 to-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <a
+            href={`${MAIN_SITE_ORIGIN}/`}
+            aria-label="SpaceOn Technology Home"
+            className="shrink-0 rounded-md py-1 focus-visible:outline-2"
+          >
+            <BrandLogo priority />
+          </a>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#1F2E27] bg-[#0B1410] px-3 py-1.5 text-xs font-medium text-[#10E8A3]">
+              <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span>Credential Verification Portal</span>
+            </span>
+
+            <a
+              href={`${MAIN_SITE_ORIGIN}/`}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#10E8A3] px-4 py-2 text-[13px] font-semibold text-[#050C09] shadow-[0_0_20px_rgba(16,232,163,0.18)] transition-all hover:bg-[#34F5B6] hover:shadow-[0_0_24px_rgba(16,232,163,0.3)] active:bg-[#0DD193]"
+            >
+              <span>SpaceOn Home</span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled
-          ? "border-b border-[#1F2E27] bg-[#050C09]/92 backdrop-blur-md"
-          : "border-b border-transparent bg-gradient-to-b from-[#050C09]/80 to-transparent"
+          ? "border-b border-[#1F2E27] bg-[#050C09]/98 backdrop-blur-md"
+          : "border-b border-transparent bg-gradient-to-b from-[#050C09]/85 to-transparent"
       }`}
     >
       <div

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { readCMSData } from "@/lib/cms";
+import { isVerifyHost } from "@/lib/verifyHost";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
@@ -29,6 +31,9 @@ const monoFont = Geist_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const cms = await readCMSData();
+  const hdrs = await headers();
+  const host = hdrs.get("x-forwarded-host") || hdrs.get("host");
+  const onVerifySubdomain = isVerifyHost(host);
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://spaceontechnology.com";
   return {
     metadataBase: new URL(baseUrl),
@@ -58,6 +63,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const cms = await readCMSData();
+  const hdrs = await headers();
+  const host = hdrs.get("x-forwarded-host") || hdrs.get("host");
+  const onVerifySubdomain = isVerifyHost(host);
 
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -83,7 +91,7 @@ export default async function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <Navbar services={cms.services} />
+        <Navbar services={cms.services} isVerifySubdomain={onVerifySubdomain} />
         <main id="main-content" className="flex-1">
           {children}
         </main>
@@ -91,6 +99,7 @@ export default async function RootLayout({
           settings={cms.settings}
           services={cms.services}
           industries={cms.industries}
+          isVerifySubdomain={onVerifySubdomain}
         />
         <script
           type="application/ld+json"

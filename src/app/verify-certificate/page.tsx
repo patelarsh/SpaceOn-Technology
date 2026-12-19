@@ -1,8 +1,10 @@
 import React from "react";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { PageHeader } from "@/components/PageHeader";
 import { CertificateVerificationClient } from "@/components/CertificateVerificationClient";
 import { findCertificateByNumber } from "@/lib/certificates";
+import { isVerifyHost, mainSiteHref } from "@/lib/verifyHost";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +20,9 @@ export default async function VerifyCertificatePage({
   searchParams: Promise<{ cert?: string }>;
 }) {
   const { cert } = await searchParams;
+  const hdrs = await headers();
+  const host = hdrs.get("x-forwarded-host") || hdrs.get("host");
+  const onVerifySubdomain = isVerifyHost(host);
   const queryCode = cert?.trim().toUpperCase() ?? "";
   const initialCertificate = queryCode ? await findCertificateByNumber(queryCode) : null;
 
@@ -28,7 +33,7 @@ export default async function VerifyCertificatePage({
         title="Certificate Validation"
         description="Authenticate official internship, engineering training, and program certificates issued by SpaceOn Technology."
         breadcrumbs={[
-          { label: "Home", href: "/" },
+          { label: "Home", href: mainSiteHref("/", onVerifySubdomain) },
           { label: "Verify Certificate" },
         ]}
       />

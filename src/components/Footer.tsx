@@ -2,17 +2,62 @@ import React from "react";
 import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
 import { getStudioContactInfo } from "@/lib/contact-utils";
+import { MAIN_SITE_ORIGIN } from "@/lib/verifyHost";
 import type { SiteSettings, ServiceItem, IndustryItem } from "@/lib/types";
 
 interface FooterProps {
   settings: SiteSettings;
   services: ServiceItem[];
   industries: IndustryItem[];
+  isVerifySubdomain?: boolean;
 }
 
-export function Footer({ settings, services, industries }: FooterProps) {
+export function Footer({
+  settings,
+  services,
+  industries,
+  isVerifySubdomain = false,
+}: FooterProps) {
   const year = new Date().getFullYear();
   const contact = getStudioContactInfo(settings);
+
+  if (isVerifySubdomain) {
+    return (
+      <footer className="border-t border-[#1F2E27] bg-[#050C09] py-10 text-[#F4F6F5]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div>
+            <a href={`${MAIN_SITE_ORIGIN}/`} aria-label="SpaceOn Technology Home" className="inline-block">
+              <BrandLogo className="h-10" />
+            </a>
+            <p className="mt-2 text-xs text-[#9BA8A2]">
+              &copy; {year} {settings.companyName}. Official Credential Verification Portal.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-6 text-xs text-[#9BA8A2]">
+            <a
+              href={`${MAIN_SITE_ORIGIN}/`}
+              className="inline-flex min-h-[44px] items-center font-medium text-[#10E8A3] transition-colors hover:text-[#34F5B6]"
+            >
+              SpaceOn Home
+            </a>
+            <a
+              href={`${MAIN_SITE_ORIGIN}/privacy-policy`}
+              className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F4F6F5]"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href={`${MAIN_SITE_ORIGIN}/terms-and-conditions`}
+              className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F4F6F5]"
+            >
+              Terms and Conditions
+            </a>
+          </div>
+        </div>
+      </footer>
+    );
+  }
 
   return (
     <footer className="border-t border-[#1F2E27] bg-[#050C09] pt-14 pb-8 text-[#F4F6F5] sm:pt-16">
