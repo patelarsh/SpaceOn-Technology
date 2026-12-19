@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import {
   AlertCircle,
+  Award,
   Briefcase,
   CheckCircle2,
   FileText,
@@ -21,15 +22,18 @@ import {
 } from "lucide-react";
 import type {
   ArticleItem,
+  CertificateRecord,
   CMSDatabase,
   InquiryRecord,
   JobOpening,
   ProjectItem,
   TestimonialItem,
 } from "@/lib/types";
+import { AdminCertificatesTab } from "@/components/AdminCertificatesTab";
 
 type TabId =
   | "inquiries"
+  | "certificates"
   | "services"
   | "projects"
   | "articles"
@@ -46,6 +50,7 @@ interface NavItem {
 
 const ADMIN_NAV: NavItem[] = [
   { id: "inquiries", label: "Inquiries", group: "Operations", icon: Inbox },
+  { id: "certificates", label: "Certificates", group: "Operations", icon: Award },
   { id: "jobs", label: "Careers", group: "Operations", icon: Briefcase },
   { id: "services", label: "Services", group: "Content", icon: Layers },
   { id: "projects", label: "Case Studies", group: "Content", icon: FolderKanban },
@@ -70,6 +75,7 @@ export function AdminDashboardClient({
 
   const [cms, setCms] = useState<CMSDatabase | null>(null);
   const [inquiries, setInquiries] = useState<InquiryRecord[]>([]);
+  const [certificates, setCertificates] = useState<CertificateRecord[]>([]);
   const [loadingData, setLoadingData] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [saveState, setSaveState] = useState<"idle" | "saving" | "saved" | "error">("idle");
@@ -96,19 +102,21 @@ export function AdminDashboardClient({
   const [newJobSummary, setNewJobSummary] = useState("");
 
   const fetchWorkspaceData = useCallback(async () => {
-    const [cmsRes, inqRes] = await Promise.all([
+    const [cmsRes, inqRes, certRes] = await Promise.all([
       fetch("/api/cms", { cache: "no-store" }),
       fetch("/api/admin/inquiries", { cache: "no-store" }),
+      fetch("/api/admin/certificates", { cache: "no-store" }),
     ]);
-    if (!cmsRes.ok || !inqRes.ok) {
-      if (inqRes.status === 401) {
+    if (!cmsRes.ok || !inqRes.ok || !certRes.ok) {
+      if (inqRes.status === 401 || certRes.status === 401) {
         return { unauthorized: true as const };
       }
       throw new Error("Failed to load workspace data.");
     }
     const cmsJson = (await cmsRes.json()) as CMSDatabase;
     const inqJson = (await inqRes.json()) as { inquiries: InquiryRecord[] };
-    return { unauthorized: false as const, cmsJson, inqJson };
+    const certJson = (await certRes.json()) as { certificates: CertificateRecord[] };
+    return { unauthorized: false as const, cmsJson, inqJson, certJson };
   }, []);
 
   const loadAll = useCallback(async () => {
@@ -122,6 +130,7 @@ export function AdminDashboardClient({
       }
       setCms(result.cmsJson);
       setInquiries(result.inqJson.inquiries);
+      setCertificates(result.certJson.certificates);
     } catch {
       setLoadError("Could not load CMS or inquiry records. Retry below.");
     } finally {
@@ -141,6 +150,7 @@ export function AdminDashboardClient({
         }
         setCms(result.cmsJson);
         setInquiries(result.inqJson.inquiries);
+        setCertificates(result.certJson.certificates);
         setLoadError("");
       })
       .catch(() => {
@@ -193,6 +203,7 @@ export function AdminDashboardClient({
     setAuthenticated(false);
     setCms(null);
     setInquiries([]);
+    setCertificates([]);
   };
 
   const persistCMS = async (updated: CMSDatabase, successMsg = "Changes saved to ./data/cms.json") => {
@@ -556,6 +567,18 @@ export function AdminDashboardClient({
                     </div>
                   )}
                 </div>
+              )}
+
+              {/* TAB: CERTIFICATES */}
+              {activeTab === "certificates" && (
+                <AdminCertificatesTab
+                  certificates={certificates}
+                  onCertificatesChange={setCertificates}
+                  onNotify={(state, message) => {
+                    setSaveState(state);
+                    setSaveMessage(message);
+                  }}
+                />
               )}
 
               {/* TAB 2: SERVICES */}

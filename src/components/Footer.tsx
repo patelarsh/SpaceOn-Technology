@@ -132,6 +132,14 @@ export function Footer({ settings, services, industries }: FooterProps) {
                 </li>
                 <li>
                   <Link
+                    href="/verify-certificate"
+                    className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] transition-colors hover:text-[#10E8A3]"
+                  >
+                    Verify Certificate
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/careers"
                     className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] transition-colors hover:text-[#F4F6F5]"
                   >

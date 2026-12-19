@@ -1,0 +1,37 @@
+[
+  {
+    "id": "cert-1797656926667",
+    "certificateNumber": "SPACEON/MARCH/26/001",
+    "programType": "Internship",
+    "recipientName": "Mr. Dantreliya Mohammadbhai Zahirabbas",
+    "role": "Full Stack Development",
+    "duration": "5 months",
+    "companyName": "SpaceOn Technology",
+    "startDate": "2025-10-06",
+    "endDate": "2026-03-06",
+    "issueDate": "2026-03-06",
+    "department": "Software & AI Engineering",
+    "mentorName": "SpaceOn Engineering Lead",
+    "status": "active",
+    "isSample": false,
+    "createdAt": "2026-12-19T05:08:46.667Z"
+  },
+  {
+    "id": "cert-demo-01",
+    "certificateNumber": "SOT-DEMO-2026-01",
+    "programType": "Internship",
+    "recipientName": "Sample Credential Holder",
+    "role": "Full-Stack & AI Engineering Intern",
+    "duration": "6 Months (Jan 2026 - Jun 2026)",
+    "companyName": "SpaceOn Technology",
+    "startDate": "2026-01-05",
+    "endDate": "2026-06-30",
+    "issueDate": "2026-07-02",
+    "department": "Platform & Applied AI Engineering",
+    "mentorName": "SpaceOn Engineering Lead",
+    "remarks": "Reference test record demonstrating SpaceOn Technology certificate lookup, verification details, and QR code link validation.",
+    "status": "active",
+    "isSample": true,
+    "createdAt": "2026-07-02T09:00:00.000Z"
+  }
+]

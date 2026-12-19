@@ -10,6 +10,7 @@ import {
   Mail,
   BookOpen,
   ShieldCheck,
+  Award,
   Cpu,
   Compass,
   Briefcase,
@@ -32,6 +33,7 @@ const MOBILE_NAV_LINKS = [
   { label: "Our Work", href: "/work" },
   { label: "About Us", href: "/about" },
   { label: "Insights", href: "/insights" },
+  { label: "Verify Certificate", href: "/verify-certificate" },
   { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
@@ -215,6 +217,7 @@ export function Navbar({ services }: NavbarProps) {
                 companyOpen ||
                 pathname === "/about" ||
                 pathname.startsWith("/insights") ||
+                pathname === "/verify-certificate" ||
                 pathname === "/careers" ||
                 pathname === "/contact"
                   ? navTabActive
@@ -256,6 +259,12 @@ export function Navbar({ services }: NavbarProps) {
                         note: "Technical articles",
                         href: "/insights",
                         Icon: BookOpen,
+                      },
+                      {
+                        label: "Verify Certificate",
+                        note: "Validate issued credentials",
+                        href: "/verify-certificate",
+                        Icon: Award,
                       },
                       {
                         label: "Careers",

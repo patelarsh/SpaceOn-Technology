@@ -5,6 +5,22 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [
+            {
+              type: "host",
+              value: "verifycertificate\\.spaceon\\.in(?::\\d+)?",
+            },
+          ],
+          destination: "/verify-certificate",
+        },
+      ],
+    };
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -176,3 +176,22 @@ export interface InquiryRecord {
   status: "new" | "reviewing" | "scheduled" | "archived";
   createdAt: string;
 }
+
+export interface CertificateRecord {
+  id: string;
+  certificateNumber: string;
+  programType: string;
+  recipientName: string;
+  role: string;
+  duration: string;
+  companyName: string;
+  startDate?: string;
+  endDate?: string;
+  issueDate: string;
+  department?: string;
+  mentorName?: string;
+  remarks?: string;
+  status: "active" | "revoked";
+  isSample?: boolean;
+  createdAt: string;
+}
