@@ -13,10 +13,16 @@ import {
   X,
 } from "lucide-react";
 import type { CertificateRecord } from "@/lib/types";
-import { isVerifyHost } from "@/lib/verifyHost";
 import { CertificateQrCode, buildVerifyPath } from "@/components/CertificateQrCode";
 
-const isVerifyHostname = () => isVerifyHost(window.location.hostname);
+const VERIFY_HOSTS = new Set([
+  "verify-certificate.spaceon.in",
+  "verifycertificate.spaceon.in",
+]);
+
+function isVerifyHostname(): boolean {
+  return VERIFY_HOSTS.has(window.location.hostname);
+}
 
 const MONTHS = [
   "Jan",
@@ -149,17 +155,17 @@ export function CertificateVerificationClient({
   return (
     <section className="border-b border-[#D3DDD8] bg-[#F4F6F5] py-10 text-[#111715] sm:py-14 lg:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Lookup Bar: Spacious when idle, compact bar when credential is already open */}
+        {/* Lookup Bar: Spacious guidance when idle, sleek single-row bar once a certificate is shown */}
         <div
-          className={`rounded-2xl border border-[#D3DDD8] bg-white shadow-[0_1px_2px_rgba(17,23,21,0.04)] print:hidden ${
+          className={`rounded-2xl bg-white shadow-[0_1px_2px_rgba(17,23,21,0.04)] print:hidden ${
             certificate ? "p-4 sm:p-5" : "p-6 sm:p-8"
           }`}
         >
           {!certificate && (
             <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-xl">
-                <p className="text-xs font-semibold text-[#046A49]">Official Registry Lookup</p>
-                <h2 className="mt-1 font-display text-2xl font-medium tracking-[-0.02em] text-[#111715]">
+                <p className="text-xs font-medium text-[#046A49]">Credential Registry</p>
+                <h2 className="mt-1 font-display text-2xl font-medium tracking-[-0.024em] text-[#111715]">
                   Enter Certificate Number
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#4A5852]">
@@ -171,7 +177,7 @@ export function CertificateVerificationClient({
               <button
                 type="button"
                 onClick={handleTrySample}
-                className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-lg border border-[#D3DDD8] bg-[#EDF2EF] px-3.5 py-2 text-xs font-semibold text-[#046A49] transition-colors hover:border-[#046A49] hover:bg-[#E2EBE6] lg:self-end"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-2 self-start rounded-lg border border-[#D3DDD8] bg-[#F4F6F5] px-3.5 py-2 text-xs font-medium text-[#046A49] transition-colors hover:border-[#046A49] hover:bg-[#EDF2EF] lg:self-end"
               >
                 <FileBadge2 className="h-4 w-4 shrink-0 text-[#046A49]" aria-hidden="true" />
                 <span className="text-[#046A49]">Try Sample ID: SOT-DEMO-2026-01</span>
@@ -211,7 +217,7 @@ export function CertificateVerificationClient({
                   placeholder="Enter certificate number (e.g. SOT-INT-2026-001)"
                   autoComplete="off"
                   spellCheck={false}
-                  className="min-h-[46px] w-full rounded-xl border border-[#D3DDD8] bg-[#F4F6F5] pr-11 pl-10 font-mono text-sm uppercase text-[#111715] placeholder:font-sans placeholder:normal-case placeholder:text-[#4A5852]/75 focus:border-[#046A49] focus:bg-white"
+                  className="min-h-[46px] w-full rounded-xl border border-[#D3DDD8] bg-[#F4F6F5] pr-11 pl-10 font-sans text-sm font-medium tracking-[0.02em] uppercase text-[#111715] placeholder:font-normal placeholder:tracking-normal placeholder:normal-case placeholder:text-[#4A5852]/75 focus:border-[#046A49] focus:bg-white"
                 />
                 {inputCode && (
                   <button
@@ -267,14 +273,14 @@ export function CertificateVerificationClient({
         {loading && (
           <div
             role="status"
-            className="mt-8 rounded-2xl border border-[#D3DDD8] bg-white p-10 text-center"
+            className="mt-8 rounded-2xl bg-white p-10 text-center shadow-[0_1px_2px_rgba(17,23,21,0.04)]"
           >
-            <p className="font-mono text-xs font-medium text-[#046A49]">
-              Checking Credential Registry...
-            </p>
+            <p className="text-xs font-medium text-[#046A49]">Checking Credential Registry...</p>
             <p className="mt-2 text-sm text-[#4A5852]">
               Validating certificate{" "}
-              <span className="font-mono font-semibold text-[#111715]">{lastQueriedCode}</span>
+              <span className="font-display font-semibold tabular-nums text-[#111715]">
+                {lastQueriedCode}
+              </span>
             </p>
           </div>
         )}
@@ -282,9 +288,11 @@ export function CertificateVerificationClient({
         {/* Idle / First-Run Empty State */}
         {!loading && !hasSearched && !certificate && (
           <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-            <div className="rounded-2xl border border-[#D3DDD8] bg-white p-6">
-              <p className="font-mono text-xs font-semibold tabular-nums text-[#046A49]">01</p>
-              <h3 className="mt-2 font-display text-lg font-medium text-[#111715]">
+            <div className="rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(17,23,21,0.04)]">
+              <span className="font-display text-sm font-semibold tabular-nums text-[#046A49]">
+                01
+              </span>
+              <h3 className="mt-2 font-display text-lg font-medium tracking-[-0.02em] text-[#111715]">
                 Instant ID Verification
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#4A5852]">
@@ -293,9 +301,11 @@ export function CertificateVerificationClient({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#D3DDD8] bg-white p-6">
-              <p className="font-mono text-xs font-semibold tabular-nums text-[#046A49]">02</p>
-              <h3 className="mt-2 font-display text-lg font-medium text-[#111715]">
+            <div className="rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(17,23,21,0.04)]">
+              <span className="font-display text-sm font-semibold tabular-nums text-[#046A49]">
+                02
+              </span>
+              <h3 className="mt-2 font-display text-lg font-medium tracking-[-0.02em] text-[#111715]">
                 Direct QR Deep Links
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#4A5852]">
@@ -304,9 +314,11 @@ export function CertificateVerificationClient({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#D3DDD8] bg-white p-6">
-              <p className="font-mono text-xs font-semibold tabular-nums text-[#046A49]">03</p>
-              <h3 className="mt-2 font-display text-lg font-medium text-[#111715]">
+            <div className="rounded-2xl bg-white p-6 shadow-[0_1px_2px_rgba(17,23,21,0.04)]">
+              <span className="font-display text-sm font-semibold tabular-nums text-[#046A49]">
+                03
+              </span>
+              <h3 className="mt-2 font-display text-lg font-medium tracking-[-0.02em] text-[#111715]">
                 Confirm Role &amp; Duration
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[#4A5852]">
@@ -317,167 +329,156 @@ export function CertificateVerificationClient({
           </div>
         )}
 
-        {/* Verified Credential Dossier */}
+        {/* Verified Credential Dossier: Equal-height aligned monograph sheet + dark proof rail */}
         {!loading && certificate && (
-          <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
-            {/* Primary Credential Details Sheet */}
-            <div className="overflow-hidden rounded-2xl border border-[#D3DDD8] bg-white shadow-[0_2px_6px_rgba(17,23,21,0.04)] lg:col-span-8">
-              {/* Top Verification Banner */}
-              <div
-                className={`flex flex-wrap items-center justify-between gap-4 border-b px-6 py-4 sm:px-8 ${
-                  isRevoked
-                    ? "border-red-200 bg-red-50 text-red-950"
-                    : "border-[#1F2E27] bg-[#050C09] text-[#F4F6F5]"
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  {isRevoked ? (
-                    <AlertTriangle className="h-5 w-5 shrink-0 text-red-700" aria-hidden="true" />
-                  ) : (
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#10E8A3]" aria-hidden="true" />
-                  )}
-                  <div>
-                    <p
-                      className={`text-xs font-semibold ${
-                        isRevoked ? "text-red-800" : "text-[#10E8A3]"
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch lg:gap-8">
+            {/* Primary Credential Details Sheet (Clean White Editorial Monograph matching /about & /work) */}
+            <div className="flex flex-col justify-between overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(17,23,21,0.04)] lg:col-span-8">
+              <div>
+                {/* Calm Status & Certificate ID Header Bar */}
+                <div
+                  className={`flex flex-wrap items-center justify-between gap-4 border-b px-6 py-4 sm:px-8 ${
+                    isRevoked
+                      ? "border-red-200 bg-red-50 text-red-950"
+                      : "border-[#E6ECE9] bg-[#F4F6F5]/65 text-[#111715]"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    {isRevoked ? (
+                      <AlertTriangle
+                        className="h-4.5 w-4.5 shrink-0 text-red-700"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <CheckCircle2
+                        className="h-4.5 w-4.5 shrink-0 text-[#046A49]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span
+                      className={`text-sm font-medium ${
+                        isRevoked ? "text-red-900" : "text-[#111715]"
                       }`}
                     >
                       {isRevoked
                         ? "Credential Status: Revoked"
                         : certificate.isSample
-                          ? "Sample Reference Record (Demo)"
-                          : "Verified Authentic Credential"}
-                    </p>
-                    <p
-                      className={`mt-0.5 text-xs ${
-                        isRevoked ? "text-red-900" : "text-[#C5D0CB]"
-                      }`}
-                    >
-                      Issued by {certificate.companyName}
-                    </p>
+                          ? "Sample Demonstration Record"
+                          : "Verified Credential"}
+                    </span>
                   </div>
-                </div>
 
-                <span
-                  className={`rounded-lg border px-3 py-1.5 font-mono text-xs font-semibold ${
-                    isRevoked
-                      ? "border-red-300 bg-white text-red-900"
-                      : "border-[#2B4036] bg-[#0B1410] text-[#F4F6F5]"
-                  }`}
-                >
-                  {certificate.certificateNumber}
-                </span>
-              </div>
-
-              {/* Recipient Hero */}
-              <div className="border-b border-[#E6ECE9] px-6 py-6 sm:px-8">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs font-semibold text-[#046A49]">
-                    {certificate.programType} Credential
-                  </p>
                   <span
-                    className={`rounded-md px-2.5 py-1 text-xs font-semibold ${
+                    className={`rounded-lg border px-3 py-1 font-display text-xs font-semibold tabular-nums tracking-[0.02em] ${
                       isRevoked
-                        ? "bg-red-100 text-red-900"
-                        : "bg-[#EDF2EF] text-[#046A49]"
+                        ? "border-red-300 bg-white text-red-900"
+                        : "border-[#D3DDD8] bg-white text-[#111715]"
                     }`}
                   >
-                    {isRevoked
-                      ? "Revoked"
-                      : certificate.isSample
-                        ? "Sample Demo"
-                        : "Active Record"}
+                    {certificate.certificateNumber}
                   </span>
                 </div>
 
-                <h3 className="mt-2 font-display text-[clamp(1.5rem,2.7vw,2.05rem)] font-medium leading-[1.15] tracking-[-0.025em] text-[#111715]">
-                  {certificate.recipientName}
-                </h3>
-                <p className="mt-1.5 text-base font-medium text-[#35423D]">{certificate.role}</p>
-
-                {certificate.isSample && (
-                  <p className="mt-3.5 rounded-lg bg-[#EDF2EF] px-3.5 py-2.5 text-xs leading-relaxed text-[#283530]">
-                    Reference demonstration record (<code className="font-mono">SOT-DEMO-2026-01</code>) for testing verification lookup. Live candidate credentials added in the CMS Console show full verified status.
+                {/* Recipient Hero */}
+                <div className="border-b border-[#E6ECE9] px-6 py-6 sm:px-8 sm:py-7">
+                  <p className="text-xs font-medium text-[#046A49]">
+                    {certificate.programType} &middot; {certificate.companyName}
                   </p>
-                )}
-              </div>
+                  <h3 className="mt-2 font-display text-[clamp(1.55rem,2.8vw,2.15rem)] font-medium leading-[1.14] tracking-[-0.026em] text-[#111715]">
+                    {certificate.recipientName}
+                  </h3>
+                  <p className="mt-2 text-base font-medium text-[#4A5852]">{certificate.role}</p>
 
-              {/* Clean Typographic Specification Grid (No Decorative Library Icons) */}
-              <dl className="grid grid-cols-1 sm:grid-cols-2">
-                <div className="border-b border-[#E6ECE9] px-6 py-4 sm:border-r sm:px-8">
-                  <dt className="text-xs font-medium text-[#4A5852]">Program Type</dt>
-                  <dd className="mt-1 font-display text-base font-medium text-[#111715]">
-                    {certificate.programType}
-                  </dd>
+                  {certificate.isSample && (
+                    <p className="mt-4 rounded-xl bg-[#EDF2EF] px-4 py-3 text-xs leading-relaxed text-[#283530]">
+                      Reference test record (<span className="font-semibold">SOT-DEMO-2026-01</span>) for verifying lookup behavior. Official credentials added in the CMS Console show verified live status.
+                    </p>
+                  )}
                 </div>
 
-                <div className="border-b border-[#E6ECE9] px-6 py-4 sm:px-8">
-                  <dt className="text-xs font-medium text-[#4A5852]">Issuing Organization</dt>
-                  <dd className="mt-1 font-display text-base font-medium text-[#111715]">
-                    {certificate.companyName}
-                  </dd>
-                </div>
-
-                <div className="border-b border-[#E6ECE9] px-6 py-4 sm:border-r sm:px-8">
-                  <dt className="text-xs font-medium text-[#4A5852]">Duration</dt>
-                  <dd className="mt-1 font-display text-base font-medium text-[#111715]">
-                    {certificate.duration}
-                  </dd>
-                </div>
-
-                <div className="border-b border-[#E6ECE9] px-6 py-4 sm:px-8">
-                  <dt className="text-xs font-medium text-[#4A5852]">Issue Date</dt>
-                  <dd className="mt-1 font-mono text-sm font-medium tabular-nums text-[#111715]">
-                    {formatCredentialDate(certificate.issueDate)}
-                  </dd>
-                </div>
-
-                {(certificate.startDate || certificate.endDate || certificate.department) && (
-                  <>
-                    <div className="border-b border-[#E6ECE9] px-6 py-4 sm:border-r sm:px-8">
-                      <dt className="text-xs font-medium text-[#4A5852]">Engagement Period</dt>
-                      <dd className="mt-1 font-mono text-sm font-medium tabular-nums text-[#111715]">
-                        {certificate.startDate ? formatCredentialDate(certificate.startDate) : "N/A"}{" "}
-                        &ndash;{" "}
-                        {certificate.endDate ? formatCredentialDate(certificate.endDate) : "Present"}
-                      </dd>
-                    </div>
-
-                    <div className="border-b border-[#E6ECE9] px-6 py-4 sm:px-8">
-                      <dt className="text-xs font-medium text-[#4A5852]">Division / Department</dt>
-                      <dd className="mt-1 text-sm font-medium text-[#111715]">
-                        {certificate.department || "Software & AI Engineering"}
-                      </dd>
-                    </div>
-                  </>
-                )}
-
-                {certificate.mentorName && (
-                  <div className="px-6 py-4 sm:col-span-2 sm:px-8">
-                    <dt className="text-xs font-medium text-[#4A5852]">
-                      Authorized Signatory / Lead Mentor
-                    </dt>
-                    <dd className="mt-1 text-sm font-medium text-[#111715]">
-                      {certificate.mentorName}
+                {/* Clean Editorial Specification Grid (100% Geist / Inter matching SpaceOn brand) */}
+                <dl className="grid grid-cols-1 sm:grid-cols-2">
+                  <div className="border-b border-[#E6ECE9] px-6 py-4.5 sm:border-r sm:px-8">
+                    <dt className="text-xs font-medium text-[#4A5852]">Program Type</dt>
+                    <dd className="mt-1 font-display text-base font-medium text-[#111715]">
+                      {certificate.programType}
                     </dd>
                   </div>
-                )}
-              </dl>
 
-              {certificate.remarks && (
-                <div className="border-t border-[#E6ECE9] bg-[#EDF2EF]/60 px-6 py-5 sm:px-8">
-                  <p className="text-xs font-semibold text-[#046A49]">Program Summary &amp; Notes</p>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#283530]">
-                    {certificate.remarks}
-                  </p>
-                </div>
-              )}
+                  <div className="border-b border-[#E6ECE9] px-6 py-4.5 sm:px-8">
+                    <dt className="text-xs font-medium text-[#4A5852]">Issuing Organization</dt>
+                    <dd className="mt-1 font-display text-base font-medium text-[#111715]">
+                      {certificate.companyName}
+                    </dd>
+                  </div>
+
+                  <div className="border-b border-[#E6ECE9] px-6 py-4.5 sm:border-r sm:px-8">
+                    <dt className="text-xs font-medium text-[#4A5852]">Duration</dt>
+                    <dd className="mt-1 font-display text-base font-medium text-[#111715]">
+                      {certificate.duration}
+                    </dd>
+                  </div>
+
+                  <div className="border-b border-[#E6ECE9] px-6 py-4.5 sm:px-8">
+                    <dt className="text-xs font-medium text-[#4A5852]">Issue Date</dt>
+                    <dd className="mt-1 font-display text-base font-medium tabular-nums text-[#111715]">
+                      {formatCredentialDate(certificate.issueDate)}
+                    </dd>
+                  </div>
+
+                  {(certificate.startDate || certificate.endDate || certificate.department) && (
+                    <>
+                      <div className="border-b border-[#E6ECE9] px-6 py-4.5 sm:border-r sm:px-8">
+                        <dt className="text-xs font-medium text-[#4A5852]">Engagement Period</dt>
+                        <dd className="mt-1 font-display text-base font-medium tabular-nums text-[#111715]">
+                          {certificate.startDate
+                            ? formatCredentialDate(certificate.startDate)
+                            : "N/A"}{" "}
+                          &ndash;{" "}
+                          {certificate.endDate
+                            ? formatCredentialDate(certificate.endDate)
+                            : "Present"}
+                        </dd>
+                      </div>
+
+                      <div className="border-b border-[#E6ECE9] px-6 py-4.5 sm:px-8">
+                        <dt className="text-xs font-medium text-[#4A5852]">
+                          Division / Department
+                        </dt>
+                        <dd className="mt-1 font-display text-base font-medium text-[#111715]">
+                          {certificate.department || "Software & AI Engineering"}
+                        </dd>
+                      </div>
+                    </>
+                  )}
+
+                  {certificate.mentorName && (
+                    <div className="px-6 py-4.5 sm:col-span-2 sm:px-8">
+                      <dt className="text-xs font-medium text-[#4A5852]">
+                        Authorized Signatory / Lead Mentor
+                      </dt>
+                      <dd className="mt-1 font-display text-base font-medium text-[#111715]">
+                        {certificate.mentorName}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+
+                {certificate.remarks && (
+                  <div className="border-t border-[#E6ECE9] bg-[#F4F6F5]/60 px-6 py-4 sm:px-8">
+                    <p className="text-xs font-medium text-[#046A49]">Program Summary</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#35423D]">
+                      {certificate.remarks}
+                    </p>
+                  </div>
+                )}
+              </div>
 
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E6ECE9] px-6 py-4 sm:px-8 print:hidden">
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D3DDD8] bg-[#F4F6F5] px-4 py-2 text-xs font-semibold text-[#111715] transition-colors hover:border-[#046A49] hover:text-[#046A49]"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#D3DDD8] bg-[#F4F6F5] px-4 py-2 text-xs font-medium text-[#111715] transition-colors hover:border-[#046A49] hover:text-[#046A49]"
                 >
                   <Printer className="h-4 w-4 text-[#111715]" aria-hidden="true" />
                   <span className="text-[#111715]">Print Verification Record</span>
@@ -485,39 +486,43 @@ export function CertificateVerificationClient({
 
                 <Link
                   href="/contact"
-                  className="inline-flex min-h-[44px] items-center text-xs font-semibold text-[#046A49] underline decoration-[#D3DDD8] underline-offset-4 transition-colors hover:decoration-[#046A49]"
+                  className="inline-flex min-h-[44px] items-center text-xs font-medium text-[#046A49] underline decoration-[#D3DDD8] underline-offset-4 transition-colors hover:decoration-[#046A49]"
                 >
-                  Registrar confirmation? Contact SpaceOn
+                  Registrar inquiry? Contact SpaceOn
                 </Link>
               </div>
             </div>
 
-            {/* Right Rail: Live QR Code & Registry Proof */}
-            <aside className="rounded-2xl border border-[#1F2E27] bg-[#050C09] p-6 text-[#F4F6F5] lg:col-span-4 sm:p-7">
-              <p className="text-xs font-medium text-[#10E8A3]">Digital Proof &amp; QR Code</p>
-              <h3 className="mt-1.5 font-display text-lg font-medium text-[#F4F6F5]">
-                Scan or Share Verification
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#9BA8A2]">
-                Scan this QR code or copy the verification URL to validate{" "}
-                <span className="font-mono text-[#F4F6F5]">{certificate.certificateNumber}</span>{" "}
-                at any time.
-              </p>
+            {/* Right Rail: Void Obsidian Proof & QR Panel (Equal height bottom alignment) */}
+            <aside className="flex flex-col justify-between rounded-2xl border border-[#1F2E27] bg-[#050C09] p-6 text-[#F4F6F5] sm:p-7 lg:col-span-4">
+              <div>
+                <p className="text-xs font-medium text-[#10E8A3]">Verification QR</p>
+                <h3 className="mt-1.5 font-display text-lg font-medium tracking-[-0.02em] text-[#F4F6F5]">
+                  Scan or Share Credential
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#9BA8A2]">
+                  Scan this QR code or share the verification link to confirm record{" "}
+                  <span className="font-medium text-[#F4F6F5]">
+                    {certificate.certificateNumber}
+                  </span>{" "}
+                  directly.
+                </p>
 
-              <div className="mt-6">
-                <CertificateQrCode
-                  certificateNumber={certificate.certificateNumber}
-                  size={172}
-                  darkSurface={true}
-                  showActions={true}
-                />
+                <div className="mt-6">
+                  <CertificateQrCode
+                    certificateNumber={certificate.certificateNumber}
+                    size={168}
+                    darkSurface={true}
+                    showActions={true}
+                  />
+                </div>
               </div>
 
               <dl className="mt-6 space-y-2.5 border-t border-[#1F2E27] pt-5 text-xs">
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[#9BA8A2]">Credential Status</dt>
+                  <dt className="text-[#9BA8A2]">Status</dt>
                   <dd
-                    className={`font-semibold ${
+                    className={`font-medium ${
                       isRevoked ? "text-red-300" : "text-[#10E8A3]"
                     }`}
                   >
@@ -525,18 +530,18 @@ export function CertificateVerificationClient({
                       ? "Revoked"
                       : certificate.isSample
                         ? "Sample Demo Record"
-                        : "Active & Verified"}
+                        : "Active Record"}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[#9BA8A2]">Issued Date</dt>
-                  <dd className="font-mono tabular-nums text-[#F4F6F5]">
+                  <dt className="text-[#9BA8A2]">Issued</dt>
+                  <dd className="tabular-nums text-[#F4F6F5]">
                     {formatCredentialDate(certificate.issueDate)}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-[#9BA8A2]">Registry Domain</dt>
-                  <dd className="font-mono text-[#C5D0CB]">spaceon.in</dd>
+                  <dt className="text-[#9BA8A2]">Issuer</dt>
+                  <dd className="text-[#C5D0CB]">{certificate.companyName}</dd>
                 </div>
               </dl>
             </aside>

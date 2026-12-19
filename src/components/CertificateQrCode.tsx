@@ -142,7 +142,7 @@ export function CertificateQrCode({
         ) : (
           <div
             style={{ width: size, height: size }}
-            className="flex items-center justify-center bg-[#F4F6F5] font-mono text-[11px] text-[#4A5852]"
+            className="flex items-center justify-center bg-[#F4F6F5] font-sans text-xs text-[#4A5852]"
           >
             Generating QR...
           </div>
@@ -152,16 +152,16 @@ export function CertificateQrCode({
       {showActions && (
         <div className="flex w-full flex-col gap-2.5">
           <div
-            className={`rounded-lg border px-3 py-2 font-mono text-[11px] leading-snug ${
+            className={`rounded-xl border px-3.5 py-2.5 font-sans text-xs leading-snug ${
               darkSurface
-                ? "border-[#2B4036] bg-[#0B1410] text-[#C5D0CB]"
+                ? "border-[#1F2E27] bg-[#0B1410] text-[#C5D0CB]"
                 : "border-[#D3DDD8] bg-[#F4F6F5] text-[#283530]"
             }`}
             title={targetUrl}
           >
-            <span className="block text-[10px] opacity-80">{cleanOriginHost}</span>
+            <span className="block text-[11px] opacity-80">{cleanOriginHost}</span>
             <span
-              className={`block break-all font-semibold ${
+              className={`mt-0.5 block break-all font-medium tabular-nums ${
                 darkSurface ? "text-[#10E8A3]" : "text-[#046A49]"
               }`}
             >
