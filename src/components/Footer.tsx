@@ -1,8 +1,8 @@
 import React from "react";
-import Link from "next/link";
 import { BrandLogo } from "./BrandLogo";
+import DomainLink from "./DomainLink";
 import { getStudioContactInfo } from "@/lib/contact-utils";
-import { MAIN_SITE_ORIGIN } from "@/lib/verifyHost";
+import { routeHref } from "@/lib/verifyHost";
 import type { SiteSettings, ServiceItem, IndustryItem } from "@/lib/types";
 
 interface FooterProps {
@@ -20,51 +20,20 @@ export function Footer({
 }: FooterProps) {
   const year = new Date().getFullYear();
   const contact = getStudioContactInfo(settings);
-
-  if (isVerifySubdomain) {
-    return (
-      <footer className="border-t border-[#1F2E27] bg-[#050C09] py-10 text-[#F4F6F5]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <div>
-            <a href={`${MAIN_SITE_ORIGIN}/`} aria-label="SpaceOn Technology Home" className="inline-block">
-              <BrandLogo className="h-10" />
-            </a>
-            <p className="mt-2 text-xs text-[#9BA8A2]">
-              &copy; {year} {settings.companyName}. Official Credential Verification Portal.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-6 text-xs text-[#9BA8A2]">
-            <a
-              href={`${MAIN_SITE_ORIGIN}/`}
-              className="inline-flex min-h-[44px] items-center font-medium text-[#10E8A3] transition-colors hover:text-[#34F5B6]"
-            >
-              SpaceOn Home
-            </a>
-            <a
-              href={`${MAIN_SITE_ORIGIN}/privacy-policy`}
-              className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F4F6F5]"
-            >
-              Privacy Policy
-            </a>
-            <a
-              href={`${MAIN_SITE_ORIGIN}/terms-and-conditions`}
-              className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F4F6F5]"
-            >
-              Terms and Conditions
-            </a>
-          </div>
-        </div>
-      </footer>
-    );
-  }
+  const toHref = (path: string) => routeHref(path, isVerifySubdomain);
 
   return (
     <footer className="border-t border-[#1F2E27] bg-[#050C09] pt-14 pb-8 text-[#F4F6F5] sm:pt-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-[#1F2E27] pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <BrandLogo className="h-12 sm:h-14" />
+            <DomainLink
+              href={toHref("/")}
+              aria-label="SpaceOn Technology Home"
+              className="inline-block rounded-md focus-visible:outline-2"
+            >
+              <BrandLogo className="h-12 sm:h-14" />
+            </DomainLink>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#9BA8A2] sm:text-base">
               {settings.companyName} is an ISO 9001:2015 Certified AI systems and custom software
               engineering firm in <span className="text-[#F4F6F5]">{settings.location}</span>. We
@@ -100,12 +69,12 @@ export function Footer({
             <ul className="mt-3 grid grid-cols-1">
               {services.map((service) => (
                 <li key={service.id}>
-                  <Link
-                    href={`/services/${service.slug}`}
+                  <DomainLink
+                    href={toHref(`/services/${service.slug}`)}
                     className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] transition-colors hover:text-[#F4F6F5]"
                   >
                     {service.title}
-                  </Link>
+                  </DomainLink>
                 </li>
               ))}
             </ul>
@@ -117,30 +86,30 @@ export function Footer({
             </h2>
             <ul className="mt-3 grid grid-cols-2 gap-x-4 lg:grid-cols-1">
               <li>
-                <Link
-                  href="/ai-solutions"
+                <DomainLink
+                  href={toHref("/ai-solutions")}
                   className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] transition-colors hover:text-[#10E8A3]"
                 >
                   AI Solutions
-                </Link>
+                </DomainLink>
               </li>
               {industries.slice(0, 6).map((industry) => (
                 <li key={industry.id}>
-                  <Link
-                    href={`/industries/${industry.slug}`}
+                  <DomainLink
+                    href={toHref(`/industries/${industry.slug}`)}
                     className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] transition-colors hover:text-[#F4F6F5]"
                   >
                     {industry.name}
-                  </Link>
+                  </DomainLink>
                 </li>
               ))}
               <li>
-                <Link
-                  href="/industries"
+                <DomainLink
+                  href={toHref("/industries")}
                   className="inline-flex min-h-[44px] items-center text-sm font-medium text-[#F4F6F5] underline decoration-[#2B4036] underline-offset-4 transition-colors hover:text-[#10E8A3] hover:decoration-[#10E8A3]"
                 >
                   All 8 Industries
-                </Link>
+                </DomainLink>
               </li>
             </ul>
           </div>
@@ -152,52 +121,52 @@ export function Footer({
               </h2>
               <ul className="mt-3 grid grid-cols-1">
                 <li>
-                  <Link
-                    href="/about"
+                  <DomainLink
+                    href={toHref("/about")}
                     className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] transition-colors hover:text-[#F4F6F5]"
                   >
                     About Us
-                  </Link>
+                  </DomainLink>
                 </li>
                 <li>
-                  <Link
-                    href="/work"
+                  <DomainLink
+                    href={toHref("/work")}
                     className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] transition-colors hover:text-[#F4F6F5]"
                   >
                     Our Work
-                  </Link>
+                  </DomainLink>
                 </li>
                 <li>
-                  <Link
-                    href="/insights"
+                  <DomainLink
+                    href={toHref("/insights")}
                     className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] transition-colors hover:text-[#F4F6F5]"
                   >
                     Insights
-                  </Link>
+                  </DomainLink>
                 </li>
                 <li>
-                  <Link
-                    href="/verify-certificate"
+                  <DomainLink
+                    href={toHref("/verify-certificate")}
                     className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] transition-colors hover:text-[#10E8A3]"
                   >
                     Verify Certificate
-                  </Link>
+                  </DomainLink>
                 </li>
                 <li>
-                  <Link
-                    href="/careers"
+                  <DomainLink
+                    href={toHref("/careers")}
                     className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] transition-colors hover:text-[#F4F6F5]"
                   >
                     Careers
-                  </Link>
+                  </DomainLink>
                 </li>
                 <li>
-                  <Link
-                    href="/contact"
+                  <DomainLink
+                    href={toHref("/contact")}
                     className="inline-flex min-h-[44px] items-center text-sm text-[#9BA8A2] transition-colors hover:text-[#F4F6F5]"
                   >
                     Contact Us
-                  </Link>
+                  </DomainLink>
                 </li>
               </ul>
             </div>
@@ -239,24 +208,24 @@ export function Footer({
             &copy; {year} {settings.companyName}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-6">
-            <Link
-              href="/privacy-policy"
+            <DomainLink
+              href={toHref("/privacy-policy")}
               className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F4F6F5]"
             >
               Privacy Policy
-            </Link>
-            <Link
-              href="/terms-and-conditions"
+            </DomainLink>
+            <DomainLink
+              href={toHref("/terms-and-conditions")}
               className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#F4F6F5]"
             >
               Terms and Conditions
-            </Link>
-            <Link
-              href="/admin"
+            </DomainLink>
+            <DomainLink
+              href={toHref("/admin")}
               className="inline-flex min-h-[44px] items-center transition-colors hover:text-[#10E8A3]"
             >
               CMS Console
-            </Link>
+            </DomainLink>
           </div>
         </div>
 

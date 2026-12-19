@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+import DomainLink from "./DomainLink";
 
 interface BreadcrumbItem {
   label: string;
@@ -28,15 +28,9 @@ export function PageHeader({
               <React.Fragment key={crumb.label}>
                 {index > 0 && <span aria-hidden="true">/</span>}
                 {crumb.href ? (
-                  crumb.href.startsWith("http") ? (
-                    <a href={crumb.href} className="hover:text-[#F4F6F5]">
-                      {crumb.label}
-                    </a>
-                  ) : (
-                    <Link href={crumb.href} className="hover:text-[#F4F6F5]">
-                      {crumb.label}
-                    </Link>
-                  )
+                  <DomainLink href={crumb.href} className="hover:text-[#F4F6F5]">
+                    {crumb.label}
+                  </DomainLink>
                 ) : (
                   <span className="text-[#F4F6F5]">{crumb.label}</span>
                 )}

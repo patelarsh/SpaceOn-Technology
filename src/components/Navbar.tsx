@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ChevronDown,
@@ -15,12 +14,12 @@ import {
   Compass,
   Briefcase,
   Layers,
-  ExternalLink,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { BrandLogo } from "./BrandLogo";
+import DomainLink from "./DomainLink";
 import { ServiceIcon } from "./EnterpriseIcons";
-import { MAIN_SITE_ORIGIN } from "@/lib/verifyHost";
+import { routeHref } from "@/lib/verifyHost";
 import type { ServiceItem } from "@/lib/types";
 
 interface NavbarProps {
@@ -129,42 +128,13 @@ export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
     "text-[#C5D0CB] hover:bg-white/[0.05] hover:text-[#F4F6F5]";
   const navLabelClass = "text-sm font-medium leading-none tracking-normal text-inherit";
 
-  if (isVerifySubdomain) {
-    return (
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          scrolled
-            ? "border-b border-[#1F2E27] bg-[#050C09]/98 backdrop-blur-md"
-            : "border-b border-transparent bg-gradient-to-b from-[#050C09]/85 to-transparent"
-        }`}
-      >
-        <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <a
-            href={`${MAIN_SITE_ORIGIN}/`}
-            aria-label="SpaceOn Technology Home"
-            className="shrink-0 rounded-md py-1 focus-visible:outline-2"
-          >
-            <BrandLogo priority />
-          </a>
-
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[#1F2E27] bg-[#0B1410] px-3 py-1.5 text-xs font-medium text-[#10E8A3]">
-              <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>Credential Verification Portal</span>
-            </span>
-
-            <a
-              href={`${MAIN_SITE_ORIGIN}/`}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[#10E8A3] px-4 py-2 text-[13px] font-semibold text-[#050C09] shadow-[0_0_20px_rgba(16,232,163,0.18)] transition-all hover:bg-[#34F5B6] hover:shadow-[0_0_24px_rgba(16,232,163,0.3)] active:bg-[#0DD193]"
-            >
-              <span>SpaceOn Home</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </header>
-    );
-  }
+  const toHref = (path: string) => routeHref(path, isVerifySubdomain);
+  const isRouteActive = (path: string, prefix = false) => {
+    if (isVerifySubdomain) {
+      return path === "/verify-certificate";
+    }
+    return prefix ? pathname.startsWith(path) : pathname === path;
+  };
 
   return (
     <header
@@ -178,13 +148,13 @@ export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
         ref={navContainerRef}
         className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
       >
-        <Link
-          href="/"
+        <DomainLink
+          href={toHref("/")}
           aria-label="SpaceOn Technology Home"
           className="shrink-0 rounded-md py-1 focus-visible:outline-2"
         >
           <BrandLogo priority />
-        </Link>
+        </DomainLink>
 
         {/* Centered frosted 5-tab navigation bar */}
         <nav
@@ -201,7 +171,7 @@ export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
               aria-controls="services-mega-menu"
               onClick={() => toggleDropdown("services")}
               className={`${navTabBase} ${
-                servicesOpen || pathname.startsWith("/services")
+                servicesOpen || isRouteActive("/services", true)
                   ? navTabActive
                   : navTabInactive
               }`}
@@ -216,32 +186,32 @@ export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
             </button>
           </div>
 
-          <Link
-            href="/ai-solutions"
+          <DomainLink
+            href={toHref("/ai-solutions")}
             className={`${navTabBase} ${
-              pathname.startsWith("/ai-solutions") ? navTabActive : navTabInactive
+              isRouteActive("/ai-solutions", true) ? navTabActive : navTabInactive
             }`}
           >
             <span className={navLabelClass}>AI Solutions</span>
-          </Link>
+          </DomainLink>
 
-          <Link
-            href="/industries"
+          <DomainLink
+            href={toHref("/industries")}
             className={`${navTabBase} ${
-              pathname.startsWith("/industries") ? navTabActive : navTabInactive
+              isRouteActive("/industries", true) ? navTabActive : navTabInactive
             }`}
           >
             <span className={navLabelClass}>Industries</span>
-          </Link>
+          </DomainLink>
 
-          <Link
-            href="/work"
+          <DomainLink
+            href={toHref("/work")}
             className={`${navTabBase} ${
-              pathname.startsWith("/work") ? navTabActive : navTabInactive
+              isRouteActive("/work", true) ? navTabActive : navTabInactive
             }`}
           >
             <span className={navLabelClass}>Case studies</span>
-          </Link>
+          </DomainLink>
 
           <div
             className="relative"
@@ -255,6 +225,7 @@ export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
               onClick={() => toggleDropdown("company")}
               className={`${navTabBase} ${
                 companyOpen ||
+                isVerifySubdomain ||
                 pathname === "/about" ||
                 pathname.startsWith("/insights") ||
                 pathname === "/verify-certificate" ||
@@ -319,12 +290,11 @@ export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
                         Icon: Mail,
                       },
                     ].map(({ label, note, href, Icon }) => {
-                      const isItemActive =
-                        pathname === href || (href === "/insights" && pathname.startsWith("/insights"));
+                      const isItemActive = isRouteActive(href, href === "/insights");
                       return (
-                        <Link
+                        <DomainLink
                           key={href}
-                          href={href}
+                          href={toHref(href)}
                           onClick={() => setOpenMenu(null)}
                           className={`group flex min-h-[44px] items-center gap-3 rounded-xl px-2.5 py-2 text-sm transition-colors ${
                             isItemActive
@@ -351,20 +321,20 @@ export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
                             </span>
                             <span className="block text-[11px] text-[#9BA8A2]">{note}</span>
                           </span>
-                        </Link>
+                        </DomainLink>
                       );
                     })}
                   </div>
 
                   <div className="flex items-center justify-between border-t border-[#1F2E27] bg-[#0B1410] px-4 py-2.5">
                     <span className="text-[11px] text-[#9BA8A2]">Need a technical scope?</span>
-                    <Link
-                      href="/contact#inquiry-form"
+                    <DomainLink
+                      href={toHref("/contact#inquiry-form")}
                       onClick={() => setOpenMenu(null)}
                       className="text-xs font-medium text-[#10E8A3] hover:underline"
                     >
                       Start inquiry
-                    </Link>
+                    </DomainLink>
                   </div>
                 </motion.div>
               )}
@@ -375,50 +345,50 @@ export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
         {/* Right utility icon group + mint primary CTA */}
         <div className="flex items-center gap-2 shrink-0">
           <div className="hidden md:flex items-center gap-0.5 rounded-xl border border-white/[0.09] bg-[#0B1410]/85 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md">
-            <Link
-              href="/insights"
+            <DomainLink
+              href={toHref("/insights")}
               aria-label="Browse Insights and Articles"
               title="Insights"
               className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg transition-colors ${
-                pathname.startsWith("/insights")
+                isRouteActive("/insights", true)
                   ? "bg-[#111D18] text-[#10E8A3]"
                   : "text-[#F4F6F5] hover:bg-white/[0.06] hover:text-[#10E8A3]"
               }`}
             >
               <BookOpen className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/contact"
+            </DomainLink>
+            <DomainLink
+              href={toHref("/contact")}
               aria-label="Contact SpaceOn Technology"
               title="Contact"
               className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg transition-colors ${
-                pathname === "/contact"
+                isRouteActive("/contact")
                   ? "bg-[#111D18] text-[#10E8A3]"
                   : "text-[#F4F6F5] hover:bg-white/[0.06] hover:text-[#10E8A3]"
               }`}
             >
               <Mail className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/admin"
+            </DomainLink>
+            <DomainLink
+              href={toHref("/admin")}
               aria-label="CMS Admin Console"
               title="CMS Console"
               className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg transition-colors ${
-                pathname.startsWith("/admin")
+                isRouteActive("/admin", true)
                   ? "bg-[#111D18] text-[#10E8A3]"
                   : "text-[#F4F6F5] hover:bg-white/[0.06] hover:text-[#10E8A3]"
               }`}
             >
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </DomainLink>
           </div>
 
-          <Link
-            href="/contact#inquiry-form"
+          <DomainLink
+            href={toHref("/contact#inquiry-form")}
             className="hidden sm:inline-flex min-h-[44px] items-center justify-center whitespace-nowrap rounded-xl bg-[#10E8A3] px-4 py-2 text-[13px] font-semibold text-[#050C09] shadow-[0_0_20px_rgba(16,232,163,0.18)] transition-all hover:bg-[#34F5B6] hover:shadow-[0_0_24px_rgba(16,232,163,0.3)] active:bg-[#0DD193]"
           >
             Request a quote
-          </Link>
+          </DomainLink>
 
           <button
             type="button"
@@ -462,22 +432,22 @@ export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
                     <p className="text-xs font-medium text-[#10E8A3]">
                       Engineering Practices
                     </p>
-                    <Link
-                      href="/services"
+                    <DomainLink
+                      href={toHref("/services")}
                       onClick={() => setOpenMenu(null)}
                       className="text-xs font-medium text-[#C5D0CB] underline decoration-[#2B4036] underline-offset-4 transition-colors hover:text-[#10E8A3] hover:decoration-[#10E8A3]"
                     >
                       All 7 practices
-                    </Link>
+                    </DomainLink>
                   </div>
 
                   <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                     {services.map((service) => {
-                      const isServiceActive = pathname === `/services/${service.slug}`;
+                      const isServiceActive = isRouteActive(`/services/${service.slug}`);
                       return (
-                        <Link
+                        <DomainLink
                           key={service.id}
-                          href={`/services/${service.slug}`}
+                          href={toHref(`/services/${service.slug}`)}
                           onClick={() => setOpenMenu(null)}
                           className={`group flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors ${
                             isServiceActive
@@ -513,7 +483,7 @@ export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
                               {service.summary}
                             </p>
                           </div>
-                        </Link>
+                        </DomainLink>
                       );
                     })}
                   </div>
@@ -535,13 +505,13 @@ export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
                   </div>
 
                   <div className="mt-6 border-t border-[#D3DDD8] pt-4">
-                    <Link
-                      href="/ai-solutions"
+                    <DomainLink
+                      href={toHref("/ai-solutions")}
                       onClick={() => setOpenMenu(null)}
                       className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#050C09] px-4 py-2.5 text-xs font-semibold text-[#F4F6F5] transition-colors hover:bg-[#046A49]"
                     >
                       Explore AI Architecture
-                    </Link>
+                    </DomainLink>
                   </div>
                 </div>
               </div>
@@ -585,24 +555,24 @@ export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
                       </button>
                       {mobileServicesOpen && (
                         <div className="border-t border-[#1F2E27] px-3 py-2 flex flex-col gap-1">
-                          <Link
-                            href="/services"
+                          <DomainLink
+                            href={toHref("/services")}
                             onClick={() => setMobileOpen(false)}
                             className="flex min-h-[44px] items-center gap-2.5 rounded-md px-3 text-sm font-medium text-[#10E8A3]"
                           >
                             <Layers className="h-4 w-4 shrink-0" aria-hidden="true" />
                             <span>All Engineering Services</span>
-                          </Link>
+                          </DomainLink>
                           {services.map((s) => (
-                            <Link
+                            <DomainLink
                               key={s.id}
-                              href={`/services/${s.slug}`}
+                              href={toHref(`/services/${s.slug}`)}
                               onClick={() => setMobileOpen(false)}
                               className="flex min-h-[44px] items-center gap-2.5 rounded-md px-3 text-sm text-[#9BA8A2] hover:bg-white/5 hover:text-[#F4F6F5]"
                             >
                               <ServiceIcon slug={s.slug} className="h-4 w-4 shrink-0" />
                               <span>{s.shortTitle}</span>
-                            </Link>
+                            </DomainLink>
                           ))}
                         </div>
                       )}
@@ -611,29 +581,29 @@ export function Navbar({ services, isVerifySubdomain = false }: NavbarProps) {
                 }
 
                 return (
-                  <Link
+                  <DomainLink
                     key={item.href}
-                    href={item.href}
+                    href={toHref(item.href)}
                     onClick={() => setMobileOpen(false)}
                     className={`flex min-h-[44px] items-center rounded-lg px-4 py-2.5 text-sm font-medium ${
-                      pathname === item.href
+                      isRouteActive(item.href)
                         ? "bg-[#111916] text-[#F4F6F5]"
                         : "text-[#9BA8A2] hover:bg-white/5 hover:text-[#F4F6F5]"
                     }`}
                   >
                     {item.label}
-                  </Link>
+                  </DomainLink>
                 );
               })}
 
               <div className="mt-3 pt-3 border-t border-[#1F2E27] flex flex-col gap-2">
-                <Link
-                  href="/contact#inquiry-form"
+                <DomainLink
+                  href={toHref("/contact#inquiry-form")}
                   onClick={() => setMobileOpen(false)}
                   className="flex min-h-[44px] items-center justify-center rounded-lg bg-[#10E8A3] px-4 py-3 text-sm font-semibold text-[#050C09]"
                 >
                   Request a quote
-                </Link>
+                </DomainLink>
               </div>
             </nav>
           </motion.div>
