@@ -420,8 +420,10 @@ export function AdminCertificatesTab({
           disabled={submitting}
           className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#10E8A3] px-5 py-2.5 text-sm font-semibold text-[#050C09] hover:bg-[#34F5B6] disabled:opacity-60"
         >
-          <Plus className="h-4 w-4" aria-hidden="true" />
-          <span>{submitting ? "Issuing Certificate..." : "Add Certificate & Generate QR"}</span>
+          <Plus className="h-4 w-4 text-[#050C09]" aria-hidden="true" />
+          <span className="text-[#050C09]">
+            {submitting ? "Issuing Certificate..." : "Add Certificate & Generate QR"}
+          </span>
         </button>
       </form>
 

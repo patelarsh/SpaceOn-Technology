@@ -65,11 +65,14 @@
     letter-spacing: -0.028em;
   }
 
-  /* Normalize native button typography to match anchor links across browsers */
+  /* Normalize native button typography to match anchor links without overriding utility text-* classes */
   button {
     font-family: inherit;
     font-size: inherit;
     line-height: inherit;
+  }
+
+  :where(button:not([class*="text-"])) {
     color: inherit;
   }
 

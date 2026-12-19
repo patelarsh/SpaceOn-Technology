@@ -23,12 +23,19 @@ export function buildPublicVerifyUrl(certificateNumber: string): string {
   return `${cleanOrigin}/?cert=${encodeURIComponent(certificateNumber.trim().toUpperCase())}`;
 }
 
+export function buildReadableVerifyUrl(certificateNumber: string): string {
+  const cleanOrigin = VERIFY_CERT_ORIGIN.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  return `${cleanOrigin}/?cert=${certificateNumber.trim().toUpperCase()}`;
+}
+
 export function CertificateQrCode({
   certificateNumber,
   size = 176,
   darkSurface = false,
   showActions = true,
 }: CertificateQrCodeProps) {
+  const cleanCert = certificateNumber.trim().toUpperCase();
+  const cleanOriginHost = VERIFY_CERT_ORIGIN.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const targetUrl = buildPublicVerifyUrl(certificateNumber);
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
   const [copied, setCopied] = useState(false);
@@ -118,10 +125,10 @@ export function CertificateQrCode({
   };
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col items-center gap-4">
       <div
-        className="flex items-center justify-center rounded-xl border border-[#D3DDD8] bg-white p-2.5 shadow-[0_1px_2px_rgba(17,23,21,0.06)]"
-        style={{ width: size + 20, height: size + 20 }}
+        className="flex items-center justify-center rounded-xl border border-[#D3DDD8] bg-white p-3.5 shadow-[0_2px_8px_rgba(0,0,0,0.18)]"
+        style={{ width: size + 28, height: size + 28 }}
       >
         {qrDataUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -130,7 +137,7 @@ export function CertificateQrCode({
             alt={`QR code for certificate ${certificateNumber}`}
             width={size}
             height={size}
-            className="block rounded-sm"
+            className="block rounded-xs"
           />
         ) : (
           <div
@@ -143,41 +150,62 @@ export function CertificateQrCode({
       </div>
 
       {showActions && (
-        <div className="flex w-full flex-col gap-2">
+        <div className="flex w-full flex-col gap-2.5">
           <div
-            className={`truncate rounded-lg border px-3 py-2 font-mono text-[11px] ${
+            className={`rounded-lg border px-3 py-2 font-mono text-[11px] leading-snug ${
               darkSurface
                 ? "border-[#2B4036] bg-[#0B1410] text-[#C5D0CB]"
-                : "border-[#D3DDD8] bg-[#F4F6F5] text-[#35423D]"
+                : "border-[#D3DDD8] bg-[#F4F6F5] text-[#283530]"
             }`}
             title={targetUrl}
           >
-            {targetUrl}
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className={`inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
-                darkSurface
-                  ? "bg-[#10E8A3] text-[#050C09] hover:bg-[#34F5B6]"
-                  : "bg-[#046A49] text-white hover:bg-[#058259]"
+            <span className="block text-[10px] opacity-80">{cleanOriginHost}</span>
+            <span
+              className={`block break-all font-semibold ${
+                darkSurface ? "text-[#10E8A3]" : "text-[#046A49]"
               }`}
             >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Link Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Copy Link</span>
-                </>
-              )}
-            </button>
+              /?cert={cleanCert}
+            </span>
+          </div>
 
+          <button
+            type="button"
+            onClick={handleCopyLink}
+            className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-xs font-semibold transition-colors ${
+              darkSurface
+                ? "bg-[#10E8A3] text-[#050C09] hover:bg-[#34F5B6]"
+                : "bg-[#046A49] text-white hover:bg-[#058259]"
+            }`}
+          >
+            {copied ? (
+              <>
+                <Check
+                  className={`h-3.5 w-3.5 shrink-0 ${
+                    darkSurface ? "text-[#050C09]" : "text-white"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span className={darkSurface ? "text-[#050C09]" : "text-white"}>
+                  Link Copied
+                </span>
+              </>
+            ) : (
+              <>
+                <Copy
+                  className={`h-3.5 w-3.5 shrink-0 ${
+                    darkSurface ? "text-[#050C09]" : "text-white"
+                  }`}
+                  aria-hidden="true"
+                />
+                <span className={darkSurface ? "text-[#050C09]" : "text-white"}>
+                  Copy Verification Link
+                </span>
+              </>
+            )}
+          </button>
+
+          <div className="grid grid-cols-2 gap-2 print:hidden">
             <button
               type="button"
               onClick={handleDownloadPng}
@@ -188,8 +216,15 @@ export function CertificateQrCode({
                   : "border-[#D3DDD8] bg-white text-[#111715] hover:border-[#046A49] hover:text-[#046A49]"
               }`}
             >
-              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>PNG</span>
+              <Download
+                className={`h-3.5 w-3.5 shrink-0 ${
+                  darkSurface ? "text-[#F4F6F5]" : "text-[#111715]"
+                }`}
+                aria-hidden="true"
+              />
+              <span className={darkSurface ? "text-[#F4F6F5]" : "text-[#111715]"}>
+                PNG
+              </span>
             </button>
 
             <button
@@ -202,8 +237,15 @@ export function CertificateQrCode({
                   : "border-[#D3DDD8] bg-white text-[#111715] hover:border-[#046A49] hover:text-[#046A49]"
               }`}
             >
-              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>SVG</span>
+              <Download
+                className={`h-3.5 w-3.5 shrink-0 ${
+                  darkSurface ? "text-[#F4F6F5]" : "text-[#111715]"
+                }`}
+                aria-hidden="true"
+              />
+              <span className={darkSurface ? "text-[#F4F6F5]" : "text-[#111715]"}>
+                SVG
+              </span>
             </button>
           </div>
         </div>
