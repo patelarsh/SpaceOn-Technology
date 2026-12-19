@@ -12,7 +12,7 @@ interface CertificateQrCodeProps {
 }
 
 const VERIFY_CERT_ORIGIN =
-  process.env.NEXT_PUBLIC_VERIFY_CERT_ORIGIN || "https://verifycertificate.spaceon.in";
+  process.env.NEXT_PUBLIC_VERIFY_CERT_ORIGIN || "https://verify-certificate.spaceon.in";
 
 export function buildVerifyPath(certificateNumber: string): string {
   return `/verify-certificate?cert=${encodeURIComponent(certificateNumber.trim().toUpperCase())}`;

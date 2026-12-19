@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
           has: [
             {
               type: "host",
-              value: "verifycertificate\\.spaceon\\.in(?::\\d+)?",
+              value: "verify-?certificate\\.spaceon\\.in(?::\\d+)?",
             },
           ],
           destination: "/verify-certificate",

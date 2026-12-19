@@ -20,6 +20,15 @@ import {
 import type { CertificateRecord } from "@/lib/types";
 import { CertificateQrCode, buildVerifyPath } from "@/components/CertificateQrCode";
 
+const VERIFY_HOSTS = new Set([
+  "verify-certificate.spaceon.in",
+  "verifycertificate.spaceon.in",
+]);
+
+function isVerifyHostname(): boolean {
+  return VERIFY_HOSTS.has(window.location.hostname);
+}
+
 interface CertificateVerificationClientProps {
   initialQuery: string;
   initialCertificate: CertificateRecord | null;
@@ -70,7 +79,7 @@ export function CertificateVerificationClient({
       if (res.ok && data.found && data.certificate) {
         setCertificate(data.certificate);
         setErrorMsg("");
-        const onVerifyHost = window.location.hostname === "verifycertificate.spaceon.in";
+        const onVerifyHost = isVerifyHostname();
         window.history.replaceState(
           null,
           "",
@@ -83,7 +92,7 @@ export function CertificateVerificationClient({
         setErrorMsg(
           data.error || `No credential record found for certificate number "${clean}".`
         );
-        const onVerifyHost = window.location.hostname === "verifycertificate.spaceon.in";
+        const onVerifyHost = isVerifyHostname();
         window.history.replaceState(
           null,
           "",
@@ -109,7 +118,7 @@ export function CertificateVerificationClient({
     setHasSearched(false);
     setLastQueriedCode("");
     setErrorMsg("");
-    const onVerifyHost = window.location.hostname === "verifycertificate.spaceon.in";
+    const onVerifyHost = isVerifyHostname();
     window.history.replaceState(null, "", onVerifyHost ? "/" : "/verify-certificate");
   };
 
